@@ -1,0 +1,163 @@
+{
+  "title": "¿Y si mañana desapareciera la IA?",
+  "subtitle": "Human Intelligence Lab — Autonomía cognitiva y aprendizaje",
+  "lead": "Distingue el rendimiento asistido de la competencia adquirida y ejercita tu criterio incluso sin IA generativa.",
+  "tags": [
+    "Autonomía cognitiva",
+    "Alfabetización IA"
+  ],
+  "head": "Lectura",
+  "tools": "Herramientas operativas",
+  "cross": [
+    [
+      "AUTONOMIA",
+      "Capacidad de gobernar el propio criterio"
+    ],
+    [
+      "DELEGA",
+      "Acción de confiar una tarea a otro recurso"
+    ],
+    [
+      "EVIDENCIA",
+      "Elemento observable que sustenta una afirmación"
+    ],
+    [
+      "VERIFICA",
+      "Comprueba una afirmación"
+    ],
+    [
+      "TUTOR",
+      "Guía del aprendizaje"
+    ],
+    [
+      "RETENCION",
+      "Conservación en el tiempo"
+    ],
+    [
+      "METODO",
+      "Procedimiento razonado"
+    ],
+    [
+      "JUICIO",
+      "Valoración fundamentada"
+    ]
+  ],
+  "quiz": [
+    [
+      "¿Una presentación mejor demuestra aprendizaje?",
+      [
+        "Siempre",
+        "No necesariamente",
+        "Solo si es rápida"
+      ],
+      1,
+      "Rendimiento y aprendizaje exigen evidencias distintas."
+    ],
+    [
+      "¿La descarga cognitiva es siempre negativa?",
+      [
+        "No",
+        "Sí",
+        "Solo en papel"
+      ],
+      0,
+      "Depende de la tarea y la finalidad."
+    ],
+    [
+      "¿Cómo comprobar una conclusión?",
+      [
+        "Cambiar la letra",
+        "Buscar datos y alternativas",
+        "Copiarla"
+      ],
+      1,
+      "Comprueba premisas y explicaciones."
+    ],
+    [
+      "¿Qué mide el estudio de Lee?",
+      [
+        "CI",
+        "Daño permanente",
+        "Autoinformes"
+      ],
+      2,
+      "No establece daño causal."
+    ],
+    [
+      "¿Primer paso HAF?",
+      [
+        "Pensar",
+        "Copiar",
+        "Calificar"
+      ],
+      0,
+      "Formula primero tu hipótesis."
+    ],
+    [
+      "¿Qué debe hacer un tutor HAF?",
+      [
+        "Dar siempre la solución",
+        "Guiar con pistas",
+        "Evitar comentarios"
+      ],
+      1,
+      "La participación favorece el aprendizaje."
+    ],
+    [
+      "¿Qué significa NE?",
+      [
+        "Cero",
+        "No evaluado",
+        "Avanzado"
+      ],
+      1,
+      "Falta de evidencia no es nivel cero."
+    ],
+    [
+      "¿Cómo observar la transferencia?",
+      [
+        "Repetir la respuesta",
+        "Usar un problema nuevo",
+        "Contar palabras"
+      ],
+      1,
+      "Aplica el método en otro contexto."
+    ],
+    [
+      "¿Qué es la guía del taller?",
+      [
+        "Un modelo generativo",
+        "Un diagnóstico",
+        "Una guía predefinida"
+      ],
+      2,
+      "El curso no invoca servicios generativos."
+    ],
+    [
+      "¿Un piloto de viabilidad demuestra eficacia?",
+      [
+        "No",
+        "Siempre",
+        "Con tres personas"
+      ],
+      0,
+      "Comprueba procedimientos y viabilidad."
+    ]
+  ],
+  "lab": [
+    "Antes de la IA",
+    "Guía pedagógica",
+    "AI Blackout",
+    "¿Qué queda?"
+  ],
+  "prompts": [
+    "Una biblioteca tiene 60 inscripciones, 40 plazas y una sala indisponible. Indica tres prioridades, dos datos ausentes y una decisión justificada.",
+    "Guía predefinida: separa capacidad y demanda; comprueba accesibilidad y seguridad; identifica quién decide. Revisa el plan y explica qué has cambiado.",
+    "Una exposición tiene 75 reservas y una franja horaria cancelada. Sin IA, propone un plan y explica cómo has adaptado el método.",
+    "En siete días, aborda otra tarea sin IA. Hoy anota un principio que recuperar, una dificultad y la fecha del próximo intento."
+  ],
+  "field": "Tu respuesta",
+  "save": "Exportar la ficha",
+  "notice": "Simulación formativa. No hay evaluación automática de capacidades. La prueba diferida debe realizarse realmente otro día.",
+  "check": "Revisa tus respuestas con estos criterios: hechos e incógnitas separados, alternativas viables, decisiones justificadas y método transferible."
+}

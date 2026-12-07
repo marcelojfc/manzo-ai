@@ -42,7 +42,7 @@ Ogni percorso formativo deve essere completo in tutte e tre le lingue. **La trad
 ## Progressi verificati
 
 - **20 novembre 2026 — Ultimi due corsi completati:** *Compliance dinamica e governance continua* e *Intelligenza aumentata, non sostituita* pubblicati con contenuti IT/EN/ES equivalenti; 36 letture, 24 diagrammi, 6 laboratori e cruciverba, 60 domande spiegate; deploy GitHub Pages e test automatici superati. Collaudo visivo manuale specifico ancora da confermare.
-- **Copertura fonti editoriali Academy aggiornata: 11/12 corsi** al 3 dicembre 2026, con sorgenti IT/EN/ES presenti secondo `theme/audit-academy-i18n.py`. La parità dei sorgenti non certifica né la qualità redazionale né l'intero sito; AI Teaching Lab resta incompleto. Il corso su contesto e memoria è completo nei sorgenti IT/EN/ES e incluso nella pipeline. Il corso sui documenti è già pubblicato.
+- **Copertura fonti editoriali Academy aggiornata: 12/13 corsi** al 7 dicembre 2026, con sorgenti IT/EN/ES presenti secondo `theme/audit-academy-i18n.py`. La parità dei sorgenti non certifica né la qualità redazionale né l'intero sito; AI Teaching Lab resta incompleto. Human Intelligence Lab v1.0 ha sorgenti IT/EN/ES completi e approvazione didattica; pubblicazione e collaudo pubblico dipendono dalla pipeline. Il corso su contesto e memoria è completo nei sorgenti IT/EN/ES e incluso nella pipeline. Il corso sui documenti è già pubblicato.
 
 - **20 novembre 2026 — Governare l'autonomia:** sei letture IT/EN/ES, quattro mappe concettuali, simulatore Mission Control (otto azioni, quattro incidenti, regole di STOP), cruciverba e dieci quiz per lingua; pubblicazione GitHub Pages riuscita. Collaudo visivo manuale su dispositivi reali non ancora eseguito.
 

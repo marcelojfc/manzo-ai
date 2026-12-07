@@ -1,0 +1,163 @@
+{
+  "title": "E se domani l’IA sparisse?",
+  "subtitle": "Human Intelligence Lab — Autonomia cognitiva e apprendimento",
+  "lead": "Impara a distinguere una prestazione assistita da una competenza realmente acquisita e a esercitare il tuo giudizio anche senza IA generativa.",
+  "tags": [
+    "Autonomia cognitiva",
+    "AI Literacy"
+  ],
+  "head": "Lettura",
+  "tools": "Strumenti operativi",
+  "cross": [
+    [
+      "AUTONOMIA",
+      "Capacità di governare il proprio giudizio"
+    ],
+    [
+      "DELEGA",
+      "Affidamento di un compito a uno strumento"
+    ],
+    [
+      "EVIDENZA",
+      "Elemento osservabile a sostegno di una conclusione"
+    ],
+    [
+      "VERIFICA",
+      "Controllo di una affermazione"
+    ],
+    [
+      "TUTOR",
+      "Guida all’apprendimento"
+    ],
+    [
+      "RITENZIONE",
+      "Conservazione nel tempo"
+    ],
+    [
+      "METODO",
+      "Procedura ragionata"
+    ],
+    [
+      "GIUDIZIO",
+      "Valutazione motivata"
+    ]
+  ],
+  "quiz": [
+    [
+      "Una presentazione migliore dimostra apprendimento?",
+      [
+        "Sempre",
+        "Non necessariamente",
+        "Solo se veloce"
+      ],
+      1,
+      "Prestazione e apprendimento richiedono evidenze differenti."
+    ],
+    [
+      "La delega cognitiva è sempre negativa?",
+      [
+        "No",
+        "Sì",
+        "Solo con carta"
+      ],
+      0,
+      "Dipende da compito e obiettivo."
+    ],
+    [
+      "Quale azione verifica una conclusione?",
+      [
+        "Cambiare font",
+        "Cercare dati e alternative",
+        "Copiare"
+      ],
+      1,
+      "Occorre controllare premesse e spiegazioni."
+    ],
+    [
+      "Che cosa misura lo studio Lee?",
+      [
+        "QI",
+        "Danno permanente",
+        "Autovalutazioni"
+      ],
+      2,
+      "Non stabilisce un danno causale."
+    ],
+    [
+      "Primo passo HAF?",
+      [
+        "Pensare",
+        "Copiare",
+        "Valutare il voto"
+      ],
+      0,
+      "Elabora prima la tua ipotesi."
+    ],
+    [
+      "Un tutor HAF dovrebbe?",
+      [
+        "Fornire sempre la soluzione",
+        "Guidare con suggerimenti",
+        "Evitare ogni feedback"
+      ],
+      1,
+      "Il coinvolgimento sostiene l’apprendimento."
+    ],
+    [
+      "NV significa?",
+      [
+        "Zero",
+        "Non valutato",
+        "Avanzato"
+      ],
+      1,
+      "Assenza di prova non è livello zero."
+    ],
+    [
+      "Come osservare il trasferimento?",
+      [
+        "Ripetere la risposta",
+        "Usare un problema nuovo",
+        "Contare parole"
+      ],
+      1,
+      "Serve applicare il metodo in altro contesto."
+    ],
+    [
+      "La guida del laboratorio è?",
+      [
+        "Un modello generativo",
+        "Una diagnosi",
+        "Una guida predefinita"
+      ],
+      2,
+      "Il corso non invoca servizi generativi."
+    ],
+    [
+      "Un pilota di fattibilità prova efficacia?",
+      [
+        "No",
+        "Sempre",
+        "Con tre persone"
+      ],
+      0,
+      "Serve a verificare procedure e fattibilità."
+    ]
+  ],
+  "lab": [
+    "Prima dell’IA",
+    "Guida pedagogica",
+    "AI Blackout",
+    "Che cosa rimane?"
+  ],
+  "prompts": [
+    "Una biblioteca ha 60 iscritti, 40 posti e una sala indisponibile. Indica tre priorità, due informazioni mancanti e una decisione motivata.",
+    "Guida predefinita: separa capacità e domanda; verifica accessibilità e sicurezza; identifica chi decide. Rivedi il piano spiegando che cosa hai cambiato.",
+    "Una mostra ha 75 prenotazioni e una fascia oraria cancellata. Senza IA, proponi un piano e spiega come hai adattato il metodo.",
+    "Tra sette giorni affronta un nuovo caso senza IA. Oggi annota il principio da recuperare, una difficoltà e la data della prossima prova."
+  ],
+  "field": "La tua risposta",
+  "save": "Esporta la scheda",
+  "notice": "Simulazione formativa. Nessuna valutazione automatica delle capacità. La prova differita deve essere svolta realmente in un altro giorno.",
+  "check": "Rivedi le risposte usando questi criteri: fatti e incognite distinti, alternative praticabili, motivazione, metodo trasferibile."
+}

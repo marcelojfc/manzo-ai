@@ -1,0 +1,4 @@
+/* The Academy styling is inherited from final-two-courses.css. Only interaction states are scoped here. */
+[data-hil-lab] [hidden]{display:none!important}
+[data-hil-lab] textarea[readonly]{background:#f4f8fc;color:#243b53}
+[data-hil-lab] button:disabled{opacity:.7;cursor:default}

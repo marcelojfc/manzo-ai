@@ -1,0 +1,163 @@
+{
+  "title": "What if AI disappeared tomorrow?",
+  "subtitle": "Human Intelligence Lab — Cognitive autonomy and learning",
+  "lead": "Distinguish assisted performance from acquired competence, and exercise your judgement even without generative AI.",
+  "tags": [
+    "Cognitive autonomy",
+    "AI literacy"
+  ],
+  "head": "Reading",
+  "tools": "Operational toolkit",
+  "cross": [
+    [
+      "AUTONOMY",
+      "Ability to govern your own judgement"
+    ],
+    [
+      "TRANSFER",
+      "Application in a new situation"
+    ],
+    [
+      "EVIDENCE",
+      "Observable support for a claim"
+    ],
+    [
+      "VERIFY",
+      "Check an assertion"
+    ],
+    [
+      "TUTOR",
+      "Learning guide"
+    ],
+    [
+      "RETENTION",
+      "Preservation over time"
+    ],
+    [
+      "METHOD",
+      "Reasoned procedure"
+    ],
+    [
+      "JUDGEMENT",
+      "Reasoned assessment"
+    ]
+  ],
+  "quiz": [
+    [
+      "Does a better presentation prove learning?",
+      [
+        "Always",
+        "Not necessarily",
+        "Only if fast"
+      ],
+      1,
+      "Performance and learning require different evidence."
+    ],
+    [
+      "Is cognitive offloading always harmful?",
+      [
+        "No",
+        "Yes",
+        "Only on paper"
+      ],
+      0,
+      "It depends on task and purpose."
+    ],
+    [
+      "How do you check a conclusion?",
+      [
+        "Change font",
+        "Seek evidence and alternatives",
+        "Copy it"
+      ],
+      1,
+      "Check premises and explanations."
+    ],
+    [
+      "What does Lee's study measure?",
+      [
+        "IQ",
+        "Permanent damage",
+        "Self-reports"
+      ],
+      2,
+      "It does not establish causal damage."
+    ],
+    [
+      "First HAF step?",
+      [
+        "Think",
+        "Copy",
+        "Grade"
+      ],
+      0,
+      "Form your own hypothesis first."
+    ],
+    [
+      "What should a HAF tutor do?",
+      [
+        "Always give the solution",
+        "Guide with hints",
+        "Avoid feedback"
+      ],
+      1,
+      "Engagement supports learning."
+    ],
+    [
+      "What does NA mean?",
+      [
+        "Zero",
+        "Not assessed",
+        "Advanced"
+      ],
+      1,
+      "Missing evidence is not level zero."
+    ],
+    [
+      "How do you observe transfer?",
+      [
+        "Repeat the answer",
+        "Use a new problem",
+        "Count words"
+      ],
+      1,
+      "Apply the method in another context."
+    ],
+    [
+      "What is the workshop guide?",
+      [
+        "A generative model",
+        "A diagnosis",
+        "A predefined guide"
+      ],
+      2,
+      "The course invokes no generative services."
+    ],
+    [
+      "Does a feasibility pilot prove effectiveness?",
+      [
+        "No",
+        "Always",
+        "With three people"
+      ],
+      0,
+      "It checks procedures and feasibility."
+    ]
+  ],
+  "lab": [
+    "Before AI",
+    "Learning guide",
+    "AI Blackout",
+    "What remains?"
+  ],
+  "prompts": [
+    "A library has 60 registrations, 40 seats and an unavailable room. Identify three priorities, two missing facts and a reasoned decision.",
+    "Predefined guide: separate capacity and demand; check accessibility and safety; identify the decision owner. Revise your plan and explain what changed.",
+    "An exhibition has 75 bookings and a cancelled time slot. Without AI, propose a plan and explain how you adapted the method.",
+    "In seven days, tackle a new task without AI. Today, record a principle to retrieve, a difficulty and the date of the next attempt."
+  ],
+  "field": "Your response",
+  "save": "Export worksheet",
+  "notice": "Formative simulation. No automated assessment of ability. The delayed task must actually be performed on another day.",
+  "check": "Review your answers using these criteria: separate facts from unknowns, feasible alternatives, justified decisions, transferable method."
+}
