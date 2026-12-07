@@ -86,6 +86,11 @@ CATALOGUE={
    "files":{locale:[f"compliance-dinamica-governance-continua/{locale}.md"] for locale in LOCALES},
    "minimum_bytes":29000,
  },
+ "human-intelligence-lab":{
+   "display":"Human Intelligence Lab (educational release)",
+   "files":{locale:[f"human-intelligence-lab/{locale}.md",f"human-intelligence-lab/{locale}.json"] for locale in LOCALES},
+   "minimum_bytes":19000,
+ },
  "augmented-intelligence":{
    "display":"Augmented, Not Replaced — AI Literacy and Critical Thinking",
    "files":{locale:[f"intelligenza-aumentata-non-sostituita/{locale}.md"] for locale in LOCALES},

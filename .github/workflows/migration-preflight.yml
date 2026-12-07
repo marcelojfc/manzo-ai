@@ -351,6 +351,9 @@ jobs:
           python3 -m py_compile theme/publish-about.py
           python3 theme/publish-about.py --site _site
           python3 theme/publish-about.py --site _site --verify-only
+          python3 -m py_compile theme/publish-human-intelligence-lab.py
+          node --check theme/human-intelligence-lab.js
+          python3 theme/publish-human-intelligence-lab.py --site _site
           # Generate final SEO index ONLY after all published editorial pages exist.
           python3 theme/build-seo.py --site _site --base-url "https://marcelojfc.github.io/manzo-ai/"
           # Prompt vs Skill diagrams, including the visible four-child family reasoning map.
