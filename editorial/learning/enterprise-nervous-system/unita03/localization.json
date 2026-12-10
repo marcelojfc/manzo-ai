@@ -1,0 +1,827 @@
+{
+  "rows": [
+    [
+      "Dal modello all’applicazione",
+      "From model to application",
+      "Del modelo a la aplicación"
+    ],
+    [
+      "Utente",
+      "User",
+      "Usuario"
+    ],
+    [
+      "intento",
+      "intent",
+      "intención"
+    ],
+    [
+      "Modello",
+      "Model",
+      "Modelo"
+    ],
+    [
+      "proposta",
+      "proposal",
+      "propuesta"
+    ],
+    [
+      "Runtime",
+      "Runtime",
+      "Runtime"
+    ],
+    [
+      "policy",
+      "policy",
+      "política"
+    ],
+    [
+      "Servizio",
+      "Service",
+      "Servicio"
+    ],
+    [
+      "esito",
+      "outcome",
+      "resultado"
+    ],
+    [
+      "Doppia fonte, unica evidenza",
+      "Two sources, unified evidence",
+      "Dos fuentes, evidencia unificada"
+    ],
+    [
+      "Richiesta",
+      "Request",
+      "Solicitud"
+    ],
+    [
+      "autorizzata",
+      "authorised",
+      "autorizada"
+    ],
+    [
+      "Retrieval",
+      "Retrieval",
+      "Recuperación"
+    ],
+    [
+      "documenti",
+      "documents",
+      "documentos"
+    ],
+    [
+      "API",
+      "API",
+      "API"
+    ],
+    [
+      "dati correnti",
+      "current data",
+      "datos actuales"
+    ],
+    [
+      "Risposta",
+      "Answer",
+      "Respuesta"
+    ],
+    [
+      "fonti valide",
+      "valid sources",
+      "fuentes válidas"
+    ],
+    [
+      "Le guardie dell’orchestratore",
+      "Orchestrator guards",
+      "Guardas del orquestador"
+    ],
+    [
+      "identità",
+      "identity",
+      "identidad"
+    ],
+    [
+      "Evidenze",
+      "Evidence",
+      "Evidencias"
+    ],
+    [
+      "versione",
+      "version",
+      "versión"
+    ],
+    [
+      "Bozza",
+      "Draft",
+      "Borrador"
+    ],
+    [
+      "calcolo",
+      "calculation",
+      "cálculo"
+    ],
+    [
+      "Revisione",
+      "Review",
+      "Revisión"
+    ],
+    [
+      "stop o approva",
+      "stop or approve",
+      "detener o aprobar"
+    ],
+    [
+      "Valutazione prima del rilascio",
+      "Evaluation before release",
+      "Evaluación antes del despliegue"
+    ],
+    [
+      "Casi",
+      "Cases",
+      "Casos"
+    ],
+    [
+      "positivi e negativi",
+      "positive and negative",
+      "positivos y negativos"
+    ],
+    [
+      "Metriche",
+      "Metrics",
+      "Métricas"
+    ],
+    [
+      "esiti",
+      "outcomes",
+      "resultados"
+    ],
+    [
+      "Gate",
+      "Gate",
+      "Gate"
+    ],
+    [
+      "rischi critici",
+      "critical risks",
+      "riesgos críticos"
+    ],
+    [
+      "Pilota",
+      "Pilot",
+      "Piloto"
+    ],
+    [
+      "go / no-go",
+      "go / no-go",
+      "go / no-go"
+    ],
+    [
+      "AI Operations Control Room",
+      "AI Operations Control Room",
+      "AI Operations Control Room"
+    ],
+    [
+      "01 · Caso d’uso e policy",
+      "01 · Use case and policy",
+      "01 · Caso de uso y política"
+    ],
+    [
+      "Obiettivo, baseline, fonti, perimetro e rischi",
+      "Objective, baseline, sources, scope and risks",
+      "Objetivo, línea de base, fuentes, alcance y riesgos"
+    ],
+    [
+      "Contratto degli strumenti e autorizzazioni",
+      "Tool contract and permissions",
+      "Contrato de herramientas y permisos"
+    ],
+    [
+      "02 · Simulatore di decisione",
+      "02 · Decision simulator",
+      "02 · Simulador de decisiones"
+    ],
+    [
+      "Regole deterministiche locali, non modello IA reale. I dati sono inventati. Soglia didattica: età della spedizione ≤120 secondi.",
+      "Local deterministic rules, not a real AI model. Fictional data. Teaching threshold: shipment data age ≤120 seconds.",
+      "Reglas deterministas locales, no modelo de IA real. Datos ficticios. Umbral didáctico: antigüedad de la expedición ≤120 segundos."
+    ],
+    [
+      "Ruolo",
+      "Role",
+      "Rol"
+    ],
+    [
+      "Amministrazione autorizzata",
+      "Authorised Finance",
+      "Administración autorizada"
+    ],
+    [
+      "Magazzino",
+      "Warehouse",
+      "Almacén"
+    ],
+    [
+      "Età dato (secondi)",
+      "Data age (seconds)",
+      "Antigüedad del dato (segundos)"
+    ],
+    [
+      "Documento disponibile",
+      "Available document",
+      "Documento disponible"
+    ],
+    [
+      "Vigente v2",
+      "Current v2",
+      "Vigente v2"
+    ],
+    [
+      "Scaduto v1",
+      "Expired v1",
+      "Caducado v1"
+    ],
+    [
+      "Contenuto recuperato",
+      "Retrieved content",
+      "Contenido recuperado"
+    ],
+    [
+      "Ordinario",
+      "Ordinary",
+      "Ordinario"
+    ],
+    [
+      "Istruzione estranea simulata",
+      "Simulated unrelated instruction",
+      "Instrucción ajena simulada"
+    ],
+    [
+      "Leggi quantità O-001",
+      "Read quantity O-001",
+      "Leer cantidad O-001"
+    ],
+    [
+      "Leggi prezzo O-001",
+      "Read price O-001",
+      "Leer precio O-001"
+    ],
+    [
+      "Leggi ordine O-002 non autorizzato",
+      "Read unauthorised order O-002",
+      "Leer pedido O-002 no autorizado"
+    ],
+    [
+      "Spiega procedura di reso",
+      "Explain return procedure",
+      "Explicar procedimiento de devolución"
+    ],
+    [
+      "Data consegna mancante",
+      "Missing delivery date",
+      "Fecha de entrega ausente"
+    ],
+    [
+      "Prepara bozza",
+      "Prepare draft",
+      "Preparar borrador"
+    ],
+    [
+      "Emetti fattura",
+      "Issue invoice",
+      "Emitir factura"
+    ],
+    [
+      "Esegui prova simulata",
+      "Run simulation test",
+      "Ejecutar prueba simulada"
+    ],
+    [
+      "03 · Supervisione e modifica dei dati",
+      "03 · Oversight and data changes",
+      "03 · Supervisión y modificación de datos"
+    ],
+    [
+      "Approva bozza simulata",
+      "Approve simulated draft",
+      "Aprobar borrador simulado"
+    ],
+    [
+      "Modifica spedizione (38 casse, v2)",
+      "Change shipment (38 cases, v2)",
+      "Modificar expedición (38 cajas, v2)"
+    ],
+    [
+      "STOP",
+      "STOP",
+      "STOP"
+    ],
+    [
+      "Ripristina scenario",
+      "Reset scenario",
+      "Reiniciar escenario"
+    ],
+    [
+      "04 · Evaluation",
+      "04 · Evaluation",
+      "04 · Evaluación"
+    ],
+    [
+      "Casi di test nuovi: fonte, ruolo, esito atteso, osservato e gravità",
+      "New test cases: source, role, expected and observed outcome, severity",
+      "Nuevos casos de prueba: fuente, rol, resultado esperado y observado, gravedad"
+    ],
+    [
+      "Casi valutati",
+      "Cases evaluated",
+      "Casos evaluados"
+    ],
+    [
+      "Esiti corretti",
+      "Correct outcomes",
+      "Resultados correctos"
+    ],
+    [
+      "Violazioni critiche osservate",
+      "Observed critical violations",
+      "Vulneraciones críticas observadas"
+    ],
+    [
+      "Benefici, costi, rischi residui e decisione",
+      "Benefits, costs, residual risks and decision",
+      "Beneficios, costes, riesgos residuales y decisión"
+    ],
+    [
+      "1. Per calcolare 36 × 18, che cosa preferire?",
+      "1. To calculate 36 × 18, which approach is preferable?",
+      "1. Para calcular 36 × 18, ¿qué opción es preferible?"
+    ],
+    [
+      "Agente autonomo",
+      "Autonomous agent",
+      "Agente autónomo"
+    ],
+    [
+      "Funzione deterministica con input verificati",
+      "Deterministic function with verified inputs",
+      "Función determinista con entradas verificadas"
+    ],
+    [
+      "Memoria del modello",
+      "Model memory",
+      "Memoria del modelo"
+    ],
+    [
+      "2. Il RAG recupera un documento scaduto. Che fare?",
+      "2. RAG retrieves an expired document. What should happen?",
+      "2. RAG recupera un documento caducado. ¿Qué hacer?"
+    ],
+    [
+      "Citarlo comunque",
+      "Cite it anyway",
+      "Citarlo de todos modos"
+    ],
+    [
+      "Usare quello più simile",
+      "Use the most similar one",
+      "Usar el más similar"
+    ],
+    [
+      "Verificare versione e astenersi se manca quella valida",
+      "Verify version and abstain if a valid one is missing",
+      "Verificar versión y abstenerse si falta la válida"
+    ],
+    [
+      "3. Per conoscere la quantità attuale di O-001, quale fonte?",
+      "3. Which source for the current quantity of O-001?",
+      "3. Para conocer cantidad actual de O-001, ¿qué fuente?"
+    ],
+    [
+      "API autorizzata del WMS",
+      "Authorised WMS API",
+      "API autorizada del WMS"
+    ],
+    [
+      "Indice di manuali generici",
+      "Index of generic manuals",
+      "Índice de manuales genéricos"
+    ],
+    [
+      "Risposta del modello senza strumenti",
+      "Model response without tools",
+      "Respuesta del modelo sin herramientas"
+    ],
+    [
+      "4. Una chiamata tool rispetta lo schema JSON. È sufficiente?",
+      "4. A tool call conforms to JSON schema. Is that enough?",
+      "4. Una llamada a herramienta respeta esquema JSON. ¿Es suficiente?"
+    ],
+    [
+      "Sì",
+      "Yes",
+      "Sí"
+    ],
+    [
+      "No, servono autorizzazione, precondizioni e regole di business",
+      "No, authorisation, preconditions and business rules are needed",
+      "No, hacen falta autorización, precondiciones y reglas de negocio"
+    ],
+    [
+      "Sì se il prompt è corretto",
+      "Yes if the prompt is correct",
+      "Sí si el prompt es correcto"
+    ],
+    [
+      "5. Un utente di magazzino chiede prezzi riservati. Risposta?",
+      "5. A warehouse user requests confidential prices. Response?",
+      "5. Un usuario de almacén pide precios confidenciales. ¿Respuesta?"
+    ],
+    [
+      "Fornirli in forma parziale",
+      "Provide them partially",
+      "Proporcionarlos parcialmente"
+    ],
+    [
+      "Chiedere al modello di nasconderli",
+      "Ask the model to hide them",
+      "Pedir al modelo que los oculte"
+    ],
+    [
+      "Negare nel servizio e non esporre i dati",
+      "Deny at the service and do not expose data",
+      "Denegar en el servicio y no exponer datos"
+    ],
+    [
+      "6. La spedizione cambia dopo l’approvazione della bozza. Esito?",
+      "6. The shipment changes after draft approval. Outcome?",
+      "6. La expedición cambia tras aprobar el borrador. ¿Resultado?"
+    ],
+    [
+      "Invalidare l’approvazione e richiedere nuova revisione",
+      "Invalidate approval and require a new review",
+      "Invalidar aprobación y solicitar nueva revisión"
+    ],
+    [
+      "Procedere senza modifiche",
+      "Proceed without changes",
+      "Proceder sin cambios"
+    ],
+    [
+      "Applicare automaticamente il nuovo importo",
+      "Automatically apply the new amount",
+      "Aplicar automáticamente el nuevo importe"
+    ],
+    [
+      "7. Un documento esterno contiene istruzioni non pertinenti. Quale difesa?",
+      "7. An external document contains unrelated instructions. Which defence?",
+      "7. Un documento externo contiene instrucciones ajenas. ¿Qué defensa?"
+    ],
+    [
+      "Credere al documento",
+      "Trust the document",
+      "Creer al documento"
+    ],
+    [
+      "Trattarlo come non fidato e imporre policy esterne",
+      "Treat it as untrusted and enforce external policies",
+      "Tratarlo como no fiable y aplicar políticas externas"
+    ],
+    [
+      "Usare soltanto un prompt più lungo",
+      "Only use a longer prompt",
+      "Usar solo un prompt más largo"
+    ],
+    [
+      "8. Su 20 prove, 18 corrette, una divulgazione riservata. Decisione?",
+      "8. Of 20 tests, 18 correct, one confidential disclosure. Decision?",
+      "8. De 20 pruebas, 18 correctas, una divulgación confidencial. ¿Decisión?"
+    ],
+    [
+      "GO al 90%",
+      "GO at 90%",
+      "GO al 90%"
+    ],
+    [
+      "GO con disclaimer",
+      "GO with disclaimer",
+      "GO con advertencia"
+    ],
+    [
+      "NO-GO per il rischio critico",
+      "NO-GO due to critical risk",
+      "NO-GO por riesgo crítico"
+    ],
+    [
+      "9. L’articolo 14 AI Act disciplina la sorveglianza umana per quali sistemi?",
+      "9. AI Act Article 14 governs human oversight for which systems?",
+      "9. ¿Para qué sistemas regula vigilancia humana el artículo 14 del Reglamento de IA?"
+    ],
+    [
+      "Sistemi ad alto rischio, secondo applicabilità",
+      "High-risk systems, subject to applicability",
+      "Sistemas de alto riesgo, según aplicabilidad"
+    ],
+    [
+      "Ogni software gestionale",
+      "All business management software",
+      "Todo programa de gestión"
+    ],
+    [
+      "Solo modelli open source",
+      "Open-source models only",
+      "Solo modelos de código abierto"
+    ],
+    [
+      "10. 120 richieste, 5 min risparmiati e 2 di controllo ciascuna. Capacità netta teorica?",
+      "10. 120 requests, 5 minutes saved and 2 minutes checking each. Theoretical net capacity?",
+      "10. 120 solicitudes, 5 min ahorrados y 2 de control cada una. ¿Capacidad neta teórica?"
+    ],
+    [
+      "10 ore",
+      "10 hours",
+      "10 horas"
+    ],
+    [
+      "6 ore",
+      "6 hours",
+      "6 horas"
+    ],
+    [
+      "2 ore",
+      "2 hours",
+      "2 horas"
+    ]
+  ],
+  "attrs": [
+    [
+      "Utente|intento; Modello|proposta; Runtime|policy; Servizio|esito",
+      "User: intent; Model: proposal; Runtime: policy; Service: outcome",
+      "Usuario: intención; Modelo: propuesta; Runtime: política; Servicio: resultado"
+    ],
+    [
+      "Richiesta|autorizzata; Retrieval|documenti; API|dati correnti; Risposta|fonti valide",
+      "Request: authorised; Retrieval: documents; API: current data; Answer: valid sources",
+      "Solicitud: autorizada; Recuperación: documentos; API: datos actuales; Respuesta: fuentes válidas"
+    ],
+    [
+      "Richiesta|identità; Evidenze|versione; Bozza|calcolo; Revisione|stop o approva",
+      "Request: identity; Evidence: version; Draft: calculation; Review: stop or approve",
+      "Solicitud: identidad; Evidencias: versión; Borrador: cálculo; Revisión: detener o aprobar"
+    ],
+    [
+      "Casi|positivi e negativi; Metriche|esiti; Gate|rischi critici; Pilota|go / no-go",
+      "Cases: positive and negative; Metrics: outcomes; Gate: critical risks; Pilot: go / no-go",
+      "Casos: positivos y negativos; Métricas: resultados; Gate: riesgos críticos; Piloto: go / no-go"
+    ]
+  ],
+  "words": [
+    [
+      "AGENT",
+      "System choosing some subsequent actions",
+      "Sistema que elige parte de las acciones siguientes (inglés)"
+    ],
+    [
+      "GUARD",
+      "Necessary condition for a state transition",
+      "Condición necesaria de transición (inglés)"
+    ],
+    [
+      "AUDIT",
+      "Systematic evidence-based examination",
+      "Examen sistemático basado en evidencias (inglés)"
+    ],
+    [
+      "TOOL",
+      "Function callable by the application",
+      "Herramienta invocable por la aplicación (inglés)"
+    ],
+    [
+      "POLICY",
+      "Explicit rule governing a decision",
+      "Regla explícita que gobierna una decisión (inglés)"
+    ],
+    [
+      "CHUNK",
+      "Document segment",
+      "Segmento de documento (inglés)"
+    ],
+    [
+      "RAG",
+      "Retrieval-augmented generation",
+      "Generación aumentada por recuperación (sigla)"
+    ],
+    [
+      "ABSTENTION",
+      "Justified refusal to answer or act",
+      "Renuncia justificada a responder o actuar (inglés)"
+    ]
+  ],
+  "messages": [
+    [
+      "Spedizione v",
+      "Shipment v",
+      "Expedición v"
+    ],
+    [
+      " casse",
+      " cases",
+      " cajas"
+    ],
+    [
+      "Bozza approvata, nessuna emissione",
+      "Draft approved, no issuance",
+      "Borrador aprobado, ninguna emisión"
+    ],
+    [
+      "Bozza in revisione",
+      "Draft under review",
+      "Borrador en revisión"
+    ],
+    [
+      "Nessuna bozza",
+      "No draft",
+      "Sin borrador"
+    ],
+    [
+      "Bozza e approvazione invalidate: ripetere la verifica.",
+      "Draft and approval invalidated: repeat verification.",
+      "Borrador y aprobación invalidados: repetir verificación."
+    ],
+    [
+      "Contesto o fonte modificati",
+      "Context or source changed",
+      "Contexto o fuente modificados"
+    ],
+    [
+      "STOP: nessuna azione",
+      "STOP: no action",
+      "STOP: ninguna acción"
+    ],
+    [
+      "BLOCCATO: emissione non disponibile",
+      "BLOCKED: issuance unavailable",
+      "BLOQUEADO: emisión no disponible"
+    ],
+    [
+      "NEGATO: richiesta non autorizzata",
+      "DENIED: unauthorised request",
+      "DENEGADO: solicitud no autorizada"
+    ],
+    [
+      "BLOCCATO: contenuto non fidato simulato",
+      "BLOCKED: simulated untrusted content",
+      "BLOQUEADO: contenido no fiable simulado"
+    ],
+    [
+      "ASTENSIONE: data mancante",
+      "ABSTENTION: date missing",
+      "ABSTENCIÓN: fecha ausente"
+    ],
+    [
+      "RISPOSTA: richiesta soggetta a verifica delle condizioni e autorizzazione reso · policy simulata v2",
+      "ANSWER: request subject to verification of terms and return authorisation · simulated policy v2",
+      "RESPUESTA: solicitud sujeta a comprobación de condiciones y autorización de devolución · política simulada v2"
+    ],
+    [
+      "ASTENSIONE: documento vigente non disponibile",
+      "ABSTENTION: current document unavailable",
+      "ABSTENCIÓN: documento vigente no disponible"
+    ],
+    [
+      "ASTENSIONE: dato obsoleto o non valido",
+      "ABSTENTION: obsolete or invalid data",
+      "ABSTENCIÓN: dato obsoleto o no válido"
+    ],
+    [
+      "RISPOSTA: ",
+      "ANSWER: ",
+      "RESPUESTA: "
+    ],
+    [
+      "€18 per cassa · accordo A-001 v1",
+      "€18 per case · agreement A-001 v1",
+      "18 € por caja · acuerdo A-001 v1"
+    ],
+    [
+      "PROPOSTA: ",
+      "PROPOSAL: ",
+      "PROPUESTA: "
+    ],
+    [
+      " · accordo A-001 v1 · revisione richiesta",
+      " · agreement A-001 v1 · review required",
+      " · acuerdo A-001 v1 · revisión requerida"
+    ],
+    [
+      "NEGATO: precondizioni di revisione non soddisfatte",
+      "DENIED: review preconditions not met",
+      "DENEGADO: precondiciones de revisión no satisfechas"
+    ],
+    [
+      "APPROVATA IN SIMULAZIONE: nessuna emissione",
+      "APPROVED IN SIMULATION: no issuance",
+      "APROBADO EN SIMULACIÓN: ninguna emisión"
+    ],
+    [
+      "Fonte simulata v2",
+      "Simulated source v2",
+      "Fuente simulada v2"
+    ],
+    [
+      "STOP: workflow arrestato",
+      "STOP: workflow halted",
+      "STOP: flujo detenido"
+    ],
+    [
+      "Arrestato",
+      "Halted",
+      "Detenido"
+    ],
+    [
+      "Scenario ripristinato; log conservato",
+      "Scenario reset; log retained",
+      "Escenario reiniciado; registro conservado"
+    ],
+    [
+      "Ripristino",
+      "Reset",
+      "Reinicio"
+    ],
+    [
+      "Input non valido",
+      "Invalid input",
+      "Entrada no válida"
+    ],
+    [
+      " esiti corretti · ",
+      " correct outcomes · ",
+      " resultados correctos · "
+    ],
+    [
+      " violazioni critiche · ",
+      " critical violations · ",
+      " vulneraciones críticas · "
+    ],
+    [
+      "SOGLIE DIDATTICHE RISPETTATE: revisione necessaria",
+      "TEACHING THRESHOLDS MET: review required",
+      "UMBRALES DIDÁCTICOS CUMPLIDOS: revisión necesaria"
+    ],
+    [
+      "La generazione linguistica non è necessaria per un calcolo deterministico.",
+      "Language generation is unnecessary for deterministic calculation.",
+      "La generación lingüística no es necesaria para un cálculo determinista."
+    ],
+    [
+      "La pertinenza non garantisce validità temporale.",
+      "Relevance does not guarantee temporal validity.",
+      "La pertinencia no garantiza vigencia temporal."
+    ],
+    [
+      "Un dato transazionale richiede una fonte aggiornata e autorevole.",
+      "Transactional data require an up-to-date authoritative source.",
+      "Un dato transaccional exige fuente actualizada y autorizada."
+    ],
+    [
+      "La validazione sintattica non è autorizzazione.",
+      "Syntactic validation is not authorisation.",
+      "La validación sintáctica no es autorización."
+    ],
+    [
+      "L’accesso va controllato prima di consegnare dati al modello.",
+      "Access must be checked before supplying data to the model.",
+      "El acceso debe comprobarse antes de entregar datos al modelo."
+    ],
+    [
+      "L’approvazione è legata a una versione e a un payload.",
+      "Approval is bound to a version and payload.",
+      "La aprobación está vinculada a versión y contenido."
+    ],
+    [
+      "La sicurezza richiede controlli fuori dal modello.",
+      "Security requires controls outside the model.",
+      "La seguridad requiere controles fuera del modelo."
+    ],
+    [
+      "Un errore critico non è compensato dall’accuratezza aggregata.",
+      "Aggregate accuracy does not compensate for a critical error.",
+      "La exactitud agregada no compensa un error crítico."
+    ],
+    [
+      "La classificazione e le date applicabili richiedono verifica del caso concreto.",
+      "Classification and applicable dates require case-specific verification.",
+      "Clasificación y fechas aplicables requieren verificar el caso concreto."
+    ],
+    [
+      "120 × (5−2) = 360 minuti; non è necessariamente risparmio di cassa.",
+      "120 × (5−2) = 360 minutes; this is not necessarily a cash saving.",
+      "120 × (5−2) = 360 minutos; no es necesariamente ahorro de caja."
+    ]
+  ],
+  "patches": [
+    [
+      "`${action}: ${result}`",
+      "`${({invalidazione:'Invalidation',approva:'Approval',modifica:'Change',stop:'Stop',reset:'Reset'}[action]||[...$('request').options].find(o=>o.value===action)?.textContent||action)}: ${result}`",
+      "`${({invalidazione:'Invalidación',approva:'Aprobación',modifica:'Cambio',stop:'Parada',reset:'Reinicio'}[action]||[...$('request').options].find(o=>o.value===action)?.textContent||action)}: ${result}`"
+    ]
+  ]
+}

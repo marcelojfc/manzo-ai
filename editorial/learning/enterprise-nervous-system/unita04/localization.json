@@ -1,0 +1,942 @@
+{
+  "rows": [
+    [
+      "Confini e responsabilità",
+      "Boundaries and responsibilities",
+      "Fronteras y responsabilidades"
+    ],
+    [
+      "Fornitore",
+      "Supplier",
+      "Proveedor"
+    ],
+    [
+      "lotto e acquisto",
+      "lot and purchase",
+      "lote y compra"
+    ],
+    [
+      "Distributore",
+      "Distributor",
+      "Distribuidor"
+    ],
+    [
+      "ordine e prezzo",
+      "order and price",
+      "pedido y precio"
+    ],
+    [
+      "Trasportatore",
+      "Carrier",
+      "Transportista"
+    ],
+    [
+      "prova di consegna",
+      "proof of delivery",
+      "prueba de entrega"
+    ],
+    [
+      "Ristorante",
+      "Restaurant",
+      "Restaurante"
+    ],
+    [
+      "ricezione e verifica",
+      "receipt and verification",
+      "recepción y verificación"
+    ],
+    [
+      "Contratto informativo",
+      "Information contract",
+      "Contrato informativo"
+    ],
+    [
+      "Produttore",
+      "Producer",
+      "Productor"
+    ],
+    [
+      "identità e versione",
+      "identity and version",
+      "identidad y versión"
+    ],
+    [
+      "Evento",
+      "Event",
+      "Evento"
+    ],
+    [
+      "quantità e lotto",
+      "quantity and lot",
+      "cantidad y lote"
+    ],
+    [
+      "Controllo",
+      "Control",
+      "Control"
+    ],
+    [
+      "permessi e duplicati",
+      "permissions and duplicates",
+      "permisos y duplicados"
+    ],
+    [
+      "Consumatore",
+      "Consumer",
+      "Consumidor"
+    ],
+    [
+      "riconciliazione",
+      "reconciliation",
+      "conciliación"
+    ],
+    [
+      "Credibilità del modello",
+      "Model credibility",
+      "Credibilidad del modelo"
+    ],
+    [
+      "Osservazione",
+      "Observation",
+      "Observación"
+    ],
+    [
+      "stato reale",
+      "actual state",
+      "estado real"
+    ],
+    [
+      "Modello",
+      "Model",
+      "Modelo"
+    ],
+    [
+      "ipotesi dichiarate",
+      "declared assumptions",
+      "supuestos declarados"
+    ],
+    [
+      "Scenario",
+      "Scenario",
+      "Escenario"
+    ],
+    [
+      "risultato condizionato",
+      "conditional outcome",
+      "resultado condicionado"
+    ],
+    [
+      "Validazione",
+      "Validation",
+      "Validación"
+    ],
+    [
+      "confronto con realtà",
+      "compare with reality",
+      "comparar con realidad"
+    ],
+    [
+      "Decisione di trasformazione",
+      "Transformation decision",
+      "Decisión de transformación"
+    ],
+    [
+      "AS-IS",
+      "AS-IS",
+      "AS-IS"
+    ],
+    [
+      "evidenze",
+      "evidence",
+      "evidencias"
+    ],
+    [
+      "TO-BE",
+      "TO-BE",
+      "TO-BE"
+    ],
+    [
+      "alternative",
+      "alternatives",
+      "alternativas"
+    ],
+    [
+      "Gate",
+      "Gate",
+      "Gate"
+    ],
+    [
+      "rischi e prove",
+      "risks and tests",
+      "riesgos y pruebas"
+    ],
+    [
+      "Pilota",
+      "Pilot",
+      "Piloto"
+    ],
+    [
+      "misure e rollback",
+      "measures and rollback",
+      "medidas y rollback"
+    ],
+    [
+      "Ecosystem Control Room · Capstone",
+      "Ecosystem Control Room · Capstone",
+      "Ecosystem Control Room · Proyecto final"
+    ],
+    [
+      "1 · Registro della consegna",
+      "1 · Delivery register",
+      "1 · Registro de entrega"
+    ],
+    [
+      "O-001: 40 casse ordinate a €18; S-001: 36 casse consegnate, lotto L-104. Seleziona un evento simulato. Il registro conserva solo un'acquisizione valida; gli eventi non provano la realtà fisica.",
+      "O-001: 40 cases ordered at €18; S-001: 36 delivered, lot L-104. Select a simulated event. The register keeps only one valid acquisition; events do not prove physical reality.",
+      "O-001: 40 cajas pedidas a 18 €; S-001: 36 entregadas, lote L-104. Selecciona un evento simulado. El registro conserva una sola adquisición válida; los eventos no prueban la realidad física."
+    ],
+    [
+      "Evento partner",
+      "Partner event",
+      "Evento del socio"
+    ],
+    [
+      "Consegna valida · 36 casse · L-104",
+      "Valid delivery · 36 cases · L-104",
+      "Entrega válida · 36 cajas · L-104"
+    ],
+    [
+      "Ripetizione dello stesso evento",
+      "Retry of the same event",
+      "Repetición del mismo evento"
+    ],
+    [
+      "Evento senza lotto",
+      "Event without lot",
+      "Evento sin lote"
+    ],
+    [
+      "Stesso ID, quantità diversa",
+      "Same ID, different quantity",
+      "Mismo ID, cantidad distinta"
+    ],
+    [
+      "Partner non autorizzato",
+      "Unauthorised partner",
+      "Socio no autorizado"
+    ],
+    [
+      "Acquisisci evento",
+      "Acquire event",
+      "Adquirir evento"
+    ],
+    [
+      "In attesa di evidenza",
+      "Awaiting evidence",
+      "A la espera de evidencia"
+    ],
+    [
+      "Nessuna quantità validata",
+      "No quantity validated",
+      "Ninguna cantidad validada"
+    ],
+    [
+      "Azzera registro eventi",
+      "Reset event register",
+      "Reiniciar registro de eventos"
+    ],
+    [
+      "Contratto dati: produttore, campi, semantica, versione, rettifica e accessi",
+      "Data contract: producer, fields, semantics, version, correction and access",
+      "Contrato de datos: productor, campos, semántica, versión, rectificación y accesos"
+    ],
+    [
+      "2 · Scenario what-if",
+      "2 · What-if scenario",
+      "2 · Escenario what-if"
+    ],
+    [
+      "Consumo uniforme, nessuna ulteriore entrata; arrivo principale a fine orizzonte. Il deficit cumulato prima dell'arrivo alternativo non viene cancellato retroattivamente; la carenza residua assume arretrati recuperabili.",
+      "Uniform consumption, no further receipts; main delivery at the end of the horizon. Accumulated deficit before alternative delivery is not erased retroactively; residual shortage assumes recoverable backlog.",
+      "Consumo uniforme, sin otras entradas; entrega principal al final del horizonte. El déficit acumulado antes de la alternativa no se borra retroactivamente; la carencia residual supone atrasos recuperables."
+    ],
+    [
+      "Scorte utilizzabili (casse)",
+      "Usable stock (cases)",
+      "Existencias utilizables (cajas)"
+    ],
+    [
+      "Domanda giornaliera (casse)",
+      "Daily demand (cases)",
+      "Demanda diaria (cajas)"
+    ],
+    [
+      "Giorni fino alla consegna principale",
+      "Days until main delivery",
+      "Días hasta la entrega principal"
+    ],
+    [
+      "Quantità alternativa (casse)",
+      "Alternative quantity (cases)",
+      "Cantidad alternativa (cajas)"
+    ],
+    [
+      "Giorno di arrivo alternativa",
+      "Alternative arrival day",
+      "Día de llegada alternativa"
+    ],
+    [
+      "Piano di continuità: trigger, responsabile, modalità degradata, RTO/RPO e prova di recupero",
+      "Continuity plan: trigger, owner, degraded mode, RTO/RPO and recovery evidence",
+      "Plan de continuidad: disparador, responsable, modo degradado, RTO/RPO y prueba de recuperación"
+    ],
+    [
+      "3 · Business case e sensibilità",
+      "3 · Business case and sensitivity",
+      "3 · Business case y sensibilidad"
+    ],
+    [
+      "Modello non attualizzato a flussi mensili costanti; niente tasse, inflazione o valore residuo. Non equivale a una previsione finanziaria.",
+      "Undiscounted model with constant monthly flows; no tax, inflation or residual value. Not a financial forecast.",
+      "Modelo sin descuento y con flujos mensuales constantes; sin impuestos, inflación ni valor residual. No equivale a una previsión financiera."
+    ],
+    [
+      "Investimento iniziale (€)",
+      "Initial investment (€)",
+      "Inversión inicial (€)"
+    ],
+    [
+      "Costi mensili (€)",
+      "Monthly costs (€)",
+      "Costes mensuales (€)"
+    ],
+    [
+      "Beneficio lordo potenziale mensile (€)",
+      "Potential monthly gross benefit (€)",
+      "Beneficio bruto mensual potencial (€)"
+    ],
+    [
+      "Quota realizzabile (%)",
+      "Realisable share (%)",
+      "Proporción realizable (%)"
+    ],
+    [
+      "Orizzonte (mesi)",
+      "Horizon (months)",
+      "Horizonte (meses)"
+    ],
+    [
+      "Ipotesi economiche, evidenze, rischi e doppio conteggio",
+      "Economic assumptions, evidence, risks and double counting",
+      "Supuestos económicos, evidencias, riesgos y doble conteo"
+    ],
+    [
+      "OTIF",
+      "OTIF",
+      "OTIF"
+    ],
+    [
+      "Ordini nel perimetro",
+      "Orders within scope",
+      "Pedidos en el alcance"
+    ],
+    [
+      "Ordini puntuali E completi",
+      "Orders on time AND in full",
+      "Pedidos puntuales Y completos"
+    ],
+    [
+      "4 · Dossier professionale",
+      "4 · Professional dossier",
+      "4 · Dosier profesional"
+    ],
+    [
+      "Integra le evidenze U1–U3. I campi sono note locali, non test di conformità.",
+      "Integrate U1–U3 evidence. Fields are local notes, not compliance tests.",
+      "Integra evidencias U1–U3. Los campos son notas locales, no pruebas de conformidad."
+    ],
+    [
+      "AS-IS · attori, fonti, rischi e dipendenze",
+      "AS-IS · actors, sources, risks and dependencies",
+      "AS-IS · actores, fuentes, riesgos y dependencias"
+    ],
+    [
+      "TO-BE · architettura, integrazione e alternative",
+      "TO-BE · architecture, integration and alternatives",
+      "TO-BE · arquitectura, integración y alternativas"
+    ],
+    [
+      "IA · perimetro, accessi, astensione, arresto, prove negative",
+      "AI · scope, access, abstention, stop, negative tests",
+      "IA · alcance, accesos, abstención, parada, pruebas negativas"
+    ],
+    [
+      "Roadmap 30/60/90 · responsabili, criteri, rollback",
+      "30/60/90 roadmap · owners, criteria, rollback",
+      "Hoja de ruta 30/60/90 · responsables, criterios, rollback"
+    ],
+    [
+      "Peer review · obiezioni, evidenze mancanti, decisione motivata",
+      "Peer review · objections, missing evidence, justified decision",
+      "Revisión por pares · objeciones, evidencias ausentes, decisión justificada"
+    ],
+    [
+      "5 · Gate e rubrica",
+      "5 · Gates and rubric",
+      "5 · Gates y rúbrica"
+    ],
+    [
+      "Autovalutazione del caso simulato: il valore «superato» richiede un riferimento a una prova; non certifica che la prova sia valida.",
+      "Self-assessment of the simulated case: a pass requires an evidence reference; it does not certify that the evidence is valid.",
+      "Autoevaluación del caso simulado: el valor «superado» requiere referencia a una prueba; no certifica que sea válida."
+    ],
+    [
+      "1. Una tratta è completata, ma mancano quattro casse. Quale stato commerciale?",
+      "1. A route is complete, but four cases are missing. Which commercial status?",
+      "1. Una ruta está completada, pero faltan cuatro cajas. ¿Qué estado comercial?"
+    ],
+    [
+      "Ordine completamente evaso",
+      "Order fully fulfilled",
+      "Pedido servido por completo"
+    ],
+    [
+      "Consegna parziale da riconciliare",
+      "Partial delivery to reconcile",
+      "Entrega parcial por conciliar"
+    ],
+    [
+      "Fattura pagata",
+      "Invoice paid",
+      "Factura pagada"
+    ],
+    [
+      "2. Un partner invia l’evento senza lotto. Come agire?",
+      "2. A partner sends an event without a lot. What should happen?",
+      "2. Un socio envía evento sin lote. ¿Cómo actuar?"
+    ],
+    [
+      "Indovinare il lotto",
+      "Guess the lot",
+      "Adivinar el lote"
+    ],
+    [
+      "Accettare senza registrare",
+      "Accept without recording",
+      "Aceptar sin registrar"
+    ],
+    [
+      "Sospendere il collegamento e chiedere rettifica",
+      "Suspend the link and request a correction",
+      "Suspender el vínculo y pedir rectificación"
+    ],
+    [
+      "3. Il Data Act consente di consultare ogni ERP di un partner?",
+      "3. Does the Data Act permit querying any partner ERP?",
+      "3. ¿El Data Act permite consultar cualquier ERP de un socio?"
+    ],
+    [
+      "No, occorrono ambito e condizioni applicabili",
+      "No, applicable scope and conditions are required",
+      "No, hacen falta ámbito y condiciones aplicables"
+    ],
+    [
+      "Sì, per qualsiasi impresa",
+      "Yes, for any enterprise",
+      "Sí, para cualquier empresa"
+    ],
+    [
+      "Sì se si usa una API",
+      "Yes if an API is used",
+      "Sí si se usa una API"
+    ],
+    [
+      "4. 72 casse, domanda 24 al giorno, attesa 5 giorni. Carenza senza alternative?",
+      "4. 72 cases, demand 24 per day, waiting 5 days. Shortage without alternatives?",
+      "4. 72 cajas, demanda 24 al día, espera 5 días. ¿Déficit sin alternativas?"
+    ],
+    [
+      "5. Il modello what-if produce numeri corretti. È un digital twin sincronizzato?",
+      "5. The what-if model calculates correctly. Is it a synchronised digital twin?",
+      "5. El modelo what-if calcula correctamente. ¿Es un gemelo digital sincronizado?"
+    ],
+    [
+      "Sì sempre",
+      "Always yes",
+      "Sí siempre"
+    ],
+    [
+      "Sì se ha un grafico",
+      "Yes if it has a chart",
+      "Sí si tiene un gráfico"
+    ],
+    [
+      "No, manca il collegamento con lo stato reale",
+      "No, it lacks connection to the real state",
+      "No, falta conexión con estado real"
+    ],
+    [
+      "6. Un POST al fornitore va in timeout. Prima azione?",
+      "6. A supplier POST times out. First action?",
+      "6. Un POST al proveedor agota el tiempo. ¿Primera acción?"
+    ],
+    [
+      "Verificare esito e identità dell’operazione",
+      "Verify outcome and operation identity",
+      "Verificar resultado e identidad de operación"
+    ],
+    [
+      "Duplicare l’ordine",
+      "Duplicate the order",
+      "Duplicar el pedido"
+    ],
+    [
+      "Dare per certo il fallimento",
+      "Assume failure is certain",
+      "Dar por cierto el fallo"
+    ],
+    [
+      "7. 100 ordini; 94 puntuali, 96 completi, 91 entrambi. OTIF?",
+      "7. 100 orders; 94 on time, 96 in full, 91 both. OTIF?",
+      "7. 100 pedidos; 94 puntuales, 96 completos, 91 ambos. ¿OTIF?"
+    ],
+    [
+      "8. 4800 iniziali, 200/mese di costi, 600/mese di benefici realizzati. Payback?",
+      "8. 4800 initial, 200/month costs, 600/month realised benefits. Payback?",
+      "8. 4800 iniciales, 200/mes de costes, 600/mes de beneficios realizados. ¿Payback?"
+    ],
+    [
+      "8 mesi",
+      "8 months",
+      "8 meses"
+    ],
+    [
+      "24 mesi",
+      "24 months",
+      "24 meses"
+    ],
+    [
+      "12 mesi",
+      "12 months",
+      "12 meses"
+    ],
+    [
+      "9. Un buon ROI compensa un accesso non autorizzato?",
+      "9. Does a good ROI compensate for unauthorised access?",
+      "9. ¿Un buen ROI compensa acceso no autorizado?"
+    ],
+    [
+      "No, il rischio critico blocca il pilota",
+      "No, critical risk blocks the pilot",
+      "No, el riesgo crítico bloquea el piloto"
+    ],
+    [
+      "Sì se supera il 20%",
+      "Yes if above 20%",
+      "Sí si supera el 20%"
+    ],
+    [
+      "Sì se il fornitore lo accetta",
+      "Yes if the supplier accepts it",
+      "Sí si el proveedor lo acepta"
+    ],
+    [
+      "10. Quale prova sostiene il passaggio a un pilota?",
+      "10. Which evidence supports proceeding to a pilot?",
+      "10. ¿Qué prueba respalda pasar a piloto?"
+    ],
+    [
+      "Una dashboard gradevole",
+      "An attractive dashboard",
+      "Un cuadro de mando atractivo"
+    ],
+    [
+      "Evidenze, controlli negativi, rollback e revisione",
+      "Evidence, negative controls, rollback and review",
+      "Evidencias, controles negativos, rollback y revisión"
+    ],
+    [
+      "Il punteggio del quiz da solo",
+      "Quiz score alone",
+      "Solo puntuación del cuestionario"
+    ]
+  ],
+  "attrs": [
+    [
+      "Fornitore|lotto e acquisto; Distributore|ordine e prezzo; Trasportatore|prova di consegna; Ristorante|ricezione e verifica",
+      "Supplier: lot and purchase; Distributor: order and price; Carrier: proof of delivery; Restaurant: receipt and verification",
+      "Proveedor: lote y compra; Distribuidor: pedido y precio; Transportista: prueba de entrega; Restaurante: recepción y verificación"
+    ],
+    [
+      "Produttore|identità e versione; Evento|quantità e lotto; Controllo|permessi e duplicati; Consumatore|riconciliazione",
+      "Producer: identity and version; Event: quantity and lot; Control: permissions and duplicates; Consumer: reconciliation",
+      "Productor: identidad y versión; Evento: cantidad y lote; Control: permisos y duplicados; Consumidor: conciliación"
+    ],
+    [
+      "Osservazione|stato reale; Modello|ipotesi dichiarate; Scenario|risultato condizionato; Validazione|confronto con realtà",
+      "Observation: actual state; Model: declared assumptions; Scenario: conditional outcome; Validation: compare with reality",
+      "Observación: estado real; Modelo: supuestos declarados; Escenario: resultado condicionado; Validación: comparar con realidad"
+    ],
+    [
+      "AS-IS|evidenze; TO-BE|alternative; Gate|rischi e prove; Pilota|misure e rollback",
+      "AS-IS: evidence; TO-BE: alternatives; Gate: risks and tests; Pilot: measures and rollback",
+      "AS-IS: evidencias; TO-BE: alternativas; Gate: riesgos y pruebas; Piloto: medidas y rollback"
+    ]
+  ],
+  "words": [
+    [
+      "RPO",
+      "Recovery point objective (acronym)",
+      "Objetivo de punto de recuperación (sigla)"
+    ],
+    [
+      "ROLLBACK",
+      "Controlled return to the previous state",
+      "Regreso controlado al estado anterior (inglés)"
+    ],
+    [
+      "RTO",
+      "Recovery time objective (acronym)",
+      "Objetivo de tiempo de recuperación (sigla)"
+    ],
+    [
+      "ROI",
+      "Return relative to cost (acronym)",
+      "Retorno respecto al coste (sigla)"
+    ],
+    [
+      "LOT",
+      "Identified group of products",
+      "Conjunto identificado de productos (inglés)"
+    ],
+    [
+      "TCO",
+      "Total cost of ownership (acronym)",
+      "Coste total de propiedad (sigla)"
+    ],
+    [
+      "OTIF",
+      "On time and in full (acronym)",
+      "Puntual y completo (sigla inglesa)"
+    ],
+    [
+      "EPCIS",
+      "GS1 standard for visibility events",
+      "Estándar GS1 de eventos de visibilidad"
+    ]
+  ],
+  "messages": [
+    [
+      "Consegna valida",
+      "Valid delivery",
+      "Entrega válida"
+    ],
+    [
+      "Stesso ID e contenuto",
+      "Same ID and content",
+      "Mismo ID y contenido"
+    ],
+    [
+      "Lotto mancante",
+      "Missing lot",
+      "Lote ausente"
+    ],
+    [
+      "Stesso ID e contenuto diverso",
+      "Same ID and different content",
+      "Mismo ID y contenido distinto"
+    ],
+    [
+      "Partner non autorizzato",
+      "Unauthorised partner",
+      "Socio no autorizado"
+    ],
+    [
+      "36 casse validate · residuo 4 · atteso ",
+      "36 cases validated · remaining 4 · expected ",
+      "36 cajas validadas · pendientes 4 · esperado "
+    ],
+    [
+      " · scostamento ",
+      " · difference ",
+      " · diferencia "
+    ],
+    [
+      "Nessuna quantità validata",
+      "No quantity validated",
+      "Ninguna cantidad validada"
+    ],
+    [
+      " · ANOMALIA APERTA: blocco pilota; azzerare solo per nuova simulazione",
+      " · OPEN ANOMALY: pilot blocked; reset only for a new simulation",
+      " · ANOMALÍA ABIERTA: piloto bloqueado; reiniciar solo para nueva simulación"
+    ],
+    [
+      "In attesa di evidenza",
+      "Awaiting evidence",
+      "A la espera de evidencia"
+    ],
+    [
+      "Dati non validi: inserire interi non negativi.",
+      "Invalid data: enter non-negative integers.",
+      "Datos no válidos: introduce enteros no negativos."
+    ],
+    [
+      "Domanda: ",
+      "Demand: ",
+      "Demanda: "
+    ],
+    [
+      " casse · carenza senza alternativa: ",
+      " cases · shortage without alternative: ",
+      " cajas · déficit sin alternativa: "
+    ],
+    [
+      " · deficit prima dell’arrivo: ",
+      " · deficit before arrival: ",
+      " · déficit antes de llegada: "
+    ],
+    [
+      " · carenza residua: ",
+      " · residual shortage: ",
+      " · carencia residual: "
+    ],
+    [
+      " · alternativa ",
+      " · alternative ",
+      " · alternativa "
+    ],
+    [
+      "inclusa",
+      "included",
+      "incluida"
+    ],
+    [
+      "esclusa (non prima dell’orizzonte)",
+      "excluded (not before horizon end)",
+      "excluida (no antes del fin del horizonte)"
+    ],
+    [
+      "'n.d.'",
+      "'n/a'",
+      "'n.d.'"
+    ],
+    [
+      "non raggiunto",
+      "not reached",
+      "no alcanzado"
+    ],
+    [
+      " mesi",
+      " months",
+      " meses"
+    ],
+    [
+      "Dati non validi",
+      "Invalid data",
+      "Datos no válidos"
+    ],
+    [
+      " · beneficio lordo ",
+      " · gross benefit ",
+      " · beneficio bruto "
+    ],
+    [
+      " · netto ",
+      " · net ",
+      " · neto "
+    ],
+    [
+      "Realizzazione ",
+      "Realisation ",
+      "Realización "
+    ],
+    [
+      "Fonti e responsabilità",
+      "Sources and responsibilities",
+      "Fuentes y responsabilidades"
+    ],
+    [
+      "Integrità e riconciliazione",
+      "Integrity and reconciliation",
+      "Integridad y conciliación"
+    ],
+    [
+      "Accessi e segregazione",
+      "Access and segregation",
+      "Accesos y segregación"
+    ],
+    [
+      "Astensione, stop e prove negative",
+      "Abstention, stop and negative tests",
+      "Abstención, parada y pruebas negativas"
+    ],
+    [
+      "Continuità e responsabilità partner",
+      "Continuity and partner responsibilities",
+      "Continuidad y responsabilidades de socios"
+    ],
+    [
+      "Diagnosi AS-IS e fonti",
+      "AS-IS diagnosis and sources",
+      "Diagnóstico AS-IS y fuentes"
+    ],
+    [
+      "Integrazione e contratti",
+      "Integration and contracts",
+      "Integración y contratos"
+    ],
+    [
+      "IA operativa e controllo",
+      "Operational AI and control",
+      "IA operativa y control"
+    ],
+    [
+      "Resilienza e tracciabilità",
+      "Resilience and traceability",
+      "Resiliencia y trazabilidad"
+    ],
+    [
+      "Valutazione economica",
+      "Economic assessment",
+      "Evaluación económica"
+    ],
+    [
+      "Roadmap e difesa",
+      "Roadmap and defence",
+      "Hoja de ruta y defensa"
+    ],
+    [
+      ">Esito<",
+      ">Outcome<",
+      ">Resultado<"
+    ],
+    [
+      "Non verificato",
+      "Not verified",
+      "No verificado"
+    ],
+    [
+      "Non superato",
+      "Failed",
+      "No superado"
+    ],
+    [
+      "Superato nel caso simulato",
+      "Passed in simulated case",
+      "Superado en caso simulado"
+    ],
+    [
+      "Riferimento alla prova",
+      "Evidence reference",
+      "Referencia a la prueba"
+    ],
+    [
+      " punti)",
+      " points)",
+      " puntos)"
+    ],
+    [
+      "Assente · 0%",
+      "Absent · 0%",
+      "Ausente · 0%"
+    ],
+    [
+      "Parziale · 50%",
+      "Partial · 50%",
+      "Parcial · 50%"
+    ],
+    [
+      "Completo con limiti · 75%",
+      "Complete with limits · 75%",
+      "Completo con límites · 75%"
+    ],
+    [
+      "Riproducibile · 100%",
+      "Reproducible · 100%",
+      "Reproducible · 100%"
+    ],
+    [
+      "Rubrica ",
+      "Rubric ",
+      "Rúbrica "
+    ],
+    [
+      "CONDIZIONI DICHIARATE PER PROPOSTA DI PILOTA DIDATTICO — revisione umana necessaria",
+      "DECLARED CONDITIONS FOR TEACHING PILOT PROPOSAL — human review required",
+      "CONDICIONES DECLARADAS PARA PROPUESTA DE PILOTO DIDÁCTICO — revisión humana necesaria"
+    ],
+    [
+      "NO-GO / PENDING — verificare dati, dossier, prove e rubrica",
+      "NO-GO / PENDING — verify data, dossier, tests and rubric",
+      "NO-GO / PENDING — verificar datos, dosier, pruebas y rúbrica"
+    ],
+    [
+      "Autovalutazione didattica; non autorizza la produzione.",
+      "Teaching self-assessment; does not authorise production.",
+      "Autoevaluación didáctica; no autoriza producción."
+    ],
+    [
+      "Dossier preparato per il download.",
+      "Dossier prepared for download.",
+      "Dosier preparado para descargar."
+    ],
+    [
+      "La semantica della tratta non coincide con quella dell’ordine.",
+      "Route semantics differ from order semantics.",
+      "La semántica de la ruta no coincide con la del pedido."
+    ],
+    [
+      "Non inventare una relazione di tracciabilità.",
+      "Do not invent a traceability relationship.",
+      "No inventes una relación de trazabilidad."
+    ],
+    [
+      "Il diritto di accesso non è indiscriminato.",
+      "The right of access is not unrestricted.",
+      "El derecho de acceso no es indiscriminado."
+    ],
+    [
+      "120 − 72 = 48 casse.",
+      "120 − 72 = 48 cases.",
+      "120 − 72 = 48 cajas."
+    ],
+    [
+      "Una simulazione statica non dimostra sincronizzazione.",
+      "A static simulation does not demonstrate synchronisation.",
+      "Una simulación estática no demuestra sincronización."
+    ],
+    [
+      "Il timeout non esclude un effetto già avvenuto.",
+      "A timeout does not rule out an effect already occurring.",
+      "Un timeout no descarta un efecto ya ocurrido."
+    ],
+    [
+      "Il numeratore è l’intersezione osservata.",
+      "The numerator is the observed intersection.",
+      "El numerador es la intersección observada."
+    ],
+    [
+      "4800/(600−200) = 12 mesi.",
+      "4800/(600−200) = 12 months.",
+      "4800/(600−200) = 12 meses."
+    ],
+    [
+      "I gate critici sono non compensabili.",
+      "Critical gates cannot be compensated for.",
+      "Los gates críticos no son compensables."
+    ],
+    [
+      "La decisione richiede evidenze riproducibili, non sola conoscenza teorica.",
+      "The decision requires reproducible evidence, not theoretical knowledge alone.",
+      "La decisión exige evidencias reproducibles, no solo conocimiento teórico."
+    ]
+  ],
+  "patches": [
+    [
+      "code+' · '+evs[e][1]",
+      "({APPLICATO:'APPLIED',DUPLICATO:'DUPLICATE',SOSPESO:'SUSPENDED',CONFLITTO:'CONFLICT',NEGATO:'DENIED'}[code]||code)+' · '+evs[e][1]",
+      "({APPLICATO:'APLICADO',DUPLICATO:'DUPLICADO',SOSPESO:'SUSPENDIDO',CONFLITTO:'CONFLICTO',NEGATO:'DENEGADO'}[code]||code)+' · '+evs[e][1]"
+    ]
+  ]
+}
