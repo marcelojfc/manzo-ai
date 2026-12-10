@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """MANZO AI Home v2 — QUESTION > EVIDENCE > DECISION, IT/EN/ES.
 
-Published trilingual Home. Preserve the Scatola artwork, shared Academy cards,
+Published trilingual Home. Render Cognitive Flow artwork; preserve shared Academy cards,
 footer and language gateway while improving the first learning step.
 Reads exact destinations and titles from existing Academy and the 7 real Home
 course cards; appends a minimal, unstyled-by-default index to each Academy
@@ -47,7 +47,7 @@ PAGES={
   "lead":"Nella prima lezione distingui IA, chatbot e automazione. Con un breve esercizio inizi a riconoscere quando verificare un risultato.",
   "primary":"Inizia la prima lezione",
   "secondary":"Esplora il catalogo",
-  "magic_alt":"La scatola sembra una magia. Aprirla significa vedere il metodo: domanda, verifica e decisione.",
+  "magic_alt":"Tre tappe connesse del metodo: la domanda, il metodo e la prova.",
   "magic_note":"La magia incuriosisce. Il metodo ti rende autonomo.",
   "pause":"Metti in pausa l’animazione","play":"Riprendi l’animazione",
   "pause_short":"Pausa","play_short":"Riprendi","lab_label":"Conoscenza e prompt",
@@ -96,7 +96,7 @@ PAGES={
   "lead":"In your first lesson, distinguish AI, chatbots and automation. A short exercise helps you recognise when a result needs checking.",
   "primary":"Start your first lesson",
   "secondary":"Explore the catalogue",
-  "magic_alt":"The box looks like magic. Opening it reveals a method: question, verification and decision.",
+  "magic_alt":"Three connected stages of the method: the question, the method and the evidence.",
   "magic_note":"Magic sparks curiosity. Method builds independence.",
   "pause":"Pause the animation","play":"Resume the animation",
   "pause_short":"Pause","play_short":"Resume","lab_label":"Knowledge & Prompt Lab",
@@ -145,7 +145,7 @@ PAGES={
   "lead":"En tu primera lección distinguirás IA, chatbots y automatización. Un breve ejercicio te ayuda a reconocer cuándo comprobar un resultado.",
   "primary":"Empieza tu primera lección",
   "secondary":"Explora el catálogo",
-  "magic_alt":"La caja parece magia. Al abrirse muestra un método: pregunta, comprobación y decisión.",
+  "magic_alt":"Tres etapas conectadas del método: la pregunta, el método y la prueba.",
   "magic_note":"La magia despierta curiosidad. El método te da autonomía.",
   "pause":"Pausar la animación","play":"Reanudar la animación",
   "pause_short":"Pausar","play_short":"Reanudar","lab_label":"Conocimiento y prompts",
@@ -341,124 +341,51 @@ def icon(i):
          f'stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">{ICONS[i]}</svg>')
 
 def magic_box(loc):
+ """Cognitive Flow: one original SVG, with three localized learning stages.
+ Keep the established JS hooks and pause/reduced-motion behaviour.
+ """
  d=PAGES[loc]
- # Original vector construction, no external animation runtime or image files.
- # Isometric translucent walls and independently articulated flaps.
- # Emerging icons render AFTER all flaps: no capping or painter overlap.
- scene='''<svg class="ma-v2-box-svg" viewBox="0 0 560 500" aria-hidden="true" focusable="false">
+ scene='''<svg class="ma-cf-flow-svg" data-ma-cognitive-flow="v1" viewBox="0 0 640 500" aria-hidden="true" focusable="false">
  <defs>
-   <linearGradient id="ma-v3-left" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0" stop-color="#e2fbff" stop-opacity=".82"/>
-     <stop offset=".54" stop-color="#5fbed9" stop-opacity=".52"/>
-     <stop offset="1" stop-color="#1e7fac" stop-opacity=".68"/>
+   <linearGradient id="ma-cf-glass" x1="0%" y1="100%" x2="95%" y2="0%">
+     <stop offset="0" stop-color="#b6d2f3" stop-opacity=".24"/>
+     <stop offset=".25" stop-color="#eaffff" stop-opacity=".85"/>
+     <stop offset=".48" stop-color="#739ed9" stop-opacity=".65"/>
+     <stop offset=".71" stop-color="#c1f3fc" stop-opacity=".84"/>
+     <stop offset="1" stop-color="#315fba" stop-opacity=".30"/>
    </linearGradient>
-   <linearGradient id="ma-v3-right" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0" stop-color="#d7f8ff" stop-opacity=".78"/>
-     <stop offset=".55" stop-color="#4aa5c6" stop-opacity=".58"/>
-     <stop offset="1" stop-color="#22648f" stop-opacity=".72"/>
+   <linearGradient id="ma-cf-edge" x1="0%" y1="100%" x2="100%" y2="0%">
+     <stop offset="0" stop-color="#3b67b0" stop-opacity=".30"/>
+     <stop offset=".42" stop-color="#0a58ff" stop-opacity=".68"/>
+     <stop offset=".7" stop-color="#6ce8ed" stop-opacity=".9"/>
+     <stop offset="1" stop-color="#d8f6ff" stop-opacity=".24"/>
    </linearGradient>
-   <linearGradient id="ma-v3-left-flap" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0" stop-color="#f5ffff" stop-opacity=".96"/>
-     <stop offset="1" stop-color="#64c9e1" stop-opacity=".77"/>
-   </linearGradient>
-   <linearGradient id="ma-v3-right-flap" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0" stop-color="#eafcff" stop-opacity=".93"/>
-     <stop offset="1" stop-color="#68b2db" stop-opacity=".8"/>
-   </linearGradient>
-   <linearGradient id="ma-v3-opening" x1="0" y1="0" x2="0" y2="1">
-     <stop offset="0" stop-color="#125e89"/><stop offset="1" stop-color="#0b3a6b"/>
-   </linearGradient>
-   <radialGradient id="ma-v3-light">
-     <stop offset="0" stop-color="#bdfaff" stop-opacity=".88"/>
-     <stop offset=".7" stop-color="#84d9fa" stop-opacity=".2"/>
-     <stop offset="1" stop-color="#7cccf7" stop-opacity="0"/>
-   </radialGradient>
-   <linearGradient id="ma-v3-card" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>
-     <stop offset="1" stop-color="#c9eefa" stop-opacity=".91"/>
-   </linearGradient>
+   <radialGradient id="ma-cf-halo"><stop offset="0" stop-color="#7cdeed" stop-opacity=".45"/><stop offset="1" stop-color="#dceeff" stop-opacity="0"/></radialGradient>
  </defs>
- <ellipse cx="278" cy="437" rx="158" ry="25" fill="#23668c" opacity=".10"/>
- <ellipse cx="279" cy="412" rx="137" ry="48" fill="url(#ma-v3-light)" opacity=".64"/>
- <g class="ma-v2-orbit" fill="none" stroke="#80c5d6" opacity=".36">
-   <ellipse cx="278" cy="284" rx="198" ry="98" stroke-dasharray="3 12"/>
-   <ellipse cx="280" cy="286" rx="164" ry="80" stroke-dasharray="2 16"/>
+ <ellipse cx="355" cy="248" rx="290" ry="235" fill="url(#ma-cf-halo)"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-25 440 C105 465 134 294 248 306 S441 400 470 250 S435 105 622 -15" stroke="#7194c6" stroke-width="76" opacity=".14"/>
+   <path d="M-25 440 C105 465 134 294 248 306 S441 400 470 250 S435 105 622 -15" stroke="url(#ma-cf-glass)" stroke-width="66"/>
+   <path d="M-25 440 C105 465 134 294 248 306 S441 400 470 250 S435 105 622 -15" stroke="#f6ffff" stroke-width="47" opacity=".46"/>
+   <path d="M-25 440 C105 465 134 294 248 306 S441 400 470 250 S435 105 622 -15" stroke="url(#ma-cf-edge)" stroke-width="4" opacity=".65"/>
+   <path d="M25 500 C-5 352 217 407 275 270 S237 70 424 125 S551 75 670 8" stroke="#89a5d7" stroke-width="70" opacity=".18"/>
+   <path d="M25 500 C-5 352 217 407 275 270 S237 70 424 125 S551 75 670 8" stroke="url(#ma-cf-glass)" stroke-width="61"/>
+   <path d="M25 500 C-5 352 217 407 275 270 S237 70 424 125 S551 75 670 8" stroke="#f3ffff" stroke-width="38" opacity=".55"/>
+   <path d="M25 500 C-5 352 217 407 275 270 S237 70 424 125 S551 75 670 8" stroke="url(#ma-cf-edge)" stroke-width="3"/>
+   <path d="M90 416 C196 472 201 235 354 225 S514 298 544 151 S507 52 570 -20" stroke="#e9fdff" stroke-width="24" opacity=".9"/>
+   <path d="M90 416 C196 472 201 235 354 225 S514 298 544 151 S507 52 570 -20" stroke="url(#ma-cf-edge)" stroke-width="2.5"/>
+   <path class="ma-cf-signal" d="M25 500 C-5 352 217 407 275 270 S237 70 424 125 S551 75 670 8" stroke="#fff" stroke-width="5" stroke-dasharray="14 86"/>
+   <path d="M128 320 C156 250 210 230 275 270 M354 225 C400 200 440 201 470 250 M424 125 Q482 94 544 151" stroke="#458bcc" stroke-width="1.6" opacity=".65"/>
  </g>
- <g class="ma-v2-beam" aria-hidden="true">
-   <path d="M280 315 195 122Q280 65 365 122Z" fill="url(#ma-v3-light)" opacity=".66"/>
-   <path d="M280 328V132" stroke="#70dbea" stroke-width="3" opacity=".4"/>
-   <circle cx="280" cy="245" r="116" fill="url(#ma-v3-light)" opacity=".38"/>
- </g>
- <g class="ma-v2-box">
-   <!-- Dark opening establishes genuine depth behind transparent prism walls. -->
-   <path class="ma-v2-cavity" d="M140 289 280 212 420 289 280 364Z"
-         fill="url(#ma-v3-opening)" stroke="#4ab5d2" stroke-width="5"/>
-   <path d="M158 290 280 226 401 291 280 351Z" fill="none"
-         stroke="#98e7f2" stroke-width="1.5" opacity=".65"/>
-   <!-- Perspective left and right walls; geometric lines are low-opacity wireframe. -->
-   <path d="M140 289 280 364 280 427 140 354Z"
-         fill="url(#ma-v3-left)" stroke="#46bedc" stroke-width="3"/>
-   <path d="M280 364 420 289 420 354 280 427Z"
-         fill="url(#ma-v3-right)" stroke="#4bb5d7" stroke-width="3"/>
-   <g fill="none" stroke="#b4f6ff" stroke-width="1.35" opacity=".58">
-     <path d="M140 289 208 394 280 364 140 354 208 323 280 427 140 289"/>
-     <path d="M280 364 353 394 420 289 353 323 280 427 420 354 280 364"/>
-     <path d="M140 319 280 396 420 319M176 309 176 373M244 345 244 408M315 346 315 407M386 308 386 372"/>
-   </g>
-   <g fill="#d9ffff" opacity=".72">
-     <circle cx="140" cy="289" r="3.5"/><circle cx="280" cy="364" r="3.5"/>
-     <circle cx="420" cy="289" r="3.5"/><circle cx="280" cy="427" r="3.5"/>
-     <circle cx="140" cy="354" r="3"/><circle cx="420" cy="354" r="3"/>
-   </g>
-   <!-- Two independent hinged wings, not an opaque cap passing over the icons. -->
-   <g class="ma-v2-lid">
-     <g class="ma-v2-flap ma-v2-flap-left">
-       <path d="M140 287 280 210 280 362Z" fill="url(#ma-v3-left-flap)"
-             stroke="#3ca8c8" stroke-width="3" stroke-linejoin="round"/>
-       <path d="M140 287 280 362 280 373 140 299Z"
-             fill="#67b6d1" fill-opacity=".58" stroke="#50b0c8" stroke-width="1.5"/>
-       <path d="M160 287 268 225 268 338" stroke="#fff" stroke-width="1.8"
-             opacity=".55" fill="none"/>
-     </g>
-     <g class="ma-v2-flap ma-v2-flap-right">
-       <path d="M280 210 420 287 280 362Z" fill="url(#ma-v3-right-flap)"
-             stroke="#3596bc" stroke-width="3" stroke-linejoin="round"/>
-       <path d="M280 362 420 287 420 299 280 373Z"
-             fill="#4b9cc4" fill-opacity=".62" stroke="#50b0c8" stroke-width="1.5"/>
-       <path d="M293 228 401 287 293 340" stroke="#fff" stroke-width="1.8"
-             opacity=".48" fill="none"/>
-     </g>
-   </g>
- </g>
- <!-- Painter order + rise position keep all learning symbols above the flaps. -->
- <g class="ma-v2-artifacts">
-   <g class="ma-v2-artifact ma-v2-a">
-     <rect x="143" y="193" width="76" height="75" rx="17"
-           fill="url(#ma-v3-card)" stroke="#44add2" stroke-width="2.5"/>
-     <path d="M166 220c1-10 12-17 23-11 10 6 9 17-1 24-5 4-6 6-6 11"
-           fill="none" stroke="#267fa9" stroke-width="5" stroke-linecap="round"/>
-     <circle cx="181" cy="254" r="3.5" fill="#267fa9"/>
-   </g>
-   <g class="ma-v2-artifact ma-v2-b">
-     <rect x="243" y="145" width="77" height="75" rx="17"
-           fill="url(#ma-v3-card)" stroke="#4a9bd3" stroke-width="2.5"/>
-     <rect x="261" y="166" width="12" height="12" rx="3" fill="#2f86ae"/>
-     <rect x="283" y="166" width="17" height="12" rx="3" fill="#81d3df"/>
-     <path d="M261 190h39M261 202h28" fill="none"
-           stroke="#3787b1" stroke-width="4" stroke-linecap="round"/>
-   </g>
-   <g class="ma-v2-artifact ma-v2-c">
-     <rect x="343" y="193" width="76" height="75" rx="17"
-           fill="url(#ma-v3-card)" stroke="#3baea6" stroke-width="2.5"/>
-     <circle cx="381" cy="230" r="21" fill="#e1faf1" stroke="#60bcb4" stroke-width="2"/>
-     <path d="m369 230 8 9 16-19" fill="none"
-           stroke="#168a7e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-   </g>
+ <g fill="#eaffff" stroke="#1473a9" stroke-width="1.6">
+   <circle data-ma-cf-node="1" cx="128" cy="320" r="7"/>
+   <circle data-ma-cf-node="2" cx="354" cy="225" r="7"/>
+   <circle data-ma-cf-node="3" cx="544" cy="151" r="7"/>
  </g>
  </svg>'''
- return ('<figure class="ma-v2-magic" aria-label="'+e(d['magic_alt'])+'">'
-         '<div class="ma-v2-magic-stage">'+scene+'</div>'
-         '<div class="ma-v2-magic-steps">'+''.join('<span>'+e(t)+'</span>' for t in d['magic_steps'])+'</div>'
+ return ('<figure class="ma-v2-magic ma-cf-figure" aria-label="'+e(d['magic_alt'])+'">'
+         '<div class="ma-v2-magic-stage ma-cf-stage">'+scene+'</div>'
+         '<ol class="ma-v2-magic-steps ma-cf-steps">'+''.join('<li><span data-ma-cf-step="'+str(i)+'">'+e(t)+'</span></li>' for i,t in enumerate(d['magic_steps'],1))+'</ol>'
          '<figcaption>'+e(d['magic_note'])+'</figcaption>'
          '<button type="button" hidden class="ma-v2-motion-toggle" data-ma-v2-motion-control '
          'aria-pressed="false" aria-label="'+e(d['pause'])+'" '
@@ -657,17 +584,17 @@ def publish(site,verify=False):
     raise RuntimeError("Home entry points must use the shared Academy card component "+locale)
    if f'{BASE}assets/learning-experience/guide.css' not in html:
     raise RuntimeError("Native Academy styling absent from Home "+locale)
-   if html.count('class="ma-v2-flap ma-v2-flap-left"')!=1 or html.count('class="ma-v2-flap ma-v2-flap-right"')!=1:
-    raise RuntimeError("3D glass-box must have two independently articulated flaps "+locale)
-   if html.count('class="ma-v2-artifact ma-v2-')!=3:
-    raise RuntimeError("3D glass-box must expose three emerging learning symbols "+locale)
-   if html.count('class="ma-v2-beam"')!=1 or 'ma-v3-left' not in html:
-    raise RuntimeError("3D translucent body and light beam missing "+locale)
-   # SVG painter order is significant: the lid must not obscure the emerging symbols.
-   box_start=html.find('<g class="ma-v2-box">')
-   symbols_start=html.find('<g class="ma-v2-artifacts">')
-   if box_start<0 or symbols_start<=box_start:
-    raise RuntimeError("Magic-box artwork must render emerging symbols above the lid "+locale)
+   # Cognitive Flow supersedes the approved box metaphor; protect the new visual
+   # and its pedagogical/accessibility contract instead of bypassing the gate.
+   if html.count('data-ma-cognitive-flow="v1"')!=1:
+    raise RuntimeError("Missing or duplicated Cognitive Flow artwork "+locale)
+   if 'viewBox="0 0 640 500" aria-hidden="true" focusable="false"' not in html:
+    raise RuntimeError("Decorative artwork accessibility contract lost "+locale)
+   for step,label in enumerate(PAGES[locale]['magic_steps'],1):
+    if html.count('data-ma-cf-node="'+str(step)+'"')!=1 or html.count('data-ma-cf-step="'+str(step)+'">'+e(label)+'</span>')!=1:
+     raise RuntimeError("Missing localized Cognitive Flow stage "+locale)
+   if html.count('data-ma-v2-motion-control')!=1 or 'aria-pressed="false"' not in html:
+    raise RuntimeError("Cognitive Flow pause control missing "+locale)
    for file in (CSS.name,JS.name):
     if file not in html:raise RuntimeError("Asset not linked "+locale+" "+file)
    ai=file_for(site,academy_path(locale)).read_text(encoding="utf-8")
@@ -728,7 +655,7 @@ def publish(site,verify=False):
   for source in (CSS,JS):
    if (site/"assets"/source.name).read_bytes()!=source.read_bytes():
     raise RuntimeError("Staged asset does not match tested source "+source.name)
-  print("PASS Home: IT/EN/ES, first-lesson facts and source-check exercise, five sections, six native Academy cards; Scatola, language controls and footer preserved.")
+  print("PASS Home: IT/EN/ES, first-lesson facts and source-check exercise, five sections, six native Academy cards; Cognitive Flow, language controls and footer preserved.")
 
 if __name__=="__main__":
  parser=argparse.ArgumentParser()
