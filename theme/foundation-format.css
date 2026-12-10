@@ -83,3 +83,10 @@ body[data-foundation-course] :is(.fd-toc a,.fd-unit>summary,.fd-next):focus-visi
  body[data-foundation-course] .fd-unit{border-inline-start:1px solid #d5e4ef}
  body[data-foundation-course] .fd-unit[open]>summary{background:#fff!important}
 }
+
+
+/* CF-REG-006: resolve the existing global !important flow palette only on lessons. */
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#f1f6fa;border-color:#d5e4ef}
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow figcaption{color:#13243f!important}
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow li{color:#26476a!important}
+@media print{body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#fff!important}}
