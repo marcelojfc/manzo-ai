@@ -72,7 +72,9 @@ def main():
             page=browser.new_page(java_script_enabled=False,viewport={"width":375,"height":812})
             page.goto(f"{BASE}/{loc}/{ROUTES[loc]}/",wait_until="domcontentloaded")
             expect(page.locator("[data-ma-resource-id]")).to_have_count(25)
-            expect(page.locator(".ma-unified-controls")).to_be_disabled()
+            assert page.locator("fieldset.ma-unified-controls").evaluate("(e)=>e.disabled"),"No-JS fieldset must remain disabled"
+            expect(page.locator("#ma-course-search")).to_be_disabled()
+            expect(page.locator("[data-ma-clear]")).to_be_disabled()
             assert len(visible_ids(page.locator("[data-ma-resource-id]")))==25
             page.close()
         browser.close()
