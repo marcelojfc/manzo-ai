@@ -143,3 +143,10 @@ body[data-document-course] #dc-prompt{border-radius:16px;background:#f1f6fa}
 @media(prefers-contrast:more){
  body[data-document-course] :is(.dc-claim,.dc-document,input,select,textarea){border-color:#42617d}
 }
+
+
+/* CF-REG-007: resolve the shared global flow palette for specialist courses too. */
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#f1f6fa;border-color:#d5e4ef}
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow figcaption{color:#13243f!important}
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow li{color:#26476a!important}
+@media print{body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#fff!important}}
