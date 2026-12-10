@@ -19,3 +19,85 @@ body[data-document-course] :is(select,textarea){width:100%;font:400 1rem/1.6 -ap
 @media(max-width:800px){.dc-hero-grid{grid-template-columns:1fr;gap:30px;padding-block:40px}.dc-flow{max-width:600px}.dc-flow ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.dc-flow li{padding:0;font-size:.875rem}.dc-flow li:before{display:none}.dc-case{grid-template-columns:1fr}.dc-toc{grid-template-columns:1fr}.dc-case .dc-note{grid-column:auto}}
 @media(max-width:520px){.dc-header>.dc-shell{gap:15px;min-height:72px;flex-wrap:wrap}.dc-header>.dc-shell>a:nth-child(2){font-size:.875rem}.dc-header nav a{padding:6px 7px}.dc-section-nav .dc-shell{gap:24px}.dc-section{padding-block:38px}.dc-flow{padding:23px}.dc-flow ol{grid-template-columns:repeat(3,1fr)}.dc-document,.dc-claim{padding:21px}.dc-choices,.dc-rubric-row{grid-template-columns:1fr;gap:13px}.dc-unit>summary{padding:20px;gap:12px}}
 @media(prefers-reduced-motion:reduce){body[data-document-course] *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* T04 Cognitive Learning Canvas: shared reading components only.
+ * Assessment controls and course data remain untouched for T05. */
+:is(body[data-document-course],body[data-foundation-course]){
+ --dc-ink:#13243f;--dc-muted:#344d65;--dc-line:#d5e4ef;
+ --cf-reading:#344d65;--cf-blue:#2859ca;
+}
+body[data-document-course]{background:#fff}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero{
+ background:radial-gradient(ellipse at 86% 20%,#e0f2fb,transparent 58%),#fff;
+ border-bottom:1px solid var(--dc-line);
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero h1{
+ color:var(--dc-ink)!important;letter-spacing:-.035em;line-height:1.12;
+ overflow-wrap:anywhere;text-wrap:balance;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow{
+ min-width:0;background:#f1f6fa;color:var(--dc-ink);border:1px solid #d5e4ef;
+ border-radius:24px;padding:clamp(20px,3vw,30px);
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow figcaption{
+ color:#13243f;font-weight:650;font-size:1.08rem;line-height:1.55;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow ol{
+ border-color:#c4d9ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;padding-top:16px;margin-top:18px;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow li{
+ min-width:0;padding:10px 12px;border:1px solid #c4d9ea;border-radius:12px;
+ background:#fff;color:#26476a;font-size:.94rem;line-height:1.45;overflow-wrap:anywhere;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow li:before{display:none}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero .dc-button{
+ background:#2859ca;color:#fff!important;border-color:#2859ca;border-radius:999px;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-toc a{
+ border-radius:14px;color:#23486c;min-height:48px;line-height:1.45;
+ overflow-wrap:anywhere;align-items:center;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-toc a:hover{background:#edf5fc;border-color:#9bbbd8}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit{
+ border-radius:20px;box-shadow:0 4px 14px #24466a0c;overflow:visible;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit>summary{
+ min-height:56px;border-radius:19px;color:#13243f;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit[open]>summary{
+ background:#f1f6fa;border-radius:19px 19px 0 0;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit>summary:after{
+ flex:0 0 auto;color:#2859ca;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading{
+ min-width:0;line-height:1.75;color:#344d65;overflow-wrap:anywhere;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading>p{
+ font-size:1.0625rem;line-height:1.75;max-width:72ch;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading a{
+ text-underline-offset:.2em;
+}
+body[data-document-course] .dc-goal{
+ background:#edf5fc;color:#26476a!important;border:1px solid #d5e4ef;border-radius:14px;
+}
+body[data-document-course] .dc-task{
+ background:#f1f6fa;border:1px solid #d5e4ef;border-radius:16px;
+}
+body[data-document-course] .dc-sources a{overflow-wrap:anywhere;text-decoration:underline}
+:is(body[data-document-course],body[data-foundation-course]) :is(.dc-toc a,.dc-unit>summary,.dc-hero a):focus-visible{
+ outline:3px solid #2859ca;outline-offset:3px;
+}
+@media(max-width:520px){
+ :is(body[data-document-course],body[data-foundation-course]) .dc-flow ol{grid-template-columns:1fr}
+ :is(body[data-document-course],body[data-foundation-course]) .dc-reading{padding:20px 16px}
+}
+@media(prefers-contrast:more){
+ :is(body[data-document-course],body[data-foundation-course]) :is(.dc-flow,.dc-toc a,.dc-unit){border-color:#42617d}
+}
+@media print{
+ :is(body[data-document-course],body[data-foundation-course]) :is(.dc-hero,.dc-flow,.dc-unit,.dc-unit>summary){background:#fff!important;box-shadow:none}
+}
