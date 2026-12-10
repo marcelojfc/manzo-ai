@@ -718,3 +718,30 @@ body[data-ma-surface="landing"]:has(.ma-cf-figure) #rail .rail-lang a[aria-curre
   flex:0 0 auto;position:relative;align-self:center;margin:0!important;
  }
 }
+
+
+/* T06.1 — optical finishing, retaining the original SVG and motion contract.
+   Fade the artwork's viewport edges instead of exposing clipped ribbon ends. */
+#content .ma-v2-hero:has(.ma-cf-figure){
+ background:radial-gradient(ellipse at 86% 30%,#e0f2fb 0%,#f2f8fc 35%,#fff 74%);
+}
+.ma-cf-figure .ma-cf-stage{
+ background:radial-gradient(ellipse at 58% 47%,#d1ebfa80,transparent 70%);
+}
+.ma-cf-figure .ma-cf-flow-svg{
+ filter:drop-shadow(0 6px 6px #315fba26);
+ mask-image:radial-gradient(ellipse 75% 72% at 50% 50%,#000 55%,#000b 79%,transparent 100%);
+}
+.ma-cf-figure .ma-cf-flow-svg circle[data-ma-cf-node]{
+ stroke-width:2;filter:drop-shadow(0 0 4px #4ccfe7);
+}
+.ma-cf-figure .ma-cf-steps span{
+ background:#fff;border-color:#aac4dd;
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .ma-cf-figure .ma-cf-flow-svg{filter:none;mask-image:none}
+ .ma-cf-figure .ma-cf-stage{background:none}
+}
+@media print{
+ .ma-cf-figure .ma-cf-flow-svg{filter:none;mask-image:none}
+}
