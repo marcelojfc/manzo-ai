@@ -1559,3 +1559,23 @@ body[data-ma-surface] .fd-toc a[data-fd-tone=reference],body[data-ma-surface] .f
 @media print{
  body[data-ma-surface] :is(.fd-hero,.dc-hero,.dc-flow,.dc-toc a,.dc-unit>summary,.dc-task,.dc-document){background:#fff!important;box-shadow:none!important}
 }
+
+
+/* T06.1 — shared public portal navigation. Preserve existing rail geometry,
+   scrolling, routes and JS. Standalone courses and private shells excluded. */
+@media(min-width:761px){
+ body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):not([data-document-course]):is(:has([data-ma-unified-catalog="v1"]),[data-foundation-course]) #rail.rail{
+  box-sizing:border-box;border:1px solid #d5e4ef;border-radius:22px;
+  background:linear-gradient(145deg,#fff,#f3f8fc)!important;
+  box-shadow:0 9px 28px #24466a14;
+ }
+}
+body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):not([data-document-course]):is(:has([data-ma-unified-catalog="v1"]),[data-foundation-course]) #rail .rail-lang a[aria-current="page"]{
+ background:#2859ca!important;color:#fff!important;border-color:#2859ca!important;
+}
+body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):not([data-document-course]):is(:has([data-ma-unified-catalog="v1"]),[data-foundation-course]) #rail :is(a,summary,button):focus-visible{
+ outline:3px solid #2859ca!important;outline-offset:3px;
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):not([data-document-course]):is(:has([data-ma-unified-catalog="v1"]),[data-foundation-course]) #rail.rail{background:#fff!important;box-shadow:none}
+}
