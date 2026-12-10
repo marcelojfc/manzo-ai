@@ -745,3 +745,6 @@ body[data-ma-surface="landing"]:has(.ma-cf-figure) #rail .rail-lang a[aria-curre
 @media print{
  .ma-cf-figure .ma-cf-flow-svg{filter:none;mask-image:none}
 }
+
+/* T07 CF-A11Y-002: restore AA contrast on existing light focus cards. */
+#content .ma-v2-focus-card .ma-v2-focus-label{color:#245e70!important}
