@@ -1579,3 +1579,17 @@ body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):n
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
  body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]):not([data-document-course]):is(:has([data-ma-unified-catalog="v1"]),[data-foundation-course]) #rail.rail{background:#fff!important;box-shadow:none}
 }
+
+
+/* T07 CF-A11Y-001/004: observed axe contrast and code scrolling findings.
+   Preserve text, code bytes, navigation and protected surfaces. */
+body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]) .manzo-contact-header > a > span,
+body[data-ma-surface]:not([data-product-preview]):not([data-learning-console]) #rail .brand-meta{
+ color:#4f647a!important;
+}
+body[data-ma-surface] .technical-article pre,
+body[data-ma-surface] .technical-article pre code{
+ white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;
+ max-width:100%;min-width:0;box-sizing:border-box;
+}
+body[data-ma-surface] .technical-article pre code{overflow:visible}
