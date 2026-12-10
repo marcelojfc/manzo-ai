@@ -23,6 +23,9 @@ on:
       - 'theme/publish-academy-journeys.py'
       - 'theme/academy-journeys.css'
       - 'theme/academy-journeys.js'
+      - 'editorial/learning/enterprise-nervous-system/**'
+      - 'theme/enterprise_release.py'
+      - 'theme/publish-enterprise-nervous-system.py'
       - 'theme/fix-learning-anchors.py'
       - 'theme/site-integrity-audit.py'
       - 'theme/seo-final-polish.py'
@@ -127,6 +130,7 @@ jobs:
           python3 -m py_compile theme/publish-human-intelligence-lab.py
           node --check theme/human-intelligence-lab.js
           python3 theme/publish-human-intelligence-lab.py --site _site
+          python3 theme/publish-enterprise-nervous-system.py --site _site
           python3 theme/build-seo.py --site _site --base-url "https://marcelojfc.github.io/manzo-ai/"
           node --check theme/mobile-nav.js
           python3 theme/publish-navigation.py --site _site
