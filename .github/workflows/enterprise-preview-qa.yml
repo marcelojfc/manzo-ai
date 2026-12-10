@@ -1,0 +1,59 @@
+name: Enterprise Nervous System — review preview
+on:
+  pull_request:
+    paths:
+      - 'editorial/learning/enterprise-nervous-system/**'
+      - 'theme/preview-enterprise-nervous-system.py'
+      - 'theme/enterprise-preview.css'
+      - 'theme/enterprise-preview-smoke.py'
+      - 'theme/enterprise_preview_overview.py'
+      - 'theme/enterprise-activity-localizer.mjs'
+      - 'theme/check-enterprise-localization.mjs'
+      - 'theme/enterprise_release.py'
+      - 'theme/publish-enterprise-nervous-system.py'
+      - 'theme/check-enterprise-native.py'
+      - 'theme/enterprise-native-browser-smoke.py'
+      - 'theme/academy_catalog.py'
+      - 'theme/check-enterprise-manuscripts.py'
+      - 'theme/enterprise-accessibility-smoke.py'
+      - '.github/workflows/enterprise-preview-qa.yml'
+permissions:
+  contents: read
+jobs:
+  preview-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install markdown==3.10 playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify all twelve manuscripts
+        run: python theme/check-enterprise-manuscripts.py
+      - name: Verify generated activity source parity
+        run: node theme/check-enterprise-localization.mjs
+      - name: Reuse native Academy assets
+        run: |
+          mkdir -p .review-assets
+          cp editorial/learning/prompt-vs-skill/course.css .review-assets/prompt-vs-skill.css
+          cp theme/final-two-courses.css .review-assets/
+      - name: Build non-indexed multilingual pilot
+        run: python theme/preview-enterprise-nervous-system.py --preview-out .enterprise-preview --academy-assets .review-assets
+      - name: Native routes, release gate and shared card
+        run: python theme/check-enterprise-native.py .enterprise-native
+      - name: Native card geometry and actual route navigation
+        run: python theme/enterprise-native-browser-smoke.py .enterprise-native .enterprise-card-screens
+      - name: Browser smoke
+        run: python theme/enterprise-preview-smoke.py .enterprise-preview
+      - name: Targeted accessible names and keyboard feedback
+        run: python theme/enterprise-accessibility-smoke.py .enterprise-preview
+      - name: Archive card screenshots for manual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-card-review
+          path: .enterprise-card-screens/
+          include-hidden-files: true
+          if-no-files-found: warn

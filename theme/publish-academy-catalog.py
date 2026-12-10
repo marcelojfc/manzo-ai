@@ -68,8 +68,10 @@ def render_card(row, rows, t, *, presentation=None):
     if row["id"] in FEATURED:
         attributes += f' data-ma-featured-order="{FEATURED.index(row["id"]) + 1}"'
     # Search includes the task, prerequisite, level and resource type in this language.
-    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"]))
+    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"], row.get("keywords","")))
     markup = re.sub(r'data-ma-search="[^"]*"', 'data-ma-search="' + e(search) + '"', markup)
+    if row["id"] == "enterprise-nervous-system":
+        attributes += ' id="enterprise-nervous-system"'
     return markup.replace("<article", "<article" + attributes, 1)
 
 def render(locale, rows, t, journeys):
