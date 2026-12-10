@@ -36,8 +36,14 @@ def check(task):
             assert not any("noindex" in a.get("content","") for a in p.get("meta",name="robots"))
             alt={a["hreflang"]:a["href"] for a in p.get("link",rel="alternate")}
             assert all(alt[l]==BASE+ROUTES[l]+(f"/unita{unit:02}" if unit else "")+"/" for l in ROUTES)
-            if unit:assert len([a for t,a in p.tags if t=="section" and a.get("class")=="ps-reading"])==6
-            else:assert len([a for t,a in p.tags if t=="a" and "ps-toc-card" in a.get("class","").split()])==4
+            if unit:
+                assert len([a for t,a in p.tags if t=="section" and a.get("class")=="ps-reading"])==6
+                assert p.get("p",id="enx-contribution-status")
+            else:
+                assert len([a for t,a in p.tags if t=="a" and "ps-toc-card" in a.get("class","").split()])==4
+                assert p.get("section",id="capstone",**{"data-enterprise-project":"v2"})
+                assert not p.get("input",type="file")
+                assert len([a for t,a in p.tags if t=="textarea" and a.get("id","").startswith("reflection-")])==5
         return {"url":url,"status":"PASS"}
     except Exception as e:return {"url":url,"status":"FAIL","reason":str(e)}
 if __name__=="__main__":

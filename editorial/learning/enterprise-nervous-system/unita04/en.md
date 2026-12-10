@@ -105,9 +105,9 @@ The digital project is ready on paper. Staff continue using the old spreadsheet 
 | What-if and continuity | 25 | Scenarios, shortage, recovery plan |
 | Business case | 25 | TCO, ROI, OTIF, sensitivity |
 | TO-BE and gates | 35 | Architecture, controls, decision and roadmap |
-| Peer review and export | 15 | Dossier and reviewer observations |
+| Peer review and synthesis | 15 | Dossier and reviewer observations |
 
-The laboratory provides the simulated case and fields to record decisions and evidence. To transfer it to a real enterprise, use fictional identifiers or authorised data; do not upload secrets or personal data. Data remain on the local page until export; there is no automatic saving.
+The laboratory provides the simulated case and fields to record decisions and evidence. To transfer it to a real enterprise, use fictional identifiers or authorised data; do not upload secrets or personal data. The contribution can optionally be saved in the browser and reviewed in the final project; no file export is needed. No automatic saving.
 
 ## Final project rubric (100 points)
 

@@ -41,3 +41,15 @@
 [data-enterprise-preview] .enx-activity .cross{grid-template-columns:repeat(var(--enx-cross-cols),minmax(28px,36px));padding:4px;scroll-padding:4px}
 [data-enterprise-preview] .enx-activity .cell input[aria-invalid=true]{border:2px solid #9e362c}
 [data-enterprise-preview] .enx-activity .cell input[aria-invalid=false]{border:2px solid #246448}
+
+/* Guided project: two balanced columns, readable evidence and optional printing. */
+[data-enterprise-preview] .enx-project{margin-top:clamp(36px,6vw,80px)}
+.enx-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.enx-project-card{min-width:0;padding:clamp(16px,2.4vw,24px);border:1px solid #dce5ef;border-radius:20px;background:#fff;box-shadow:0 6px 18px #2049630c}
+.enx-project-card h3{margin:8px 0 16px}.enx-project-card label{display:block;font-weight:600;line-height:1.55;margin:16px 0 8px}
+.enx-project-card details{border:1px solid #dce5ef;background:#f5f8fc;border-radius:12px;padding:12px;overflow-wrap:anywhere}
+.enx-project-card summary{cursor:pointer;color:#245b96;font-weight:600}.enx-contribution p{white-space:pre-wrap;overflow-wrap:anywhere}
+.enx-project-actions{display:flex;flex-wrap:wrap;gap:8px}.enx-project-print-value{display:none}
+.enx-project-card textarea,.enx-project textarea{resize:vertical;min-height:120px}
+@media(max-width:760px){.enx-project-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{body[data-enterprise-preview]:has(.enx-project) :is(header,footer,.ps-hero,#units,.ps-skip,.enx-project-actions,.enx-project-link,.enx-project textarea,.enx-project details,.enx-project #project-progress,.enx-project #project-status){display:none!important}.enx-project-grid{display:block}.enx-project-card{box-shadow:none;break-inside:avoid;margin:12px 0}.enx-project-print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.enx-project .panel{border:0}.enx-project{margin:0!important}}

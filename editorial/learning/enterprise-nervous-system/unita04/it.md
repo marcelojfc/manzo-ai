@@ -105,9 +105,9 @@ Il progetto digitale è pronto sulla carta. Il personale continua a utilizzare i
 | What-if e continuità | 25 | Scenari, carenza, piano di ripristino |
 | Business case | 25 | TCO, ROI, OTIF, sensibilità |
 | TO-BE e gate | 35 | Architettura, controlli, decisione e roadmap |
-| Peer review ed export | 15 | Dossier e osservazioni del revisore |
+| Peer review e sintesi | 15 | Dossier e osservazioni del revisore |
 
-Il laboratorio propone il caso simulato e campi per annotare decisioni ed evidenze. Per trasferirlo a un contesto aziendale, usa identificativi fittizi o dati autorizzati; non caricare segreti o dati personali. I dati restano nella pagina locale fino all'esportazione; non è previsto salvataggio automatico.
+Il laboratorio propone il caso simulato e campi per annotare decisioni ed evidenze. Per trasferirlo a un contesto aziendale, usa identificativi fittizi o dati autorizzati; non caricare segreti o dati personali. Il contributo può essere salvato facoltativamente nel browser e riletto nel progetto finale; non occorre esportare file. Nessun salvataggio automatico.
 
 ## Rubrica del progetto finale (100 punti)
 

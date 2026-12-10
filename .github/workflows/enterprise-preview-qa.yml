@@ -7,6 +7,7 @@ on:
       - 'theme/enterprise-preview.css'
       - 'theme/enterprise-preview-smoke.py'
       - 'theme/enterprise_preview_overview.py'
+      - 'theme/enterprise_learning_journal.py'
       - 'theme/enterprise-activity-localizer.mjs'
       - 'theme/check-enterprise-localization.mjs'
       - 'theme/enterprise_release.py'

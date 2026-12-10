@@ -122,7 +122,7 @@ GDPR Article 5(1)(c)–(d) establishes minimisation and accuracy of personal dat
 
 ## Laboratory · Enterprise Control Room
 
-140 minutes. Individual work or groups of 3–4. Use only the synthetic case or appropriately authorised and minimised data. The interactive preview uses the synthetic case and saves only a local export on request.
+140 minutes. Individual work or groups of 3–4. Use only the synthetic case or appropriately authorised and minimised data. The interactive laboratory uses the synthetic case; optionally save your contribution in the browser to revisit in the final project.
 
 | Phase | Minutes | Deliverable |
 |---|---:|---|

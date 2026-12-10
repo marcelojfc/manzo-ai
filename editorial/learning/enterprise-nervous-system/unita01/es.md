@@ -122,7 +122,7 @@ El RGPD, artículo 5.1.c–d, establece minimización y exactitud de los datos p
 
 ## Laboratorio · Enterprise Control Room
 
-140 minutos. Trabajo individual o en grupos de 3–4. Utiliza exclusivamente el caso sintético o datos adecuadamente autorizados y minimizados. La vista interactiva utiliza el caso sintético y solo guarda una exportación local a petición.
+140 minutos. Trabajo individual o en grupos de 3–4. Utiliza exclusivamente el caso sintético o datos adecuadamente autorizados y minimizados. El laboratorio interactivo usa el caso sintético; puedes guardar opcionalmente tu contribución en el navegador para revisarla en el proyecto final.
 
 | Fase | Minutos | Entregable |
 |---|---:|---|

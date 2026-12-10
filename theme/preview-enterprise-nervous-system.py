@@ -72,6 +72,8 @@ def activities(unit,lang="it"):
     import json
     words=json.dumps(state_words,ensure_ascii=False)
     js+=f"""\n;(()=>{{const words={words},cells=[...document.querySelectorAll('#crossword input[data-letter]')];for(const c of cells){{const label=c.getAttribute('aria-label');c.addEventListener('input',()=>{{c.classList.remove('good','bad');c.removeAttribute('aria-invalid');c.setAttribute('aria-label',label)}});c.dataset.enxBase=label}}document.getElementById('checkcross').addEventListener('click',()=>{{for(const c of cells){{const ok=c.value.trim().toUpperCase()===c.dataset.letter; c.setAttribute('aria-invalid',String(!ok));c.setAttribute('aria-label',c.dataset.enxBase+' · '+words[ok?0:1])}}}});document.getElementById('resetcross').addEventListener('click',()=>{{for(const c of cells){{c.removeAttribute('aria-invalid');c.setAttribute('aria-label',c.dataset.enxBase)}}}})}})();"""
+    from enterprise_learning_journal import adapt_lab
+    markup,js=adapt_lab(markup,js,unit,lang)
     return markup,js,int(cols[-1])
 def render(unit,assets,lang="it"):
     u=UI[lang]
