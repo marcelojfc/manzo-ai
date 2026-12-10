@@ -122,7 +122,7 @@ Il GDPR, art. 5(1)(c)-(d), stabilisce minimizzazione ed esattezza dei dati perso
 
 ## Laboratorio · Enterprise Control Room
 
-140 minuti. Modalità individuale o gruppi di 3–4. Usare esclusivamente il caso sintetico o dati opportunamente autorizzati e minimizzati. La preview interattiva usa il caso sintetico e salva solo un export locale su richiesta.
+140 minuti. Modalità individuale o gruppi di 3–4. Usare esclusivamente il caso sintetico o dati opportunamente autorizzati e minimizzati. Il laboratorio interattivo usa il caso sintetico; puoi salvare facoltativamente il contributo nel browser e riprenderlo nel progetto finale.
 
 | Fase | Minuti | Consegna |
 |---|---:|---|

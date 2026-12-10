@@ -105,9 +105,9 @@ Proyecto digital listo sobre papel. Personal sigue utilizando hoja antigua porqu
 | What-if y continuidad | 25 | Escenarios, déficit, plan de recuperación |
 | Business case | 25 | TCO, ROI, OTIF, sensibilidad |
 | TO-BE y gates | 35 | Arquitectura, controles, decisión y hoja de ruta |
-| Revisión por pares y exportación | 15 | Dosier y observaciones del revisor |
+| Revisión por pares y síntesis | 15 | Dosier y observaciones del revisor |
 
-El laboratorio ofrece caso simulado y campos para registrar decisiones y evidencias. Para trasladarlo a empresa real usa identificadores ficticios o datos autorizados; no cargues secretos o datos personales. Datos permanecen en página local hasta exportar; no hay guardado automático.
+El laboratorio ofrece caso simulado y campos para registrar decisiones y evidencias. Para trasladarlo a empresa real usa identificadores ficticios o datos autorizados; no cargues secretos o datos personales. La contribución puede guardarse opcionalmente en el navegador y revisarse en el proyecto final; no hace falta exportar archivos. Sin guardado automático.
 
 ## Rúbrica del proyecto final (100 puntos)
 

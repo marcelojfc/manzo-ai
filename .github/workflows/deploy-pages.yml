@@ -39,6 +39,7 @@ on:
       - theme/enterprise_release.py
       - theme/publish-enterprise-nervous-system.py
       - theme/enterprise_preview_overview.py
+      - theme/enterprise_learning_journal.py
       - theme/preview-enterprise-nervous-system.py
       - theme/enterprise-preview.css
       - theme/enterprise-public-smoke.py
