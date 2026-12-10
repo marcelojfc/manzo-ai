@@ -41,22 +41,38 @@ def run():
                             localTransferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),nav.transferSize||0),
                             localResourceCount:resources.length};
                         }""")
-                        if width==375 and label=="home":
-                            rec["mobile_bar"]=page.evaluate("""()=>{
-                              const bar=document.querySelector('.manzo-mobile-bar'),h=document.querySelector('h1');
-                              if(!bar||!h)return null;
+                        # Capture the initial viewport, never a full-page screenshot at a
+                        # scrolled sticky-header position.
+                        page.evaluate("window.scrollTo({top:0,left:0,behavior:'instant'})")
+                        if label in ("home","academy","intro"):
+                            rec["navigation"]=page.evaluate("""()=>{
+                              const rail=document.querySelector('#rail.rail');
+                              const bar=document.querySelector('.manzo-mobile-bar');
+                              const h=document.querySelector('h1');
+                              const desktop=innerWidth>760;
+                              if(desktop){
+                                if(!rail||!h)return {valid:false,reason:'missing rail or heading'};
+                                const r=rail.getBoundingClientRect(),s=getComputedStyle(rail);
+                                const main=document.querySelector('main');
+                                const m=main?.getBoundingClientRect();
+                                return {valid:r.width>0&&r.left>=-1&&r.right<=innerWidth+1&&
+                                  Number.parseFloat(s.borderTopLeftRadius)>=20&&(!m||m.left>=r.right-2),
+                                  radius:s.borderTopLeftRadius,railRight:r.right,mainLeft:m?.left};
+                              }
+                              if(!bar||!h)return {valid:false,reason:'missing bar or heading'};
                               const a=bar.getBoundingClientRect(),b=h.getBoundingClientRect();
-                              return {barTop:a.top,barBottom:a.bottom,titleTop:b.top,titleBottom:b.bottom,
-                                overlap:Math.max(a.top,b.top)<Math.min(a.bottom,b.bottom)};
+                              return {valid:scrollY<=1&&a.width>0&&a.left>=-1&&a.right<=innerWidth+1&&
+                                  b.top>=a.bottom-2,scrollY:scrollY,barBottom:a.bottom,titleTop:b.top};
                             }""")
                         page.screenshot(path=str(OUT/f"rc-{loc}-{label}-{width}.png"))
                     except Exception as e:
                         rec["audit_error"]=str(e)
                     finally:
                         records.append(rec);page.close()
+                        print(f"AUDIT {loc} {label} {width}: {len(rec.get('violations',[]))} findings; error={rec.get('audit_error','none')}",flush=True)
                         (OUT/"release-audit.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
         browser.close()
-    blockers=[r for r in records if r.get("audit_error") or r.get("http_status")!=200 or r.get("overflow") or r["errors"] or any(v["impact"] in ("critical","serious") for v in r.get("violations",[])) or (r.get("mobile_bar") or {}).get("overlap")]
+    blockers=[r for r in records if r.get("audit_error") or r.get("http_status")!=200 or r.get("overflow") or r["errors"] or any(v["impact"] in ("critical","serious") for v in r.get("violations",[])) or ("navigation" in r and not r["navigation"].get("valid"))]
     summary={"checks":len(records),"blocked":len(blockers),"violations":sum(len(r.get("violations",[])) for r in records),"manual_review_required":True,"performance_scope":"local Chromium; not production Core Web Vitals"}
     (OUT/"release-summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
     print("Cognitive Flow release audit:",json.dumps(summary))
