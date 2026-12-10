@@ -20,7 +20,9 @@ def adapt_lab(markup,js,unit,lang):
         js,n=re.subn(r"function download\(data\)\{.*?setTimeout\(\(\)=>URL\.revokeObjectURL\(u\),1000\);\}","function download(data){saveContribution(data);}",js,count=1)
     if n!=1:raise ValueError("Laboratory transport changed")
     if unit==4:
-        js=re.sub(r"\$\('exportstatus'\)\.textContent=[^;]+;?", "",js,count=1)
+        # Match only the quoted status literal: the closing handler brace belongs to the simulator.
+        js,n=re.subn(r"""\$\('exportstatus'\)\.textContent=(?:"[^"]*"|'[^']*');?""", "",js,count=1)
+        if n!=1:raise ValueError("Unexpected unit 4 status literal")
     output_ids={1:["calc","result","gate"],2:["quantity","amount","result","sli"],3:["result","state","approval","metric"],4:["result","reconciliation","scenario","economics","otif","gateout"]}[unit]
     script="""function saveContribution(data){
  const c=__COPY__,unit=__UNIT__,lang=__LANG__,status=document.getElementById('enx-contribution-status');
