@@ -1,0 +1,43 @@
+
+/* Scoped compatibility for original educational simulations; no global overrides. */
+[data-enterprise-preview] .enx-activity{--blue:#245b96;--line:#dce5ef;--muted:#50657b;overflow-wrap:anywhere;min-width:0}
+[data-enterprise-preview] .ps-reading-copy,[data-enterprise-preview] .ft-markdown{overflow-wrap:anywhere}
+.enx-activity h2{scroll-margin-top:2rem;margin-top:3rem}
+.enx-activity figure,.enx-activity .panel,.enx-activity fieldset,.enx-activity .tile{min-width:0;border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px);margin:16px 0}
+.enx-activity figure svg{width:100%;height:auto}.enx-activity figcaption{font-weight:600;color:var(--blue)}
+.enx-activity .tiles,.enx-activity .diagram-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enx-activity .tile strong{display:block;color:var(--blue)}
+.enx-activity .tile label:not(.option),.enx-activity label.option{display:block;margin:8px 0}
+.enx-activity input:not([type=radio]):not([type=checkbox]),.enx-activity textarea,.enx-activity select{font:inherit;color:#20354b;background:#fff;border:1px solid #aebed0;border-radius:8px;padding:8px;max-width:100%;min-width:0}
+.enx-activity textarea,.enx-activity .tile input:not([type=checkbox]):not([type=radio]),.enx-activity .tile select{width:100%}.enx-activity textarea{min-height:84px}
+.enx-activity button{font:inherit;color:white;background:#245b96;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;margin:8px 5px 8px 0}
+.enx-activity button.secondary{background:#edf4fc;color:#245b96}.enx-activity button:disabled{opacity:.55;cursor:default}
+.enx-activity :focus-visible{outline:2px solid #2862a2;outline-offset:3px}
+.enx-activity table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.enx-activity th,.enx-activity td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.enx-activity .cross{display:grid;grid-template-columns:repeat(var(--enx-cross-cols),minmax(22px,34px));gap:3px;max-width:100%;overflow:auto}
+.enx-activity .cell{position:relative;aspect-ratio:1}.enx-activity .cell small{position:absolute;top:0;left:2px;font-size:9px;pointer-events:none}
+.enx-activity .cell input{width:100%;height:100%;padding:7px 0 0!important;text-align:center;text-transform:uppercase;border-radius:4px!important;font-weight:650}
+.enx-activity .blank{background:#e8eef5;border-radius:4px}.enx-activity .cell input.good{background:#e6f4ee}.enx-activity .cell input.bad{background:#fff0ee}
+.enx-activity .note{font-size:.875rem;color:var(--muted)}.enx-activity .feedback{color:#245b96}.enx-activity .goodtext{color:#246448}.enx-activity .badtext{color:#9e362c}
+@media(max-width:700px){.enx-activity .tiles,.enx-activity .diagram-grid{grid-template-columns:1fr}}
+
+/* Preview-specific responsive containment: keep wide content scrollable, not clipped. */
+[data-enterprise-preview] *,[data-enterprise-preview] *::before,[data-enterprise-preview] *::after{box-sizing:border-box}
+[data-enterprise-preview] .ps-shell,[data-enterprise-preview] .ps-reading,[data-enterprise-preview] .ps-reading-copy,[data-enterprise-preview] .ft-markdown,[data-enterprise-preview] .enx-activity section,[data-enterprise-preview] .enx-activity fieldset{min-width:0;max-width:100%}
+[data-enterprise-preview] .ps-topbar-row,[data-enterprise-preview] .ps-topbar nav{flex-wrap:wrap;min-width:0;gap:8px}
+[data-enterprise-preview] .ps-topbar nav a{white-space:normal;overflow-wrap:anywhere}
+[data-enterprise-preview] .ps-reading-title,[data-enterprise-preview] .ps-toc-card{min-width:0;overflow-wrap:anywhere}
+[data-enterprise-preview] table,[data-enterprise-preview] pre{display:block;width:100%;max-width:100%;overflow-x:auto}
+[data-enterprise-preview] img,[data-enterprise-preview] svg{max-width:100%}
+[data-enterprise-preview] .enx-activity button{max-width:100%;white-space:normal}
+[data-enterprise-preview] .enx-activity .cross{width:100%;max-width:100%;min-width:0}
+@media(max-width:700px){[data-enterprise-preview] .ps-toc{grid-template-columns:minmax(0,1fr)}[data-enterprise-preview] .ps-topbar-row{align-items:flex-start}[data-enterprise-preview] .ps-reading summary{flex-wrap:wrap;white-space:normal}}
+
+[data-enterprise-preview] .enx-languages{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+[data-enterprise-preview] .enx-languages a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+[data-enterprise-preview] .enx-languages a[aria-current=page]{font-weight:700}
+
+/* Keep individual crossword cells usable at narrow widths; local horizontal scroll is intentional. */
+[data-enterprise-preview] .enx-activity .cross{grid-template-columns:repeat(var(--enx-cross-cols),minmax(28px,36px));padding:4px;scroll-padding:4px}
+[data-enterprise-preview] .enx-activity .cell input[aria-invalid=true]{border:2px solid #9e362c}
+[data-enterprise-preview] .enx-activity .cell input[aria-invalid=false]{border:2px solid #246448}

@@ -35,6 +35,13 @@ on:
       - editorial/learning/compliance-dinamica-governance-continua/**
       - editorial/learning/intelligenza-aumentata-non-sostituita/**
       - editorial/learning/human-intelligence-lab/**
+      - editorial/learning/enterprise-nervous-system/**
+      - theme/enterprise_release.py
+      - theme/publish-enterprise-nervous-system.py
+      - theme/enterprise_preview_overview.py
+      - theme/preview-enterprise-nervous-system.py
+      - theme/enterprise-preview.css
+      - theme/enterprise-public-smoke.py
       - theme/publish-human-intelligence-lab.py
       - theme/human-intelligence-lab.js
       - theme/human-intelligence-lab.css
@@ -531,6 +538,7 @@ jobs:
           python3 -m py_compile theme/publish-human-intelligence-lab.py
           node --check theme/human-intelligence-lab.js
           python3 theme/publish-human-intelligence-lab.py --site _site
+          python3 theme/publish-enterprise-nervous-system.py --site _site
           # Generate final SEO index ONLY after all published editorial pages exist.
           python3 theme/build-seo.py --site _site --base-url "https://${GITHUB_REPOSITORY_OWNER}.github.io/manzo-ai/"
           # Prompt vs Skill diagrams, including the visible four-child family reasoning map.
@@ -846,3 +854,6 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Verify live Human Intelligence Lab URLs and Academy cards
         run: python3 theme/human-intelligence-lab-public-smoke.py
+
+      - name: Verify live Enterprise course and Academy cards
+        run: python3 theme/enterprise-public-smoke.py

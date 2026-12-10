@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "APPROVED_EDUCATIONAL",
+  "scope": "public_educational_noncertifying",
+  "gates": {
+    "source_and_legal": {
+      "status": "REVIEWED_WITH_LIMITS",
+      "reviewer": "MANZO AI editorial assisted review",
+      "evidence": "T07-evidence-review.md; targeted source review only; independent legal and comprehensive bibliographic review not performed."
+    },
+    "translation_fidelity": {
+      "status": "REVIEWED_WITH_LIMITS",
+      "reviewer": "MANZO AI assisted localization and automated parity QA",
+      "evidence": "https://github.com/manzo8b/manzo-ai/actions/runs/48514852112; 12 localized units and activities tested; independent bilingual review not performed."
+    },
+    "manual_visual_accessibility": {
+      "status": "REVIEWED_WITH_LIMITS",
+      "reviewer": "Automated browser QA",
+      "evidence": "https://github.com/manzo8b/manzo-ai/actions/runs/48514852112; targeted checks and geometry; manual screen reader and human UAT not performed."
+    },
+    "full_site_release": {
+      "status": "BUILD_REQUIRED",
+      "reviewer": "GitHub Actions",
+      "evidence": "Prior baseline https://github.com/manzo8b/manzo-ai/actions/runs/48514852345 passed; full public-candidate build and final deploy gates required before release."
+    },
+    "owner_approval": {
+      "status": "PASS",
+      "reviewer": "Marcelo — course owner",
+      "evidence": "10 December 2026 explicit instruction to publish the course using the existing course cards and format before proceeding to next milestone."
+    }
+  }
+}

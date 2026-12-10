@@ -106,7 +106,11 @@ EXTRAS = [
        tr("Progettare una risorsa didattica con obiettivo e verifica", "Design a teaching resource with a learning goal and assessment", "Diseñar un recurso didáctico con objetivo y evaluación"), "checking"),
 ]
 
-def inventory(locale):
+from enterprise_release import ready as enterprise_ready, ROUTES as ENTERPRISE_ROUTES, TITLE as ENTERPRISE_TITLE, LEAD as ENTERPRISE_LEAD
+ENTERPRISE=extra("enterprise-nervous-system","course","advanced","workflow",ENTERPRISE_ROUTES,ENTERPRISE_TITLE,ENTERPRISE_LEAD,"autonomy")
+
+def inventory(locale, *, include_enterprise=None):
+    if include_enterprise is None: include_enterprise=enterprise_ready()
     labels = json.loads((ROOT / "product/learning-experience/labels.json").read_text(encoding="utf-8"))[locale]["hub"]
     rows = []
     for source in labels["catalog"]:
@@ -115,15 +119,27 @@ def inventory(locale):
                          level="advanced" if key == "coding" else "intermediate" if key == "hallucinations" else "base",
                          outcome=OUTCOMES[key][locale], prerequisite=PREVIOUS[key], featured=True,
                          language=locale))
-    for source in EXTRAS:
+    for source in EXTRAS + ([ENTERPRISE] if include_enterprise else []):
         rows.append(dict(id=source["id"], route=source["routes"][locale], title=source["titles"][locale],
                          description=source["outcomes"][locale], outcome=source["outcomes"][locale],
                          kind_key=source["kind"], level=source["level"], category=source["category"],
                          prerequisite=source["prerequisite"], featured=False,
                          language="it" if source["id"] == "teaching" else locale,
                          tone="teal" if source["level"] == "base" else "blue", code="LAB" if source["kind"] == "lab" else "AI"))
+    for row in rows:
+        if row["id"]=="enterprise-nervous-system":
+            row["code"]="ERP"
+            row["facts"]=[tr("20 ore","20 hours","20 horas")[locale]]
+            row["outcome"]=tr("Integrare dati ERP, API e IA operativa con controlli verificabili", "Integrate ERP data, APIs and operational AI with verifiable controls", "Integrar datos ERP, API e IA operativa con controles verificables")[locale]
+            row["description"]=row["outcome"]
+            row["keywords"]=tr("ERP SSOT architettura informativa integrazione dati agenti supply chain RAG", "ERP SSOT information architecture data integration agents supply chain RAG", "ERP SSOT arquitectura informativa integración de datos agentes cadena de suministro RAG")[locale]
     order = {key: i for i, key in enumerate(FOUNDATIONS)}
     rows.sort(key=lambda row: (0, order[row["id"]]) if row["id"] in order else (1, 0))
+    # Keep the five foundation lessons in sequence; surface the new professional course first after them.
+    if include_enterprise:
+        entry=next(r for r in rows if r["id"]=="enterprise-nervous-system")
+        rows.remove(entry)
+        rows.insert(len(FOUNDATIONS),entry)
     if len({r["id"] for r in rows}) != len(rows) or len({r["route"] for r in rows}) != len(rows):
         raise ValueError("Duplicated Academy resource")
     return rows

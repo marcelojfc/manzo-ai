@@ -31,6 +31,18 @@ class CatalogTests(unittest.TestCase):
                     self.assertIn(cursor['prerequisite'], by_id)
                     cursor = by_id[cursor['prerequisite']]
 
+    def test_enterprise_course_discovery(self):
+        for locale in LOCALES:
+            rows=inventory(locale, include_enterprise=True)
+            self.assertEqual([r["id"] for r in rows[:len(FOUNDATIONS)]],list(FOUNDATIONS))
+            course=rows[len(FOUNDATIONS)]
+            self.assertEqual(course["id"],"enterprise-nervous-system")
+            self.assertEqual(course["level"],"advanced")
+            self.assertEqual(course["kind_key"],"course")
+            self.assertIn("ERP",course["keywords"])
+            self.assertFalse(course["featured"])
+            self.assertNotIn("enterprise-nervous-system",[r["id"] for r in inventory(locale,include_enterprise=False)])
+
     def test_foundations_fulfil_each_next_prerequisite(self):
         for locale in LOCALES:
             by_id = {row['id']: row for row in inventory(locale)}

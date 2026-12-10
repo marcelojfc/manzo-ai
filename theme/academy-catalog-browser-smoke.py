@@ -24,6 +24,22 @@ def main():
                 assert catalog.locator('[data-ma-count]').inner_text() == str(len(rows))
                 assert page.locator('h1').count() == 1
                 query = catalog.locator('#ma-course-search')
+                if 'enterprise-nervous-system' in by_id:
+                    entry=catalog.locator('#enterprise-nervous-system')
+                    assert entry.count()==1 and entry.is_visible()
+                    assert cards.nth(len(FOUNDATIONS)).get_attribute('data-ma-resource-id')=='enterprise-nervous-system'
+                    assert entry.locator('.ma-course-art').count()==1
+                    assert entry.locator('.ma-course-link').count()==1
+                    query.fill('ERP SSOT')
+                    catalog.locator('[data-ma-select="level"]').select_option('advanced')
+                    catalog.locator('[data-ma-select="format"]').select_option('course')
+                    assert entry.is_visible()
+                    assert catalog.locator('[data-ma-count]').inner_text()=='1'
+                    assert entry.locator('a').get_attribute('href')==BASE+by_id['enterprise-nervous-system']['route']+'/'
+                    catalog.locator('[data-ma-clear]').click()
+                    entry.scroll_into_view_if_needed()
+                    OUT.mkdir(exist_ok=True)
+                    entry.screenshot(path=str(OUT/f'enterprise-academy-card-{locale}-{width}.png'))
                 query.fill('skill')
                 assert catalog.locator('[data-ma-resource-id="prompt-skill"]').is_visible()
                 assert catalog.locator('[data-ma-resource-id="skill-workshop"]').is_visible()

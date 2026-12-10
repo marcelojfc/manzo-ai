@@ -576,3 +576,6 @@ body[data-ma-surface="landing"]:has(.ma-v2-hero) .topbar{display:none!important}
  .ma-v5-example-columns>div{border-color:#67828d;background:#fff}
  #content .ma-v5-reasoning>summary{border-color:#34617e}
 }
+
+/* T07: explicit tablet placement, irrespective of translated content dimensions. */
+@media (max-width:1100px){#content .ma-v2-hero.ma-v4-hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:start}#content .ma-v2-hero.ma-v4-hero>.ma-v2-hero-copy{grid-column:1;grid-row:1;min-width:0}#content .ma-v2-hero.ma-v4-hero>.ma-v2-magic{grid-column:1;grid-row:2;min-width:0;margin-block:0;align-self:start}}
