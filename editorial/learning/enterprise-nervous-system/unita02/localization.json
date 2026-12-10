@@ -1,0 +1,672 @@
+{
+  "rows": [
+    [
+      "Dalla fonte alla decisione",
+      "From source to decision",
+      "De la fuente a la decisión"
+    ],
+    [
+      "Evento",
+      "Event",
+      "Evento"
+    ],
+    [
+      "Acquisizione",
+      "Ingestion",
+      "Adquisición"
+    ],
+    [
+      "Proiezione",
+      "Projection",
+      "Proyección"
+    ],
+    [
+      "Decisione",
+      "Decision",
+      "Decisión"
+    ],
+    [
+      "Tre modalità di integrazione",
+      "Three integration modes",
+      "Tres modos de integración"
+    ],
+    [
+      "Batch",
+      "Batch",
+      "Batch"
+    ],
+    [
+      "periodico",
+      "periodic",
+      "periódico"
+    ],
+    [
+      "API",
+      "API",
+      "API"
+    ],
+    [
+      "richiesta / risposta",
+      "request / response",
+      "solicitud / respuesta"
+    ],
+    [
+      "Eventi",
+      "Events",
+      "Eventos"
+    ],
+    [
+      "notifica",
+      "notification",
+      "notificación"
+    ],
+    [
+      "Scelta",
+      "Choice",
+      "Elección"
+    ],
+    [
+      "vincoli business",
+      "business constraints",
+      "restricciones de negocio"
+    ],
+    [
+      "Consegna affidabile",
+      "Reliable delivery",
+      "Entrega fiable"
+    ],
+    [
+      "WMS",
+      "WMS",
+      "WMS"
+    ],
+    [
+      "transazione",
+      "transaction",
+      "transacción"
+    ],
+    [
+      "Outbox",
+      "Outbox",
+      "Outbox"
+    ],
+    [
+      "evento persistito",
+      "persisted event",
+      "evento persistido"
+    ],
+    [
+      "Broker",
+      "Broker",
+      "Broker"
+    ],
+    [
+      "retry possibile",
+      "retry possible",
+      "reintento posible"
+    ],
+    [
+      "Consumatore",
+      "Consumer",
+      "Consumidor"
+    ],
+    [
+      "deduplica",
+      "deduplication",
+      "deduplicación"
+    ],
+    [
+      "Osservabilità end-to-end",
+      "End-to-end observability",
+      "Observabilidad de extremo a extremo"
+    ],
+    [
+      "Sorgente",
+      "Source",
+      "Fuente"
+    ],
+    [
+      "denominatore",
+      "denominator",
+      "denominador"
+    ],
+    [
+      "Trace",
+      "Trace",
+      "Traza"
+    ],
+    [
+      "correlazione",
+      "correlation",
+      "correlación"
+    ],
+    [
+      "SLI",
+      "SLI",
+      "SLI"
+    ],
+    [
+      "entro soglia",
+      "within threshold",
+      "dentro del umbral"
+    ],
+    [
+      "SLO",
+      "SLO",
+      "SLO"
+    ],
+    [
+      "decisione",
+      "decision",
+      "decisión"
+    ],
+    [
+      "Integration Control Room",
+      "Integration Control Room",
+      "Integration Control Room"
+    ],
+    [
+      "01 · Contratto e architettura",
+      "01 · Contract and architecture",
+      "01 · Contrato y arquitectura"
+    ],
+    [
+      "Contratto dati: ID, schema, unità, timestamp, versione, errori, permessi",
+      "Data contract: ID, schema, units, timestamp, version, errors, permissions",
+      "Contrato de datos: ID, esquema, unidades, marca temporal, versión, errores, permisos"
+    ],
+    [
+      "ADR: scelta batch/API/eventi, alternativa e rischio",
+      "ADR: choice of batch/API/events, alternative and risk",
+      "ADR: elección batch/API/eventos, alternativa y riesgo"
+    ],
+    [
+      "02 · Simulatore di eventi",
+      "02 · Event simulator",
+      "02 · Simulador de eventos"
+    ],
+    [
+      "Proiezione pre-fattura della spedizione S-001. Prezzo pattuito €18, nessun effetto reale. Sorgente simulata al momento del recupero: v3, 39 casse.",
+      "Pre-invoice projection of shipment S-001. Agreed price €18, no real effect. Simulated source at recovery: v3, 39 cases.",
+      "Proyección previa a factura de expedición S-001. Precio pactado 18 €, ningún efecto real. Fuente simulada al recuperar: v3, 39 cajas."
+    ],
+    [
+      "Versione",
+      "Version",
+      "Versión"
+    ],
+    [
+      "Casse",
+      "Cases",
+      "Cajas"
+    ],
+    [
+      "Importo atteso",
+      "Expected amount",
+      "Importe esperado"
+    ],
+    [
+      "Evento da consegnare",
+      "Event to deliver",
+      "Evento que entregar"
+    ],
+    [
+      "E1 · v1 · 36 casse",
+      "E1 · v1 · 36 cases",
+      "E1 · v1 · 36 cajas"
+    ],
+    [
+      "E1 · ripetizione identica",
+      "E1 · identical retry",
+      "E1 · repetición idéntica"
+    ],
+    [
+      "E1 · contenuto diverso · 37 casse",
+      "E1 · different content · 37 cases",
+      "E1 · contenido distinto · 37 cajas"
+    ],
+    [
+      "E2 · v2 · 38 casse",
+      "E2 · v2 · 38 cases",
+      "E2 · v2 · 38 cajas"
+    ],
+    [
+      "E0 · v0 · 35 casse",
+      "E0 · v0 · 35 cases",
+      "E0 · v0 · 35 cajas"
+    ],
+    [
+      "E3 · v3 · 39 casse",
+      "E3 · v3 · 39 cases",
+      "E3 · v3 · 39 cajas"
+    ],
+    [
+      "Recupero autorevole · v3 · 39 casse",
+      "Authoritative recovery · v3 · 39 cases",
+      "Recuperación de fuente autorizada · v3 · 39 cajas"
+    ],
+    [
+      "Consegna evento",
+      "Deliver event",
+      "Entregar evento"
+    ],
+    [
+      "Azzera sequenza",
+      "Reset sequence",
+      "Reiniciar secuencia"
+    ],
+    [
+      "03 · SLI di puntualità",
+      "03 · Timeliness SLI",
+      "03 · SLI de puntualidad"
+    ],
+    [
+      "Eventi attesi entro scadenza",
+      "Events expected by deadline",
+      "Eventos esperados en plazo"
+    ],
+    [
+      "Eventi puntuali",
+      "On-time events",
+      "Eventos puntuales"
+    ],
+    [
+      "SLO (%)",
+      "SLO (%)",
+      "SLO (%)"
+    ],
+    [
+      "Evidenze, denominatore, azione correttiva",
+      "Evidence, denominator, corrective action",
+      "Evidencias, denominador, acción correctiva"
+    ],
+    [
+      "Criteri di stop, recupero, responsabile e decisione",
+      "Stop criteria, recovery, owner and decision",
+      "Criterios de parada, recuperación, responsable y decisión"
+    ],
+    [
+      "1. API risponde in 50 ms con giacenze vecchie di due ore. Che cosa manca?",
+      "1. An API responds in 50 ms with two-hour-old stock data. What is missing?",
+      "1. Una API responde en 50 ms con existencias de hace dos horas. ¿Qué falta?"
+    ],
+    [
+      "Un modello generativo",
+      "A generative model",
+      "Un modelo generativo"
+    ],
+    [
+      "Un controllo di freschezza rispetto alla decisione",
+      "A freshness check for the decision",
+      "Un control de frescura respecto a la decisión"
+    ],
+    [
+      "Un formato grafico",
+      "A graphic format",
+      "Un formato gráfico"
+    ],
+    [
+      "2. Un ordine deve essere riservato senza sovravendita. Quale scelta?",
+      "2. Stock must be reserved for an order without overselling. Which choice?",
+      "2. Hay que reservar existencias para un pedido sin sobreventa. ¿Qué opción?"
+    ],
+    [
+      "Lettura della replica e scrittura separata",
+      "Read the replica and write separately",
+      "Leer la réplica y escribir por separado"
+    ],
+    [
+      "Invio di una mail",
+      "Send an email",
+      "Enviar un correo"
+    ],
+    [
+      "Riserva atomica sul sistema autorevole",
+      "Atomic reservation in the authoritative system",
+      "Reserva atómica en el sistema autorizado"
+    ],
+    [
+      "3. OpenAPI descrive il contratto. Che cosa non garantisce?",
+      "3. OpenAPI describes the contract. What does it not guarantee?",
+      "3. OpenAPI describe el contrato. ¿Qué no garantiza?"
+    ],
+    [
+      "Che l’implementazione rispetti semantica e autorizzazioni",
+      "That implementation complies with semantics and permissions",
+      "Que la implementación respete semántica y permisos"
+    ],
+    [
+      "Che esista uno schema dichiarato",
+      "That there is a declared schema",
+      "Que exista un esquema declarado"
+    ],
+    [
+      "Che si possano descrivere risposte",
+      "That responses can be described",
+      "Que puedan describirse respuestas"
+    ],
+    [
+      "4. Un POST va in timeout. Come procedere?",
+      "4. A POST times out. How should you proceed?",
+      "4. Un POST agota el tiempo. ¿Cómo proceder?"
+    ],
+    [
+      "Ripetere senza limiti",
+      "Retry without limit",
+      "Repetir sin límites"
+    ],
+    [
+      "Verificare l’esito e usare un’identità di operazione governata",
+      "Verify the outcome and use a governed operation identity",
+      "Comprobar el resultado y usar identidad de operación gobernada"
+    ],
+    [
+      "Considerare la scrittura fallita",
+      "Assume the write failed",
+      "Considerar fallida la escritura"
+    ],
+    [
+      "5. Due copie dello stesso evento arrivano al consumatore. Che fare?",
+      "5. Two copies of the same event reach the consumer. What should happen?",
+      "5. Dos copias del mismo evento llegan al consumidor. ¿Qué hacer?"
+    ],
+    [
+      "Sommarle",
+      "Add them together",
+      "Sumarlas"
+    ],
+    [
+      "Eliminare tutti gli eventi dello stesso giorno",
+      "Delete all events from the same day",
+      "Eliminar todos los eventos del mismo día"
+    ],
+    [
+      "Deduplicare e verificare il vincolo di business",
+      "Deduplicate and check the business constraint",
+      "Deduplicar y verificar restricción de negocio"
+    ],
+    [
+      "6. Che cosa risolve il transactional outbox?",
+      "6. What does a transactional outbox solve?",
+      "6. ¿Qué resuelve el transactional outbox?"
+    ],
+    [
+      "La coerenza locale fra dato persistito ed evento da inoltrare",
+      "Local consistency between persisted data and the event to forward",
+      "Coherencia local entre dato persistido y evento por reenviar"
+    ],
+    [
+      "Tutti i guasti distribuiti",
+      "All distributed failures",
+      "Todos los fallos distribuidos"
+    ],
+    [
+      "Ogni duplicato del broker",
+      "Every broker duplicate",
+      "Cada duplicado del broker"
+    ],
+    [
+      "7. Versione corrente 3, arriva versione 2. Come trattarla?",
+      "7. Current version 3, version 2 arrives. How should it be handled?",
+      "7. Versión actual 3, llega versión 2. ¿Cómo tratarla?"
+    ],
+    [
+      "Sovrascrivere perché appena arrivata",
+      "Overwrite because it has just arrived",
+      "Sobrescribir porque acaba de llegar"
+    ],
+    [
+      "Non far regredire la proiezione",
+      "Do not let the projection regress",
+      "No permitir regresión de la proyección"
+    ],
+    [
+      "Creare una seconda fattura",
+      "Create a second invoice",
+      "Crear segunda factura"
+    ],
+    [
+      "8. 9 eventi puntuali su 10 ricevuti, 2 mancanti entro soglia. SLI?",
+      "8. 9 on-time events out of 10 received, 2 missing by the deadline. SLI?",
+      "8. 9 eventos puntuales de 10 recibidos, 2 ausentes en plazo. ¿SLI?"
+    ],
+    [
+      "9. 194 eventi puntuali su 200, SLO 99%. Esito?",
+      "9. 194 on-time events out of 200, SLO 99%. Outcome?",
+      "9. 194 eventos puntuales de 200, SLO 99%. ¿Resultado?"
+    ],
+    [
+      "97%, obiettivo non raggiunto",
+      "97%, target not met",
+      "97%, objetivo no alcanzado"
+    ],
+    [
+      "99%, obiettivo raggiunto",
+      "99%, target met",
+      "99%, objetivo alcanzado"
+    ],
+    [
+      "Non si può calcolare",
+      "Cannot be calculated",
+      "No se puede calcular"
+    ],
+    [
+      "10. Il pilota è rapido ma duplica effetti contabili. Decisione?",
+      "10. The pilot is fast but duplicates accounting effects. Decision?",
+      "10. El piloto es rápido pero duplica efectos contables. ¿Decisión?"
+    ],
+    [
+      "Rilasciare perché rapido",
+      "Release because it is fast",
+      "Desplegar por ser rápido"
+    ],
+    [
+      "NO-GO e correzione del controllo",
+      "NO-GO and correct the control",
+      "NO-GO y corregir el control"
+    ],
+    [
+      "Aumentare la velocità",
+      "Increase speed",
+      "Aumentar velocidad"
+    ]
+  ],
+  "attrs": [
+    [
+      "Evento|09:58; Acquisizione|10:00; Proiezione|10:03; Decisione|10:05",
+      "Event: 09:58; Ingestion: 10:00; Projection: 10:03; Decision: 10:05",
+      "Evento: 09:58; Adquisición: 10:00; Proyección: 10:03; Decisión: 10:05"
+    ],
+    [
+      "Batch|periodico; API|richiesta / risposta; Eventi|notifica; Scelta|vincoli business",
+      "Batch: periodic; API: request / response; Events: notification; Choice: business constraints",
+      "Batch: periódico; API: solicitud / respuesta; Eventos: notificación; Elección: restricciones de negocio"
+    ],
+    [
+      "WMS|transazione; Outbox|evento persistito; Broker|retry possibile; Consumatore|deduplica",
+      "WMS: transaction; Outbox: persisted event; Broker: retry possible; Consumer: deduplication",
+      "WMS: transacción; Outbox: evento persistido; Broker: reintento posible; Consumidor: deduplicación"
+    ],
+    [
+      "Sorgente|denominatore; Trace|correlazione; SLI|entro soglia; SLO|decisione",
+      "Source: denominator; Trace: correlation; SLI: within threshold; SLO: decision",
+      "Fuente: denominador; Traza: correlación; SLI: dentro del umbral; SLO: decisión"
+    ]
+  ],
+  "words": [
+    [
+      "SLO",
+      "Service level objective (acronym)",
+      "Objetivo de nivel de servicio (sigla)"
+    ],
+    [
+      "BATCH",
+      "Periodic grouped processing",
+      "Procesamiento periódico agrupado (inglés)"
+    ],
+    [
+      "LATENCY",
+      "Propagation delay",
+      "Retraso de propagación (inglés)"
+    ],
+    [
+      "TRACE",
+      "Correlated path of operations",
+      "Ruta correlacionada de operaciones (inglés)"
+    ],
+    [
+      "API",
+      "Programmable interface",
+      "Interfaz programable (sigla)"
+    ],
+    [
+      "RETRY",
+      "Controlled further attempt",
+      "Nuevo intento controlado (inglés)"
+    ],
+    [
+      "EVENT",
+      "Description of a fact that happened",
+      "Descripción de un hecho ocurrido (inglés)"
+    ],
+    [
+      "OUTBOX",
+      "Transactional register of events to forward",
+      "Registro transaccional de eventos por reenviar (inglés)"
+    ]
+  ],
+  "messages": [
+    [
+      "RECUPERO: snapshot autorevole simulato v3",
+      "RECOVERY: simulated authoritative snapshot v3",
+      "RECUPERACIÓN: snapshot autorizado simulado v3"
+    ],
+    [
+      "DUPLICATO: nessun effetto",
+      "DUPLICATE: no effect",
+      "DUPLICADO: sin efecto"
+    ],
+    [
+      "CONFLITTO: ID già usato con contenuto diverso",
+      "CONFLICT: ID already used with different content",
+      "CONFLICTO: ID ya utilizado con contenido distinto"
+    ],
+    [
+      "TARDIVO: nessuna regressione",
+      "LATE: no regression",
+      "TARDÍO: sin regresión"
+    ],
+    [
+      "VERSIONE GIÀ PRESENTE: nessun effetto",
+      "VERSION ALREADY PRESENT: no effect",
+      "VERSIÓN YA PRESENTE: sin efecto"
+    ],
+    [
+      "CONFLITTO: stessa versione, quantità diversa",
+      "CONFLICT: same version, different quantity",
+      "CONFLICTO: misma versión, cantidad distinta"
+    ],
+    [
+      "LACUNA: sospeso, recuperare dalla sorgente",
+      "GAP: suspended, recover from source",
+      "LAGUNA: suspendido, recuperar de la fuente"
+    ],
+    [
+      "APPLICATO: proiezione aggiornata",
+      "APPLIED: projection updated",
+      "APLICADO: proyección actualizada"
+    ],
+    [
+      " casse",
+      " cases",
+      " cajas"
+    ],
+    [
+      "Sequenza azzerata; log precedente conservato nel dossier.",
+      "Sequence reset; previous log retained in dossier.",
+      "Secuencia reiniciada; registro anterior conservado en el dosier."
+    ],
+    [
+      "Input non valido",
+      "Invalid input",
+      "Entrada no válida"
+    ],
+    [
+      " insuccessi / ",
+      " failures / ",
+      " fallos / "
+    ],
+    [
+      " tollerati · ",
+      " tolerated · ",
+      " tolerados · "
+    ],
+    [
+      "OBIETTIVO RAGGIUNTO",
+      "TARGET MET",
+      "OBJETIVO ALCANZADO"
+    ],
+    [
+      "OBIETTIVO NON RAGGIUNTO",
+      "TARGET NOT MET",
+      "OBJETIVO NO ALCANZADO"
+    ],
+    [
+      "La latenza di risposta e l’età del dato misurano fenomeni diversi.",
+      "Response latency and data age measure different phenomena.",
+      "Latencia de respuesta y antigüedad del dato miden fenómenos distintos."
+    ],
+    [
+      "La verifica e la riserva devono essere coerenti rispetto alle operazioni concorrenti.",
+      "Check and reservation must remain consistent under concurrent operations.",
+      "Comprobación y reserva deben ser coherentes frente a operaciones concurrentes."
+    ],
+    [
+      "Una specifica non certifica il comportamento del servizio.",
+      "A specification does not certify service behaviour.",
+      "Una especificación no certifica el comportamiento del servicio."
+    ],
+    [
+      "Il timeout non dimostra l’assenza di effetti.",
+      "A timeout does not prove that no effects occurred.",
+      "Un timeout no demuestra ausencia de efectos."
+    ],
+    [
+      "Una consegna ripetuta non deve moltiplicare gli effetti.",
+      "Repeated delivery must not multiply effects.",
+      "Una entrega repetida no debe multiplicar efectos."
+    ],
+    [
+      "Rimane necessaria la deduplicazione del consumatore.",
+      "Consumer deduplication remains necessary.",
+      "Sigue siendo necesaria la deduplicación del consumidor."
+    ],
+    [
+      "L’ordine di arrivo non è necessariamente quello del dominio.",
+      "Arrival order is not necessarily domain order.",
+      "El orden de llegada no es necesariamente el del dominio."
+    ],
+    [
+      "Il denominatore comprende i 12 eventi attesi: 9/12.",
+      "The denominator includes the 12 expected events: 9/12.",
+      "El denominador incluye los 12 eventos esperados: 9/12."
+    ],
+    [
+      "Sono 6 insuccessi, a fronte di 2 tollerati.",
+      "There are 6 failures, against 2 tolerated.",
+      "Son 6 fallos frente a 2 tolerados."
+    ],
+    [
+      "Una violazione critica non è compensabile con la prestazione.",
+      "Performance cannot compensate for a critical violation.",
+      "El rendimiento no compensa una vulneración crítica."
+    ]
+  ],
+  "patches": [
+    [
+      "`${k}: ${msg}",
+      "`${$('event').selectedOptions[0].textContent}: ${msg}",
+      "`${$('event').selectedOptions[0].textContent}: ${msg}"
+    ]
+  ]
+}
