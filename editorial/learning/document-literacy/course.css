@@ -19,3 +19,134 @@ body[data-document-course] :is(select,textarea){width:100%;font:400 1rem/1.6 -ap
 @media(max-width:800px){.dc-hero-grid{grid-template-columns:1fr;gap:30px;padding-block:40px}.dc-flow{max-width:600px}.dc-flow ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.dc-flow li{padding:0;font-size:.875rem}.dc-flow li:before{display:none}.dc-case{grid-template-columns:1fr}.dc-toc{grid-template-columns:1fr}.dc-case .dc-note{grid-column:auto}}
 @media(max-width:520px){.dc-header>.dc-shell{gap:15px;min-height:72px;flex-wrap:wrap}.dc-header>.dc-shell>a:nth-child(2){font-size:.875rem}.dc-header nav a{padding:6px 7px}.dc-section-nav .dc-shell{gap:24px}.dc-section{padding-block:38px}.dc-flow{padding:23px}.dc-flow ol{grid-template-columns:repeat(3,1fr)}.dc-document,.dc-claim{padding:21px}.dc-choices,.dc-rubric-row{grid-template-columns:1fr;gap:13px}.dc-unit>summary{padding:20px;gap:12px}}
 @media(prefers-reduced-motion:reduce){body[data-document-course] *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* T04 Cognitive Learning Canvas: shared reading components only.
+ * Assessment controls and course data remain untouched for T05. */
+:is(body[data-document-course],body[data-foundation-course]){
+ --dc-ink:#13243f;--dc-muted:#344d65;--dc-line:#d5e4ef;
+ --cf-reading:#344d65;--cf-blue:#2859ca;
+}
+body[data-document-course]{background:#fff}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero{
+ background:radial-gradient(ellipse at 86% 20%,#e0f2fb,transparent 58%),#fff;
+ border-bottom:1px solid var(--dc-line);
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero h1{
+ color:var(--dc-ink)!important;letter-spacing:-.035em;line-height:1.12;
+ overflow-wrap:anywhere;text-wrap:balance;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow{
+ min-width:0;background:#f1f6fa;color:var(--dc-ink);border:1px solid #d5e4ef;
+ border-radius:24px;padding:clamp(20px,3vw,30px);
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow figcaption{
+ color:#13243f;font-weight:650;font-size:1.08rem;line-height:1.55;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow ol{
+ border-color:#c4d9ea;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;padding-top:16px;margin-top:18px;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow li{
+ min-width:0;padding:10px 12px;border:1px solid #c4d9ea;border-radius:12px;
+ background:#fff;color:#26476a;font-size:.94rem;line-height:1.45;overflow-wrap:anywhere;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-flow li:before{display:none}
+:is(body[data-document-course],body[data-foundation-course]) .dc-hero .dc-button{
+ background:#2859ca;color:#fff!important;border-color:#2859ca;border-radius:999px;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-toc a{
+ border-radius:14px;color:#23486c;min-height:48px;line-height:1.45;
+ overflow-wrap:anywhere;align-items:center;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-toc a:hover{background:#edf5fc;border-color:#9bbbd8}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit{
+ border-radius:20px;box-shadow:0 4px 14px #24466a0c;overflow:visible;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit>summary{
+ min-height:56px;border-radius:19px;color:#13243f;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit[open]>summary{
+ background:#f1f6fa;border-radius:19px 19px 0 0;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-unit>summary:after{
+ flex:0 0 auto;color:#2859ca;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading{
+ min-width:0;line-height:1.75;color:#344d65;overflow-wrap:anywhere;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading>p{
+ font-size:1.0625rem;line-height:1.75;max-width:72ch;
+}
+:is(body[data-document-course],body[data-foundation-course]) .dc-reading a{
+ text-underline-offset:.2em;
+}
+body[data-document-course] .dc-goal{
+ background:#edf5fc;color:#26476a!important;border:1px solid #d5e4ef;border-radius:14px;
+}
+body[data-document-course] .dc-task{
+ background:#f1f6fa;border:1px solid #d5e4ef;border-radius:16px;
+}
+body[data-document-course] .dc-sources a{overflow-wrap:anywhere;text-decoration:underline}
+:is(body[data-document-course],body[data-foundation-course]) :is(.dc-toc a,.dc-unit>summary,.dc-hero a):focus-visible{
+ outline:3px solid #2859ca;outline-offset:3px;
+}
+@media(max-width:520px){
+ :is(body[data-document-course],body[data-foundation-course]) .dc-flow ol{grid-template-columns:1fr}
+ :is(body[data-document-course],body[data-foundation-course]) .dc-reading{padding:20px 16px}
+}
+@media(prefers-contrast:more){
+ :is(body[data-document-course],body[data-foundation-course]) :is(.dc-flow,.dc-toc a,.dc-unit){border-color:#42617d}
+}
+@media print{
+ :is(body[data-document-course],body[data-foundation-course]) :is(.dc-hero,.dc-flow,.dc-unit,.dc-unit>summary){background:#fff!important;box-shadow:none}
+}
+
+
+/* T05 Cognitive Interactive Lab: native controls, feedback and evidence.
+   Presentation only; do not hide validation, disabled states or live regions. */
+body[data-document-course] :is(.dc-claim,.dc-document){
+ border:1px solid #d5e4ef;border-radius:20px;box-shadow:0 4px 14px #24466a0c;
+ padding:clamp(16px,3vw,30px);min-width:0;
+}
+body[data-document-course] .dc-claim h3{line-height:1.4;overflow-wrap:anywhere}
+body[data-document-course] :is(select,textarea,input[type=text],input[type=number]){
+ box-sizing:border-box;max-width:100%;min-width:0;min-height:48px;
+ border:1px solid #8da7bd;border-radius:12px;background:#fff;color:#13243f;
+ font-size:1rem;
+}
+body[data-document-course] textarea{resize:vertical;line-height:1.6}
+body[data-document-course] :is(select,textarea,input,button):focus-visible{
+ outline:3px solid #2859ca;outline-offset:3px;
+}
+body[data-document-course] .dc-button{
+ border-radius:999px;min-height:48px;background:#2859ca;border-color:#2859ca;color:#fff;
+ white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere;
+}
+body[data-document-course] .dc-button.dc-outline{background:#fff;color:#23486c;border-color:#8da7bd}
+body[data-document-course] .dc-button:disabled{opacity:.55;cursor:not-allowed}
+body[data-document-course] :is(.dc-answer,.dc-note){
+ border-inline-start:4px solid #2859ca;background:#edf5fc;color:#26476a;
+ padding:16px;border-radius:12px;overflow-wrap:anywhere;
+}
+body[data-document-course] [aria-invalid=true]{border:2px solid #9a3e17}
+body[data-document-course] :is(#dc-result,#dc-export-status,#dc-copy-status){overflow-wrap:anywhere}
+body[data-document-course] .dc-rubric-row{min-width:0}
+body[data-document-course] #dc-prompt{border-radius:16px;background:#f1f6fa}
+@media(max-width:520px){
+ body[data-document-course] .dc-choices{grid-template-columns:minmax(0,1fr)}
+ body[data-document-course] .dc-claim{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-document-course] :is(button,input,select,textarea){transition:none!important;animation:none!important}
+}
+@media(prefers-contrast:more){
+ body[data-document-course] :is(.dc-claim,.dc-document,input,select,textarea){border-color:#42617d}
+}
+
+
+/* CF-REG-007: resolve the shared global flow palette for specialist courses too. */
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#f1f6fa;border-color:#d5e4ef}
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow figcaption{color:#13243f!important}
+body[data-ma-surface][data-document-course] .dc-hero .dc-flow li{color:#26476a!important}
+@media print{body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#fff!important}}

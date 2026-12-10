@@ -19,3 +19,16 @@
 .pc-limit{font-size:.875rem!important}
 @media(max-width:700px){.pc-grid{grid-template-columns:1fr}.pc-group{padding:20px}.pc-group legend{font-size:1.05rem}.pc-import,.pc-example{padding:20px}}
 @media(prefers-reduced-motion:reduce){body[data-project-course] *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* T05: maintain field identifiers, local files and existing import/export logic. */
+body[data-project-course] :is(.pc-group,.pc-example,.pc-import){border-color:#d5e4ef;border-radius:20px;box-shadow:0 4px 14px #24466a0c}
+body[data-project-course] .pc-import{background:#f1f6fa}
+body[data-project-course] .pc-group legend{color:#13243f;overflow-wrap:anywhere;max-width:100%}
+body[data-project-course] .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-project-course] .pc-field p{color:#344d65}
+body[data-project-course] .pc-import input::file-selector-button{border-radius:999px;border-color:#8da7bd}
+body[data-project-course] .pc-prompt{border-radius:16px;background:#f1f6fa}
+body[data-project-course] :is(#pc-status,#pc-copy-status){overflow-wrap:anywhere}
+@media(max-width:700px){body[data-project-course] .pc-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){body[data-project-course] :is(.pc-group,.pc-import,.pc-example){padding:14px}}

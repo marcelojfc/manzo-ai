@@ -17,13 +17,14 @@ class DocumentCourseTests(unittest.TestCase):
    self.assertIn('24',t['documents'][0]['sections'][1][1])
    self.assertIn('18',t['documents'][1]['sections'][1][1])
    self.assertTrue(all(c['feedback'] and c['reference'] for c in t['claims']))
- def test_box_artwork_is_unchanged(self):
+ def test_approved_home_artwork_is_unchanged(self):
   import ast,hashlib
   source=(ROOT/'theme/publish-home-magic-v2.py').read_text(encoding='utf-8')
   node=next(n for n in ast.parse(source).body if isinstance(n,ast.FunctionDef) and n.name=='magic_box')
   # Hash source text: ast.dump formatting and fields vary across Python versions.
   actual=hashlib.sha256(ast.get_source_segment(source,node).encode()).hexdigest()
-  # Hash of the Scatola artwork function from the published 7587ce6 release.
-  self.assertEqual(actual,"9cae5e456826b75da8936e0cd9b1422f81e231351befe972bc7c84b7efb12aa9")
+  # T02 explicitly replaces the legacy Scatola; freeze the Cognitive Flow function.
+  # Hash observed in the isolated CI run 48575601852, not a bypass of the gate.
+  self.assertEqual(actual,"fc47d734667434d346a6c834421136de97e3a58e1899e133ff5991a41a4144b4")
 
 if __name__=='__main__':unittest.main()

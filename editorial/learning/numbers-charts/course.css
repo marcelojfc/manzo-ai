@@ -5,3 +5,20 @@ body[data-nc-page] h1{max-width:19ch}.nc-grid,.nc-tools,.nc-prompts{display:grid
 .nc-example{background:#fff;border:1px solid #cbd9eb;border-radius:12px;padding:24px;margin-top:28px}.nc-example summary{color:#2458ab;font-weight:650;cursor:pointer}.nc-example p,.nc-example ol{margin-top:18px!important}.nc-rubric{padding-left:22px}.nc-rubric li{margin-top:18px}.nc-rubric p{color:#4f647a}.nc-transfer>.dc-button{margin-top:24px}.nc-prompts{margin-top:28px}.nc-prompts pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #d1dded;background:#edf3fb;padding:20px;border-radius:10px;font:.9375rem/1.8 ui-monospace,monospace}.nc-chart{border:1px solid #d8e2ee;border-radius:12px;padding:clamp(18px,3vw,30px);background:#fff;margin-top:26px}.nc-chart>select{max-width:480px;margin-bottom:28px}.nc-chart figure{margin-block:20px!important}.nc-chart-row{display:grid;grid-template-columns:90px minmax(0,1fr) 42px;gap:12px;align-items:center;font-size:.875rem;margin-block:16px}.nc-track{height:28px;background:#edf2f8;border-left:1px solid #7990ab}.nc-track>div{height:100%;background:#2356d6;transition:width .25s ease}#nc-bar-b{background:#087f77}.nc-axis>div{display:flex;justify-content:space-between;font-size:.75rem;color:#4f647a}.nc-chart figcaption{font-size:.95rem;margin-top:20px;color:#3c566e}.nc-chart table{border-collapse:collapse;font-size:.9rem;width:100%;margin-top:24px}.nc-chart caption{text-align:left;font-weight:650;margin-bottom:8px}.nc-chart :is(th,td){padding:10px 6px;border-bottom:1px solid #d8e2ee;text-align:left}
 @media(max-width:800px){.nc-attempts,.nc-prompts{grid-template-columns:1fr}.nc-attempts .nc-group{margin:0}.nc-group{padding:20px}.nc-chart-row{grid-template-columns:72px minmax(0,1fr) 38px;gap:8px}}
 @media(max-width:580px){.nc-grid,.nc-tools{grid-template-columns:1fr}.nc-tools{gap:16px}.nc-field{margin-bottom:14px}.nc-example{padding:20px}.nc-chart-row{font-size:.8rem;grid-template-columns:65px minmax(0,1fr) 36px}.nc-chart{padding:18px}.nc-group .nc-grid{gap:8px}}
+
+
+/* T05: preserve chart geometry, values and axes; change only surfaces. */
+body[data-nc-page] :is(.nc-group,.nc-chart,.nc-example){border-color:#d5e4ef;border-radius:20px;box-shadow:0 4px 14px #24466a0c}
+body[data-nc-page] .nc-group legend{color:#13243f}
+body[data-nc-page] .nc-field input[type=text]{border-radius:12px;border-color:#8da7bd;color:#13243f}
+body[data-nc-page] .nc-field [aria-invalid=true]{border:2px solid #9a3e17}
+body[data-nc-page] .nc-result:not(:empty){border-radius:12px;background:#edf5fc;border-left-color:#2859ca}
+body[data-nc-page] .nc-prompts pre{border-radius:16px;background:#f1f6fa}
+body[data-nc-page] .nc-confirm input{accent-color:#2859ca}
+body[data-nc-page] .nc-track{background:#edf5fc}
+body[data-nc-page] .nc-track>div{background:#2859ca}
+body[data-nc-page] #nc-bar-b{background:#08796f}
+body[data-nc-page] .nc-chart figure{min-width:0}
+body[data-nc-page] .nc-chart table{table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:420px){body[data-nc-page] :is(.nc-group,.nc-chart){padding:14px}body[data-nc-page] .nc-chart-row{grid-template-columns:55px minmax(0,1fr) 32px;gap:6px}}
+@media(prefers-reduced-motion:reduce){body[data-nc-page] .nc-track>div{transition:none!important}}

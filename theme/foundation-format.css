@@ -39,3 +39,54 @@ body[data-foundation-course] :is(a,button,summary,input,select,textarea):focus-v
 @media(max-width:700px){body[data-foundation-course] .main.main-narrow{padding-top:22px}.fd-toc{grid-template-columns:1fr}body[data-foundation-course] .fd-hero h1{font-size:2.5rem}.fd-hero .dc-flow ol{grid-template-columns:repeat(4,minmax(0,1fr))}body[data-foundation-course] .fd-reading{padding:22px}.fd-unit>summary{padding:20px}.fd-editorial{padding:18px}}
 @media(prefers-reduced-motion:reduce){body[data-foundation-course] *{scroll-behavior:auto!important;transition:none!important}}
 @media print{body[data-foundation-course] :is(.fd-hero .dc-actions,.fd-toc,.fd-next){display:none!important}.fd-unit{break-inside:avoid}.fd-unit>.fd-reading{display:block!important}}
+
+
+/* T04: foundational lessons use the existing semantic tone, not new text. */
+body[data-foundation-course]{--dc-line:#d5e4ef;--dc-muted:#344d65;--dc-ink:#13243f;background:#fff!important}
+body[data-foundation-course] .fd-hero{border-radius:24px;padding-inline:clamp(12px,2.5vw,28px)}
+body[data-foundation-course] .fd-hero h1{letter-spacing:-.035em;line-height:1.12;color:#13243f!important}
+body[data-foundation-course] .fd-hero .dc-flow figcaption{color:#13243f}
+body[data-foundation-course] .fd-hero .dc-flow li{color:#26476a}
+body[data-foundation-course] .fd-hero .page-intro{color:#344d65}
+body[data-foundation-course] .fd-editorial{border-radius:18px}
+body[data-foundation-course] .fd-editorial .tag{border-radius:999px}
+body[data-foundation-course] .fd-outline>p{color:#344d65}
+body[data-foundation-course] .fd-unit{
+ --fd-tone:#2859ca;--fd-surface:#edf5fc;
+ border-inline-start:4px solid var(--fd-tone);
+}
+body[data-foundation-course] .fd-unit[data-fd-tone="practice"]{--fd-tone:#08796f;--fd-surface:#e9f8f6}
+body[data-foundation-course] .fd-unit[data-fd-tone="check"]{--fd-tone:#9a522a;--fd-surface:#fff2e9}
+body[data-foundation-course] .fd-unit[data-fd-tone="reference"]{--fd-tone:#6550a9;--fd-surface:#f0edff}
+body[data-foundation-course] .fd-unit[open]>summary{background:var(--fd-surface)}
+body[data-foundation-course] .fd-unit>summary h2{color:#13243f!important}
+body[data-foundation-course] .fd-unit>summary:after{color:var(--fd-tone)}
+body[data-foundation-course] .fd-reading :is(p,li){max-width:72ch;line-height:1.78;color:#344d65}
+body[data-foundation-course] .fd-reading>p{font-size:1.0625rem}
+body[data-foundation-course] .fd-reading :is(pre,details:not(.fd-unit)){border-radius:14px}
+body[data-foundation-course] .fd-reading a{text-underline-offset:.2em}
+body[data-foundation-course] .fd-next{
+ display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+ border:1px solid #9bbbd8;border-radius:999px;color:#23486c;
+}
+body[data-foundation-course] .fd-toc a[data-fd-tone="practice"]{border-inline-start:4px solid #08796f}
+body[data-foundation-course] .fd-toc a[data-fd-tone="check"]{border-inline-start:4px solid #9a522a}
+body[data-foundation-course] .fd-toc a[data-fd-tone="reference"]{border-inline-start:4px solid #6550a9}
+body[data-foundation-course] :is(.fd-toc a,.fd-unit>summary,.fd-next):focus-visible{outline:3px solid #2859ca;outline-offset:3px}
+@media(max-width:700px){
+ body[data-foundation-course] .fd-hero h1{font-size:clamp(2rem,8vw,2.5rem)}
+ body[data-foundation-course] .fd-hero .dc-flow ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-foundation-course] .fd-reading{padding:20px 16px}
+}
+@media(max-width:420px){body[data-foundation-course] .fd-hero .dc-flow ol{grid-template-columns:1fr}}
+@media print{
+ body[data-foundation-course] .fd-unit{border-inline-start:1px solid #d5e4ef}
+ body[data-foundation-course] .fd-unit[open]>summary{background:#fff!important}
+}
+
+
+/* CF-REG-006: resolve the existing global !important flow palette only on lessons. */
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#f1f6fa;border-color:#d5e4ef}
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow figcaption{color:#13243f!important}
+body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow li{color:#26476a!important}
+@media print{body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#fff!important}}

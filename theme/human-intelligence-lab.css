@@ -2,3 +2,6 @@
 [data-hil-lab] [hidden]{display:none!important}
 [data-hil-lab] textarea[readonly]{background:#f4f8fc;color:#243b53}
 [data-hil-lab] button:disabled{opacity:.7;cursor:default}
+
+/* T07 CF-A11Y-003: preserve reading counters with stronger contrast. */
+body[data-ma-final-course] .ps-reading-index em{color:#4f647a!important}
