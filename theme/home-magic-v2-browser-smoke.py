@@ -49,56 +49,19 @@ def test_page(page,loc,width):
  assert page.locator("[data-ma-v2-section]").count()==5
  assert page.locator('.ma-v2-questions').count()==0,(loc,"duplicate questions still visible")
  assert page.locator('[data-ma-v2-section="hero"] .ma-v2-magic').count()==1
- # SVG uses painter order: symbols must be after the box/lid so the rising
- # question/method/evidence cards cannot disappear behind the open lid.
- assert page.locator(".ma-v2-box-svg").evaluate("""svg=>{
-   const box=svg.querySelector('.ma-v2-box');
-   const lid=svg.querySelector('.ma-v2-lid');
-   const symbols=svg.querySelector('.ma-v2-artifacts');
-   return Boolean(box&&lid&&symbols&&box.contains(lid)&&
-     (box.compareDocumentPosition(symbols)&Node.DOCUMENT_POSITION_FOLLOWING));
- }"""),(loc,"animated symbols incorrectly layered behind the lid")
- # The closed pose is only the start of the animation. Freeze all keyframes
- # in the OPEN phase and prove that the two flaps move outward while the three
- # distinct learning symbols rise above the rim and remain fully opaque.
- assert page.locator(".ma-v2-flap").count()==2,(loc,"missing left/right flaps")
- assert page.locator(".ma-v2-artifact").count()==3,(loc,"three symbols expected")
- assert page.locator(".ma-v2-beam").count()==1,(loc,"missing luminous inner beam")
- page.evaluate("""()=>{
-   const selectors=['.ma-v2-box-svg','.ma-v2-lid','.ma-v2-orbit',
-     '.ma-v2-beam','.ma-v2-flap','.ma-v2-artifacts','.ma-v2-artifact'];
-   for(const selector of selectors){
-     for(const el of document.querySelectorAll(selector)){
-       for(const animation of el.getAnimations({subtree:false})){
-         const timing=animation.effect.getTiming();
-         if(timing.duration && typeof timing.duration==='number' && timing.duration<15000){
-           animation.pause();
-           animation.currentTime=6200;
-         }
-       }
-     }
-   }
- }""")
- assert page.locator(".ma-v2-artifacts").evaluate(
-  "(e)=>Number(getComputedStyle(e).opacity)>.95"),(loc,"symbols invisible in open pose")
- assert page.locator(".ma-v2-flap-left").evaluate(
-  "(e)=>new DOMMatrix(getComputedStyle(e).transform).m41 < -85"),(loc,"left flap fails to clear opening")
- assert page.locator(".ma-v2-flap-right").evaluate(
-  "(e)=>new DOMMatrix(getComputedStyle(e).transform).m41 > 85"),(loc,"right flap fails to clear opening")
- assert page.locator(".ma-v2-artifact.ma-v2-b").evaluate(
-  "(e)=>new DOMMatrix(getComputedStyle(e).transform).m42 < -45"),(loc,"central symbol fails to rise")
- assert page.locator(".ma-v2-artifact.ma-v2-a").evaluate(
-  "(e)=>new DOMMatrix(getComputedStyle(e).transform).m42 < -28"),(loc,"question symbol fails to rise")
+ # The legacy box is replaced by one decorative, accessible flow SVG.
+ art=page.locator('[data-ma-cognitive-flow="v1"]')
+ assert art.count()==1 and art.is_visible()
+ assert art.get_attribute('aria-hidden')=='true'
+ assert art.get_attribute('focusable')=='false'
+ assert art.locator('[data-ma-cf-node]').count()==3
+ assert page.locator('[data-ma-cf-step]').all_inner_texts()==_home.PAGES[loc]['magic_steps']
+ assert page.locator('.ma-cf-signal').count()==1
+ assert page.locator('.ma-cf-signal').evaluate("(el)=>getComputedStyle(el).animationName")=='ma-cf-signal-flow'
  if width==1440 and loc=="it":
   OUT.mkdir(exist_ok=True)
-  page.locator(".ma-v2-magic-stage").screenshot(path=str(OUT/"magic-box-open-3d-it.png"))
- # Resume CSS animations for subsequent interaction checks.
- page.evaluate("""()=>{
-   for(const el of document.querySelectorAll(
-      '.ma-v2-box-svg,.ma-v2-orbit,.ma-v2-beam,.ma-v2-flap,.ma-v2-artifacts,.ma-v2-artifact'))
-     for(const animation of el.getAnimations({subtree:false}))animation.play();
- }""")
-
+  page.locator(".ma-v2-magic-stage").screenshot(path=str(OUT/"cognitive-flow-artwork-it.png"))
+ 
  # The selection is intentionally collapsed; the three guided entries stay visible.
  goals=page.locator('.ma-v4-goal-grid .ma-course-card')
  assert goals.count()==3
@@ -191,6 +154,7 @@ def test_page(page,loc,width):
  assert toggle.get_attribute("aria-pressed")=="false"
  toggle.click()
  assert toggle.get_attribute("aria-pressed")=="true"
+ assert page.locator('.ma-cf-signal').evaluate('(el)=>getComputedStyle(el).animationPlayState')=='paused'
  assert toggle.get_attribute("aria-label")
  assert page.locator(".ma-v2-magic").evaluate("(el)=>el.classList.contains('ma-v2-motion-paused')")
  toggle.click()
@@ -219,25 +183,29 @@ def main():
  with sync_playwright() as p:
   browser=p.chromium.launch()
   for lang in TITLE:
-   for width,height in ((1440,900),(768,950),(375,812)):
+   for width,height in ((1440,900),(1024,900),(768,950),(375,812),(320,800)):
     page=browser.new_page(viewport={"width":width,"height":height})
+    errors=[]
+    page.on("pageerror",lambda error: errors.append(str(error)))
     test_page(page,lang,width)
+    assert not errors,(lang,width,errors)
     page.close()
    page=browser.new_page(viewport={"width":375,"height":812},reduced_motion="reduce")
    page.goto(BASE+"/"+lang+"/",wait_until="domcontentloaded")
    assert page.locator('[data-ma-v2-motion-control]').is_hidden()
-   assert page.locator(".ma-v2-lid").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
-   assert page.locator(".ma-v2-flap-left").evaluate(
-    "(e)=>getComputedStyle(e).animationName")=="none"
-   assert page.locator(".ma-v2-artifacts").evaluate(
-    "(e)=>Number(getComputedStyle(e).opacity)>.95"),(lang,"reduced-motion symbols must remain visible")
-   assert page.locator(".ma-v2-flap-left").evaluate(
-    "(e)=>new DOMMatrix(getComputedStyle(e).transform).m41 < -85"),(lang,"reduced-motion lid not open")
+   assert page.locator(".ma-cf-signal").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
+   assert page.locator('[data-ma-cf-node]').count()==3
+   page.emulate_media(reduced_motion="no-preference")
+   assert page.locator('[data-ma-v2-motion-control]').is_visible()
+   assert page.locator('.ma-cf-signal').evaluate("(el)=>getComputedStyle(el).animationName")=='ma-cf-signal-flow'
+   page.emulate_media(reduced_motion="reduce")
+   assert page.locator('[data-ma-v2-motion-control]').is_hidden()
    page.close()
    page=browser.new_page(viewport={"width":375,"height":812},java_script_enabled=False)
    page.goto(BASE+"/"+lang+"/",wait_until="domcontentloaded")
    assert page.locator('[data-ma-v2-section]').count()==5
    assert page.locator(".ma-v2-motion-toggle").is_hidden()
+   assert page.locator(".ma-cf-signal").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
    assert page.locator(".ma-v4-selection .ma-course-card").count()==6
    assert page.locator(".ma-v4-goal-grid .ma-course-card").count()==3
    page.locator('.ma-v5-reasoning > summary').click()
@@ -245,7 +213,7 @@ def main():
    assert page.locator('.ma-v5-reasoning p').first.inner_text()==_home.ENTRY[lang]['feedback']
    page.close()
   browser.close()
- print("PASS staged Home V2: five sections x three locales x three widths, tablet/mobile, motion and no-JS")
+ print("PASS staged Home V2: five sections x three locales x five widths, tablet/mobile, motion and no-JS")
 
 if __name__=="__main__":
  main()
