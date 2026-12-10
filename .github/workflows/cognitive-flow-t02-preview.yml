@@ -1,18 +1,18 @@
-name: Cognitive Flow T05 isolated regression
+name: Cognitive Flow T06 release candidate audit
 on:
   push:
-    branches: ['design/cognitive-flow-t05']
+    branches: ['design/cognitive-flow-t06']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: cognitive-flow-t05-preview
+  group: cognitive-flow-t06-preview
   cancel-in-progress: true
 jobs:
   preview:
-    if: github.ref == 'refs/heads/design/cognitive-flow-t05'
+    if: github.ref == 'refs/heads/design/cognitive-flow-t06'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -660,7 +660,8 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check playwright==1.51.0
           python3 -m playwright install --with-deps chromium
-      - name: Test Home, Academy, Learning Canvas and Interactive Lab
+          npm install --prefix "$RUNNER_TEMP/cf-axe" --no-audit --no-fund --save-exact axe-core@4.10.3
+      - name: Run independent functional and release audit gates
         shell: bash
         run: |
           set -euo pipefail
@@ -674,15 +675,25 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8765/manzo-ai/it/ >/dev/null
-          python3 theme/home-magic-v2-browser-smoke.py
-          python3 theme/cognitive-flow-academy-browser-smoke.py
-          python3 theme/cognitive-learning-canvas-browser-smoke.py
-          python3 theme/cognitive-interactive-lab-browser-smoke.py
-      - name: Store visual evidence only
+          export CF_AXE_PATH="$RUNNER_TEMP/cf-axe/node_modules/axe-core/axe.min.js"
+          mkdir -p home-magic-v2-qa
+          failed=0
+          : > home-magic-v2-qa/gate-results.txt
+          for suite in home-magic-v2-browser-smoke cognitive-flow-academy-browser-smoke cognitive-learning-canvas-browser-smoke cognitive-interactive-lab-browser-smoke cognitive-flow-release-audit; do
+            if python3 "theme/$suite.py" > "home-magic-v2-qa/$suite.log" 2>&1; then
+              echo "$suite PASS" | tee -a home-magic-v2-qa/gate-results.txt
+            else
+              echo "$suite FAIL" | tee -a home-magic-v2-qa/gate-results.txt
+              failed=1
+            fi
+            cat "home-magic-v2-qa/$suite.log"
+          done
+          exit "$failed"
+      - name: Store QA evidence and screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cognitive-flow-t05-screenshots
-          path: home-magic-v2-qa/*.png
+          name: cognitive-flow-t06-release-evidence
+          path: home-magic-v2-qa/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 14
