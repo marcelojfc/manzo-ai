@@ -130,9 +130,15 @@ def test_page(page,loc,width):
   assert urlsplit(link.get_attribute("href")).path.endswith('/'),(loc,"malformed local route")
  assert page.locator('meta[name="description"]').get_attribute("content")
  if width==768:
-  copy=page.locator(".ma-v2-hero-copy").bounding_box()
-  art=page.locator(".ma-v2-magic").bounding_box()
-  assert copy and art and art["y"]>=copy["y"]+copy["height"]-2,(loc,"tablet hero must be stacked")
+  # Read both rectangles in the same frame and document coordinates.
+  # Separate bounding-box calls are vulnerable to scroll anchoring after details expand.
+  page.mouse.move(0,0)
+  geometry=page.evaluate("""()=>{
+    const copy=document.querySelector('.ma-v2-hero-copy').getBoundingClientRect();
+    const art=document.querySelector('.ma-v2-magic').getBoundingClientRect();
+    return {copyBottom:copy.bottom+scrollY,artTop:art.top+scrollY};
+  }""")
+  assert geometry["artTop"]>=geometry["copyBottom"]-2,(loc,"tablet hero must be stacked",geometry)
   for action in page.locator(".ma-v2-actions a").all():
    assert action.bounding_box()["height"]<110,(loc,"tablet CTA too tall")
   assert page.locator(".ma-v2-hero h1").evaluate(
