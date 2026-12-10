@@ -1102,3 +1102,88 @@ body[data-ma-surface] .ma-course-info h3,
  .ma-guidance .ma-unit-evidence-content{padding:10px}
  .ma-guidance .ma-unit-evidence-links{display:grid;grid-template-columns:1fr}
 }
+
+
+/* T03 Cognitive Flow / canonical resource cards, shared Home + Academy.
+ * Only inventory-backed cards are targeted. Course syllabus and progress
+ * components, metadata, destinations and interaction hooks are unchanged.
+ */
+.ma-course-card[data-ma-resource-id]{
+ --cf-card-ink:#13243f;--cf-card-copy:#344d65;--cf-card-blue:#2859ca;
+ --cf-card-surface:#edf5fc;--cf-art-line:#347fbc;--cf-art-light:#c2f0f8;
+ border:1px solid #d5e4ef;border-radius:22px;background:#fff;
+ box-shadow:0 6px 18px #24466a10;grid-column:span 4;
+}
+.ma-course-card[data-ma-resource-id].ma-tone-blue{--cf-card-surface:#eaf2ff;--cf-art-line:#2859ca;--cf-art-light:#c8efff}
+.ma-course-card[data-ma-resource-id].ma-tone-navy{--cf-card-surface:#e8eff9;--cf-art-line:#315b90;--cf-art-light:#b5d8f6}
+.ma-course-card[data-ma-resource-id].ma-tone-mint{--cf-card-surface:#e9f8f6;--cf-art-line:#08796f;--cf-art-light:#b8ede5}
+.ma-course-card[data-ma-resource-id].ma-tone-orange{--cf-card-surface:#fff2e9;--cf-art-line:#9a522a;--cf-art-light:#ffe0cb}
+.ma-course-card[data-ma-resource-id].ma-tone-teal{--cf-card-surface:#e8f7fb;--cf-art-line:#176d91;--cf-art-light:#b6eaf5}
+.ma-course-card[data-ma-resource-id].ma-tone-violet{--cf-card-surface:#f0edff;--cf-art-line:#6550a9;--cf-art-light:#ded5ff}
+.ma-course-card[data-ma-resource-id] .ma-course-art{
+ min-height:195px;padding:25px;isolation:isolate;
+ color:var(--cf-card-ink);
+ background:radial-gradient(ellipse at 75% 30%,#fff 0%,transparent 55%),var(--cf-card-surface);
+}
+.ma-course-card[data-ma-resource-id] .ma-course-art:before{
+ width:174px;right:-8px;top:-30px;
+ border:2px solid var(--cf-art-line);opacity:.28;
+ border-radius:44% 56% 62% 38% / 52% 40% 60% 48%;
+ box-shadow:0 0 0 16px var(--cf-art-light),0 0 0 35px #ffffff80;
+ transform:rotate(-30deg);pointer-events:none;
+}
+.ma-course-card[data-ma-resource-id] .ma-art-mark{
+ z-index:1;right:13%;top:23%;gap:7px;transform:rotate(-27deg);
+}
+.ma-course-card[data-ma-resource-id] .ma-art-mark i{
+ width:17px;border-radius:999px;
+ background:linear-gradient(180deg,#fff,var(--cf-art-light),var(--cf-art-line));
+ border:1px solid var(--cf-art-line);opacity:.85;
+ box-shadow:inset 2px 0 2px #ffffffd0,3px 4px 8px #24466a20;
+}
+.ma-course-card[data-ma-resource-id] .ma-art-mark i:nth-child(2){
+ background:linear-gradient(180deg,#fff,var(--cf-art-light),var(--cf-art-line));
+}
+.ma-course-card[data-ma-resource-id] .ma-art-mark i:nth-child(3){
+ background:linear-gradient(180deg,#fff,var(--cf-art-light));
+}
+.ma-course-card[data-ma-resource-id] .ma-art-index{color:var(--cf-card-ink);font-weight:750}
+.ma-course-card[data-ma-resource-id] .ma-art-identity{color:var(--cf-card-ink);letter-spacing:-.04em}
+.ma-course-card[data-ma-resource-id] .ma-art-identity b{color:var(--cf-art-line)}
+body[data-ma-surface] .ma-course-card[data-ma-resource-id] .ma-course-info h3{
+ color:var(--cf-card-ink)!important;
+ font-size:clamp(1.12rem,1.5vw,1.6rem);line-height:1.26;letter-spacing:-.025em;
+}
+body[data-ma-surface] .ma-course-card[data-ma-resource-id] .ma-course-info p{
+ color:var(--cf-card-copy)!important;font-size:.94rem;line-height:1.6;
+}
+.ma-course-card[data-ma-resource-id] .ma-course-cta{
+ gap:6px;color:var(--cf-card-blue);font-size:.875rem;line-height:1.35;
+}
+.ma-course-card[data-ma-resource-id] .ma-course-cta b{
+ flex:0 0 32px;background:#e8f0ff;color:var(--cf-card-blue);
+}
+.ma-course-card[data-ma-resource-id]:is(:hover,:focus-within) .ma-course-cta b{
+ background:var(--cf-card-blue);color:#fff;
+}
+.ma-course-card[data-ma-resource-id] .ma-course-facts>span{
+ border-radius:999px;background:#edf5fc;color:#26476a;
+}
+.ma-course-card[data-ma-resource-id] .ma-course-link:focus-visible{
+ outline:3px solid #2859ca;outline-offset:-3px;
+}
+@media(max-width:1070px){
+ .ma-course-card[data-ma-resource-id]{grid-column:span 6}
+}
+@media(max-width:700px){
+ .ma-course-card[data-ma-resource-id]{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .ma-course-card[data-ma-resource-id],
+ .ma-course-card[data-ma-resource-id] *{transition:none!important;animation:none!important}
+ .ma-course-card[data-ma-resource-id]:is(:hover,:focus-within){transform:none}
+}
+@media(prefers-contrast:more){
+ .ma-course-card[data-ma-resource-id]{border-color:#42617d}
+ .ma-course-card[data-ma-resource-id] .ma-course-art:before{display:none}
+}
