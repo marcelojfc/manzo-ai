@@ -1,16 +1,16 @@
-name: Cognitive Flow T04 isolated regression
+name: Cognitive Flow T05 isolated regression
 on:
   push:
-    branches: ['design/cognitive-flow-t04']
+    branches: ['design/cognitive-flow-t05']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: cognitive-flow-t04-preview
+  group: cognitive-flow-t05-preview
   cancel-in-progress: true
 jobs:
   preview:
-    if: github.ref == 'refs/heads/design/cognitive-flow-t04'
+    if: github.ref == 'refs/heads/design/cognitive-flow-t05'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -660,7 +660,7 @@ jobs:
         run: |
           python3 -m pip install --disable-pip-version-check playwright==1.51.0
           python3 -m playwright install --with-deps chromium
-      - name: Test Home, Academy and Learning Canvas
+      - name: Test Home, Academy, Learning Canvas and Interactive Lab
         shell: bash
         run: |
           set -euo pipefail
@@ -677,11 +677,12 @@ jobs:
           python3 theme/home-magic-v2-browser-smoke.py
           python3 theme/cognitive-flow-academy-browser-smoke.py
           python3 theme/cognitive-learning-canvas-browser-smoke.py
+          python3 theme/cognitive-interactive-lab-browser-smoke.py
       - name: Store visual evidence only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cognitive-flow-t04-screenshots
+          name: cognitive-flow-t05-screenshots
           path: home-magic-v2-qa/*.png
           if-no-files-found: ignore
           retention-days: 7
