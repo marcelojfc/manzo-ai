@@ -101,3 +101,45 @@ body[data-document-course] .dc-sources a{overflow-wrap:anywhere;text-decoration:
 @media print{
  :is(body[data-document-course],body[data-foundation-course]) :is(.dc-hero,.dc-flow,.dc-unit,.dc-unit>summary){background:#fff!important;box-shadow:none}
 }
+
+
+/* T05 Cognitive Interactive Lab: native controls, feedback and evidence.
+   Presentation only; do not hide validation, disabled states or live regions. */
+body[data-document-course] :is(.dc-claim,.dc-document){
+ border:1px solid #d5e4ef;border-radius:20px;box-shadow:0 4px 14px #24466a0c;
+ padding:clamp(16px,3vw,30px);min-width:0;
+}
+body[data-document-course] .dc-claim h3{line-height:1.4;overflow-wrap:anywhere}
+body[data-document-course] :is(select,textarea,input[type=text],input[type=number]){
+ box-sizing:border-box;max-width:100%;min-width:0;min-height:48px;
+ border:1px solid #8da7bd;border-radius:12px;background:#fff;color:#13243f;
+ font-size:1rem;
+}
+body[data-document-course] textarea{resize:vertical;line-height:1.6}
+body[data-document-course] :is(select,textarea,input,button):focus-visible{
+ outline:3px solid #2859ca;outline-offset:3px;
+}
+body[data-document-course] .dc-button{
+ border-radius:999px;min-height:48px;background:#2859ca;border-color:#2859ca;color:#fff;
+ white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere;
+}
+body[data-document-course] .dc-button.dc-outline{background:#fff;color:#23486c;border-color:#8da7bd}
+body[data-document-course] .dc-button:disabled{opacity:.55;cursor:not-allowed}
+body[data-document-course] :is(.dc-answer,.dc-note){
+ border-inline-start:4px solid #2859ca;background:#edf5fc;color:#26476a;
+ padding:16px;border-radius:12px;overflow-wrap:anywhere;
+}
+body[data-document-course] [aria-invalid=true]{border:2px solid #9a3e17}
+body[data-document-course] :is(#dc-result,#dc-export-status,#dc-copy-status){overflow-wrap:anywhere}
+body[data-document-course] .dc-rubric-row{min-width:0}
+body[data-document-course] #dc-prompt{border-radius:16px;background:#f1f6fa}
+@media(max-width:520px){
+ body[data-document-course] .dc-choices{grid-template-columns:minmax(0,1fr)}
+ body[data-document-course] .dc-claim{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-document-course] :is(button,input,select,textarea){transition:none!important;animation:none!important}
+}
+@media(prefers-contrast:more){
+ body[data-document-course] :is(.dc-claim,.dc-document,input,select,textarea){border-color:#42617d}
+}
