@@ -1,16 +1,16 @@
-name: Cognitive Flow T06 release candidate audit
+name: Cognitive Flow RC2 final visual and functional audit
 on:
   push:
-    branches: ['design/cognitive-flow-t06']
+    branches: ['design/cognitive-flow-rc2']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: cognitive-flow-t06-preview
+  group: cognitive-flow-rc2-preview
   cancel-in-progress: true
 jobs:
   preview:
-    if: github.ref == 'refs/heads/design/cognitive-flow-t06'
+    if: github.ref == 'refs/heads/design/cognitive-flow-rc2'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -693,7 +693,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cognitive-flow-t06-release-evidence
+          name: cognitive-flow-rc2-release-evidence
           path: home-magic-v2-qa/
           if-no-files-found: ignore
           retention-days: 14
