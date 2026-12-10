@@ -22,7 +22,8 @@ with sync_playwright() as pw:
         assert page.locator("#mappe svg").count()==4
         assert page.locator("#quiz fieldset").count()==10
         assert page.locator("#crossword input[data-letter]").count()>20
-        page.locator(".ps-toc-card").nth(1).click()
+        page.locator("[data-enx-open=reading-2]").click()
+        page.wait_for_function("document.querySelector(\x27#reading-2 details\x27).open")
         assert page.locator("#reading-2 details").get_attribute("open") is not None
         page.locator("#reading-2 .enx-read").check()
         assert page.locator("#enx-progress").inner_text()=="1 / 6"
