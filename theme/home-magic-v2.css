@@ -702,3 +702,19 @@ body[data-ma-surface="landing"]:has(.ma-cf-figure) #rail .rail-lang a[aria-curre
 @media print{
  #content .ma-v2-hero:has(.ma-cf-figure){background:#fff}
 }
+
+
+/* CF-REG-004: explicit sequential flow at tablet/mobile widths.
+ * Do not let translated copy overflow a fixed grid track. */
+@media(max-width:1100px){
+ #content .ma-v2-hero.ma-v4-hero:has(.ma-cf-figure){
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  height:auto;min-height:0;gap:24px;
+ }
+ #content .ma-v2-hero.ma-v4-hero:has(.ma-cf-figure)>.ma-v2-hero-copy{
+  flex:0 0 auto;position:relative;min-width:0;width:100%;
+ }
+ #content .ma-v2-hero.ma-v4-hero:has(.ma-cf-figure)>.ma-cf-figure{
+  flex:0 0 auto;position:relative;align-self:center;margin:0!important;
+ }
+}
