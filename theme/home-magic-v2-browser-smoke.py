@@ -3,7 +3,7 @@
 from __future__ import annotations
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE="http://127.0.0.1:8765/manzo-ai"
 OUT=Path("home-magic-v2-qa")
@@ -196,10 +196,11 @@ def main():
    assert page.locator(".ma-cf-signal").evaluate("(el)=>getComputedStyle(el).animationName")=="none"
    assert page.locator('[data-ma-cf-node]').count()==3
    page.emulate_media(reduced_motion="no-preference")
-   assert page.locator('[data-ma-v2-motion-control]').is_visible()
-   assert page.locator('.ma-cf-signal').evaluate("(el)=>getComputedStyle(el).animationName")=='ma-cf-signal-flow'
+   expect(page.locator('[data-ma-v2-motion-control]')).to_be_visible(timeout=5000)
+   expect(page.locator('.ma-cf-signal')).to_have_css("animation-name","ma-cf-signal-flow",timeout=5000)
    page.emulate_media(reduced_motion="reduce")
-   assert page.locator('[data-ma-v2-motion-control]').is_hidden()
+   expect(page.locator('[data-ma-v2-motion-control]')).to_be_hidden(timeout=5000)
+   expect(page.locator('.ma-cf-signal')).to_have_css("animation-name","none",timeout=5000)
    page.close()
    page=browser.new_page(viewport={"width":375,"height":812},java_script_enabled=False)
    page.goto(BASE+"/"+lang+"/",wait_until="domcontentloaded")
