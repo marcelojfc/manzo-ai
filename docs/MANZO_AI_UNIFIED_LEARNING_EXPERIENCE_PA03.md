@@ -1,0 +1,3 @@
+# PA03 — Unified Learning Experience
+## F1
+Seven foundation lessons, 21 editions: reorder full original sections into transparency, applied case, method, practice and closure after orientation. Explicit localized learner evidence; no mandatory storage or fictional duration. The original source order and SHA-256 are retained in the formatter and reconstructed in the integrity test. All original IDs, H2 text, reading bodies, references and exercises are retained. The source's numbered headings retain their original labels; phase headings identify the new navigation order. PA02 records migrate only when final page has the six ordered blocks. Test deep fragments, mobile rail, nested disclosures, keyboard, and no-JS. Other waves remain pending until implemented and tested.

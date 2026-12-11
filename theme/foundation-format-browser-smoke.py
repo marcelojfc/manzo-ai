@@ -17,6 +17,7 @@ def main():
      url=BASE+row['route']+'/'
      page.goto(url+('?journey=0' if guided else ''),wait_until='load')
      units=page.locator('.fd-unit');toc=page.locator('.fd-toc a');assert units.count()==toc.count()>=6
+     assert page.locator('[data-ma-pedagogy-block]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.maPedagogyBlock)')==['orientation','transparency','case','sequence','practice','closure']
      expect(page.locator('.fd-hero h1')).to_be_visible();assert page.locator('.fd-hero .dc-flow').inner_text()
      toc.last.click();expect(units.last).to_have_attribute('open','');expect(units.last.locator('.fd-reading')).to_be_visible()
      first=units.first.locator(':scope > summary');first.click();expect(units.first).not_to_have_attribute('open','');first.press('Enter');expect(units.first).to_have_attribute('open','')

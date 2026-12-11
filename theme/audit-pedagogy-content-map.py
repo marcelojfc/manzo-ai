@@ -53,7 +53,7 @@ def validate():
         for key in ("publisher","localized_publisher","source_archive"):
             if key in r and not (ROOT/r[key]).is_file():raise ValueError("Missing publisher "+r[key])
         if not {"case","sequence","practice","closure"}<=r["anchors"].keys():raise ValueError("Missing anchor roles "+id)
-        if r["stage"] not in ("PA01_STRUCTURAL_PASS","PA02_MAPPED_NOT_STANDARDIZED"):raise ValueError("Invalid status "+id)
+        if r["stage"] not in ("PA01_STRUCTURAL_PASS","PA02_MAPPED_NOT_STANDARDIZED","PA03_STRUCTURAL_PASS"):raise ValueError("Invalid status "+id)
     return all_rows,profiles
 
 def audit(site,output):
@@ -70,7 +70,7 @@ def audit(site,output):
                 if missing:raise RuntimeError("PA02 evidence anchors changed: "+route+" "+", ".join(missing))
                 h1=[h["text"] for h in page.headings if h["tag"]=="h1"]
                 if len(h1)!=1:raise RuntimeError("Missing or repeated H1 "+route)
-                if r["stage"]=="PA01_STRUCTURAL_PASS" and tuple(page.blocks)!=BLOCKS:
+                if r["stage"] in ("PA01_STRUCTURAL_PASS","PA03_STRUCTURAL_PASS") and tuple(page.blocks)!=BLOCKS:
                     raise RuntimeError("Pilot standard regressed: "+route)
                 unique[route]={"id":id,"route":route,"native_locale":lang,"h1":h1[0],"sha256":hash_,"anchors":anchors,"pedagogy_blocks":page.blocks,"headings":page.headings,"controls":dict(page.controls),"external_http_links":len(set(a for a in page.links if a.startswith(("https://","http://")) and "github.io/manzo-ai/" not in a))}
             target_records.append({"id":id,"catalogue_locale":locale,"native_locale":lang,"route":route,"stage":r["stage"]})
@@ -109,6 +109,6 @@ def audit(site,output):
                 d["anchors_"+loc]=json.dumps(unique[x["route"]]["anchors"],ensure_ascii=False)
             d["native_editions"]=len({x["native_locale"] for x in records})
             writer.writerow(d)
-    print(f"PASS PA02: {len(RES)} mapped resources; {len(target_records)} cards, {len(unique)} native targets, {len(supporting)} unit pages, {len(companion_records)} partial companions; 2 pilots, 23 mapped not standardized")
+    print(f"PASS PA02: {len(RES)} mapped resources; {len(target_records)} cards, {len(unique)} native targets, {len(supporting)} unit pages, {len(companion_records)} partial companions; {sum(r['stage']=='PA01_STRUCTURAL_PASS' for r in RES.values())} pilots, {sum(r['stage']=='PA03_STRUCTURAL_PASS' for r in RES.values())} migrated, {sum(r['stage']=='PA02_MAPPED_NOT_STANDARDIZED' for r in RES.values())} mapped not standardized")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--site",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args();audit(a.site,a.output)

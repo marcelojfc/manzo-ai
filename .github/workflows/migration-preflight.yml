@@ -675,6 +675,7 @@ jobs:
           python3 theme/academy-catalog-browser-smoke.py
           python3 theme/academy-journeys-browser-smoke.py
           python3 theme/document-course-browser-smoke.py
+          python3 theme/foundation-format-browser-smoke.py
           MANZO_COMPANION_TEST_BASE=http://127.0.0.1:8765/manzo-ai/ python3 editorial/learning/ai-teaching-lab/tests/reading-companion-browser-smoke.py
       - name: Upload candidate browser evidence
         if: always()

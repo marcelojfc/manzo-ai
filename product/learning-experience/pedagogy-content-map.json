@@ -36,7 +36,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata; fonti presenti",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "model": {
@@ -72,7 +72,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "prompt": {
@@ -108,7 +108,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "checking": {
@@ -144,7 +144,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "workflow": {
@@ -180,7 +180,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "society": {
@@ -216,7 +216,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "prompt-primer": {
@@ -245,7 +245,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "hallucinations": {
