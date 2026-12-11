@@ -140,6 +140,12 @@ def validate_schema(site,pages):
                     item=entry["item"];target=item["url"]
                     if target not in pages or item.get("inLanguage")!=target[len(BASE):].split("/")[0] or not item.get("teaches"):
                         raise RuntimeError("Invalid Academy resource schema: "+target)
+                    if "competencyRequired" in item or "coursePrerequisites" in item:
+                        raise RuntimeError("Editorial recommendation incorrectly marked mandatory: "+target)
+                    if "mentions" in item:
+                        recommended=item["mentions"]
+                        if recommended.get("url") not in pages or recommended.get("inLanguage")!=item["inLanguage"] or not recommended.get("description"):
+                            raise RuntimeError("Invalid recommended learning resource: "+target)
                 academy_items+=len(entries)
         report.append({"url":url,"language":lang,"title":title,"schema_types":types,"schema_blocks":len(payloads),"alternate_count":len(page.alternates)})
     if academy_items==0:raise RuntimeError("Academy schema missing")

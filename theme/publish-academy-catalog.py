@@ -70,7 +70,13 @@ def discovery_data(locale, rows, t):
         }
         if row["prerequisite"]:
             prerequisite = next(r for r in (inventory(row["language"]) if row["language"] != locale else rows) if r["id"] == row["prerequisite"])
-            item["competencyRequired"] = prerequisite["outcome"]
+            # The prerequisite is an editorial recommendation, not a mandatory
+            # competency or enrolment requirement. Keep that distinction in JSON-LD.
+            labels = {"it": "Modulo consigliato", "en": "Recommended module", "es": "Módulo recomendado"}
+            item["mentions"] = {"@type": "LearningResource",
+                "url": PUBLIC_ORIGIN.rstrip("/") + BASE + prerequisite["route"] + "/",
+                "name": prerequisite["title"], "inLanguage": row["language"],
+                "description": labels[row["language"]] + ": " + prerequisite["outcome"]}
         if row["id"] == "enterprise-nervous-system" and row.get("facts"):
             item["timeRequired"] = "PT20H"
         items.append({"@type": "ListItem", "position": position, "item": item})
