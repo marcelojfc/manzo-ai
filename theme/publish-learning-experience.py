@@ -145,13 +145,13 @@ def inject(page,kind,loc,d,modules,main_route,core_map=None):
    counter[0]+=1
    return f'<article class="hx-module" id="ma-learn-unit-{counter[0]}">'
   html=re.sub(r'<article class="hx-module">',renumber,original)
-  target='<section class="hx-section" id="hx-program">'
+  target='<section class="hx-section" id="hx-program" data-ma-pedagogy-block="sequence">'
   if target not in html: raise RuntimeError('No program target '+str(page))
  else:
   html=original
   for i in range(1,7):
    if f'id="hc-section-{i:02}"' not in html:raise RuntimeError('Missing coding chapter '+str(i))
-  target='<div class="hc-body" id="hc-lesson">'
+  target='<div class="hc-body" id="hc-lesson" data-ma-pedagogy-block="sequence">'
   if target not in html:raise RuntimeError('No coding lesson target '+str(page))
  html=html.replace(target,guide(d,modules,kind,loc,main_route,core_map)+target,1)
  # Existing pages have a single </head>, so add assets using a reversible marker.
