@@ -66,7 +66,7 @@ ARTIFACTS={
 }
 def convert(doc,lang,row):
  if MARKER in doc:return doc
- u=COPY[lang];a=re.search(r'<article class="article">(.*?)</article>',doc,re.S)
+ u=COPY[lang];a=re.search(r'<article class="article(?: technical-article)?">(.*?)</article>',doc,re.S)
  if not a:raise ValueError('Missing source article '+row['route'])
  raw=a.group(1);prefix,sections=parts(raw);main=re.search(r'<main\b[^>]*>',doc);layout=doc.rfind('<div class="article-layout">',main.end(),a.start())
  wrapped=layout>=0
@@ -107,7 +107,8 @@ def convert(doc,lang,row):
    unit_id='' if re.search(r'\bid=',heading) else f' id="{e(key)}"'
    readings+=f'<details class="dc-unit fd-unit" data-fd-source-order="{n}" data-fd-tone="{tone(title)}"'+unit_id+(' open' if pos==0 else '')+f'><summary>{heading}</summary><div class="dc-reading fd-reading"><!--fd-source-start-->{body}<!--fd-source-end-->{following}</div></details>'
   readings+='</section>'
- replacement=f'{crumbs}{hero}<section id="fd-path" class="fd-outline"><h2>{e(u["sections"])}</h2><p>{e(u["lead"])}</p>{toc}</section><div class="article-layout fd-layout"><article class="article fd-curriculum" data-fd-source-sha256="{digest(raw)}">{readings}</article>'
+ article_class="article fd-curriculum"+(" technical-article" if row["id"]=="technical-prompts" else "")
+ replacement=f'{crumbs}{hero}<section id="fd-path" class="fd-outline"><h2>{e(u["sections"])}</h2><p>{e(u["lead"])}</p>{toc}</section><div class="article-layout fd-layout"><article class="{article_class}" data-fd-source-sha256="{digest(raw)}">{readings}</article>'
  # Remove only the obsolete duplicate TOC; retain the article-layout closing div.
  oldtoc=re.match(r'<aside class="table-of-contents">.*?</aside>',doc[a.end():],re.S)
  if wrapped and not oldtoc:raise ValueError('Expected original lesson outline')
@@ -128,7 +129,7 @@ def verify(site):
  for lang in COPY:
   for row in targets(lang):
    doc=(site/row['route']/'index.html').read_text();assert doc.count(MARKER)==1
-   source=re.search(r'<article class="article fd-curriculum" data-fd-source-sha256="([a-f0-9]+)">(.*?)</article>',doc,re.S);assert source
+   source=re.search(r'<article class="article fd-curriculum(?: technical-article)?" data-fd-source-sha256="([a-f0-9]+)">(.*?)</article>',doc,re.S);assert source
    sections=re.findall(r'<details class="dc-unit fd-unit" data-fd-source-order="(\d+)"[^>]*><summary>(?:<span>\d+</span>)?(<h2\b.*?</h2>)</summary><div class="dc-reading fd-reading"><!--fd-source-start-->(.*?)<!--fd-source-end-->',source.group(2),re.S)
    assert sorted(int(n) for n,_,_ in sections)==list(range(1,len(sections)+1))
    prefix=re.search(r'<!--fd-prefix-start-->(.*?)<!--fd-prefix-end-->',source.group(2),re.S)
