@@ -34,7 +34,7 @@ async def inspect(browser,entry,viewport):
     page.on("response",response)
     async def route_request(route):
         u=urlparse(route.request.url)
-        if u.scheme in ("http","https") and u.netloc!="127.0.0.1: 
+        if u.scheme in ("http","https") and u.netloc!="127.0.0.1:8765": 
             external.add(u.netloc);await route.abort()
         else:await route.continue_()
     await context.route("**/*",route_request)

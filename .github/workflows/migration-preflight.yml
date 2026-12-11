@@ -672,12 +672,14 @@ jobs:
           retention-days: 7
       - name: Candidate Academy browser regression (no deploy)
         run: |
+          python3 -m py_compile theme/pa04-final-browser-audit.py theme/pa04-storage-smoke.py
           python3 -m pip install playwright==1.55.0
           python3 -m playwright install chromium
           mkdir -p _ia05_webroot
           ln -s ../_site _ia05_webroot/manzo-ai
           python3 -m http.server 8765 --bind 127.0.0.1 --directory _ia05_webroot >/tmp/ia05-http.log 2>&1 &
           sleep 1
+          python3 theme/pa04-final-browser-audit.py --map /tmp/manzo-pedagogy-map/pedagogy-content-map.json --output /tmp/manzo-pa04
           python3 theme/academy-catalog-browser-smoke.py
           python3 theme/academy-journeys-browser-smoke.py
           python3 theme/document-course-browser-smoke.py
@@ -691,7 +693,6 @@ jobs:
           python3 theme/pa03-governance-browser-smoke.py
           python3 theme/pa03-teaching-browser-smoke.py
           python3 theme/pa04-storage-smoke.py
-          python3 theme/pa04-final-browser-audit.py --map /tmp/manzo-pedagogy-map/pedagogy-content-map.json --output /tmp/manzo-pa04
           MANZO_COMPANION_TEST_BASE=http://127.0.0.1:8765/manzo-ai/ python3 editorial/learning/ai-teaching-lab/tests/reading-companion-browser-smoke.py
       - name: Upload PA04 final browser audit
         if: always()
