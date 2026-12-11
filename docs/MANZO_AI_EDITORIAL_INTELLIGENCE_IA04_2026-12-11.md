@@ -9,3 +9,6 @@ Candidate: publish two accessible textual study companions using the existing fi
 
 ## Remaining
 Translate and validate 10 JSON files plus the full interactive user interface and tool workflows, assessments, crossword grids, glossary, media/accessibility text; human review and functional browser parity required. Verify original source URLs and copyright/media provenance; no independent bibliographic or legal review performed here. The other three IT-only media pages (podcast, Oracle City, prompt video) need separate localization assessment; no false alternates. Enterprise 20-hour estimate preserved; Teaching Lab estimate refers to the full course only, not reading pages. No minute estimates from brief imported. Candidate full build and browser QA, SEO final migration and publication remain pending.
+
+## Bibliography rendering correction
+Artifact inspection: Mental Models and Reliability contains 12 identical printed source URLs in each locale; Centroni City contains 9 printed URLs in each locale. EN/ES renderers did not convert these into clickable anchors. Candidate now converts existing end-of-list bibliography URLs into native Markdown autolinks, with 12/9 expected URLs per localized edition (42 links across four pages). No reference substituted or newly verified. Automated link presence is not a network availability or factual citation review.
