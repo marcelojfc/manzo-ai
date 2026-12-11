@@ -13,6 +13,12 @@ def replace_once(doc,old,new):
     if doc.count(old)!=1:raise RuntimeError("Legacy anchor drift: "+old)
     return doc.replace(old,new,1)
 def mark(doc,token,role):
+    # The Italian lab has an aria-labelledby attribute; preserve it.
+    key=re.search(r'\bid="([^"]+)"',token)
+    if key:
+        matches=re.findall(r'<section\b(?=[^>]*\bid="'+re.escape(key.group(1))+r'")[^>]*>',doc)
+        if len(matches)!=1:raise RuntimeError("Legacy semantic anchor drift: "+key.group(1))
+        token=matches[0]
     return replace_once(doc,token,token[:-1]+f' data-ma-pedagogy-block="{role}">')
 def fields(kind,lang):
     if kind=="reliability":
