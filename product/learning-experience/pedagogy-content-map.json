@@ -343,7 +343,7 @@
         ]
       },
       "limitations": "course.js: export Markdown, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "credits-formats": {
       "profile": "A",
@@ -375,7 +375,7 @@
         ]
       },
       "limitations": "course.js: download, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "project-context": {
       "profile": "A",
@@ -408,7 +408,7 @@
         ]
       },
       "limitations": "course.js: download/clipboard, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "prompt-skill": {
       "profile": "A",
