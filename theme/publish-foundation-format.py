@@ -44,6 +44,7 @@ def parts(article):
 # Each profile partitions the original sections exactly once.
 GROUPS={
  "intro":((6,),(7,),(1,2,3,4,5),(8,),(9,10,11,12,13)),
+ "intro-localized":((6,),(7,),(1,2,3,4,5),(8,),(9,10,11,12)),
  "prompt-primer":((),(3,),(1,2),(4,),(5,6)),
  "default":((7,),(3,),(1,2),(4,),(5,6,8,9)),
 }
@@ -82,7 +83,7 @@ def convert(doc,lang,row):
  actions=f'<a class="dc-button" href="#fd-path">{e(u["start"])}</a>'+(f'<a href="#{e(practice)}">{e(u["practice"])}</a>' if practice else '')
  hero=f'<section class="dc-hero fd-hero" data-ma-pedagogy-block="orientation"><div class="dc-hero-grid"><div>{eyebrow}{h1}{intro}<div class="dc-actions">{actions}</div></div><figure class="dc-flow"><figcaption>{e(u["outcome"])}: {e(row["outcome"][0].lower()+row["outcome"][1:])}</figcaption><ol>'+''.join('<li>'+e(x)+'</li>' for x in u['steps'])+'</ol></figure></div></section>'
  editorial=f'<details class="fd-editorial"><summary>{e(u["editorial"])}</summary>{meta}{note}</details>' if meta or note else ''
- plan=GROUPS.get(row['id'],GROUPS['default']);c=PED_COPY[lang]
+ plan=GROUPS.get('intro-localized' if row['id']=='intro' and lang!='it' else row['id'],GROUPS['default']);c=PED_COPY[lang]
  if sorted(n for group in plan for n in group)!=list(range(1,len(sections)+1)):raise ValueError('Unmapped original section: '+row['route'])
  ordered=[n for group in plan for n in group]
  toc='<nav class="dc-toc fd-toc" aria-label="'+e(u['label'])+'">'+''.join(f'<a href="#{e(sections[n-1][0])}" data-fd-tone="{tone(sections[n-1][2])}">{e(sections[n-1][2])}</a>' for n in ordered)+'</nav>'
