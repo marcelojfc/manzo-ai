@@ -58,7 +58,8 @@
       "enterprise-nervous-system": "Processi aziendali e dati",
       "autonomy": "Workflow e gestione dei rischi",
       "centroni": "Familiarità con progetti digitali"
-    }
+    },
+    "nativeCount": "{native} di {total} risorse con destinazione nella lingua selezionata"
   },
   "en": {
     "title": "Choose what you want to learn",
@@ -82,7 +83,7 @@
     "emptyHint": "Try a shorter word or clear the filters to see the whole catalogue.",
     "prerequisite": "Recommended module",
     "outcome": "You will be able to",
-    "italianOnly": "Full course in Italian",
+    "italianOnly": "Full interactive course in Italian",
     "disclosure": "Open access. Levels are editorial recommendations. Activities help you assess what you can do; they do not award an accredited qualification.",
     "noJs": "The full catalogue and all links are available without JavaScript. Enable it to use search and filters.",
     "topics": {
@@ -119,7 +120,10 @@
       "enterprise-nervous-system": "Business processes and data",
       "autonomy": "Workflows and risk management",
       "centroni": "Familiarity with digital projects"
-    }
+    },
+    "nativeCount": "{native} of {total} resources link to an English edition",
+    "teachingPartial": "AI Teaching Lab: five readings and 15 textual slide adaptations are available in English; interactive activities remain in Italian.",
+    "teachingRead": "Open the English study materials"
   },
   "es": {
     "title": "Elige qué quieres aprender",
@@ -143,7 +147,7 @@
     "emptyHint": "Prueba una palabra más corta o restablece los filtros para ver todo el catálogo.",
     "prerequisite": "Módulo recomendado",
     "outcome": "Sabrás",
-    "italianOnly": "Curso completo en italiano",
+    "italianOnly": "Curso interactivo completo en italiano",
     "disclosure": "Acceso libre. Los niveles son recomendaciones editoriales. Las actividades ayudan a comprobar lo que sabes hacer; no otorgan una certificación acreditada.",
     "noJs": "El catálogo completo y todos los enlaces están disponibles sin JavaScript. Actívalo para usar la búsqueda y los filtros.",
     "topics": {
@@ -180,6 +184,9 @@
       "enterprise-nervous-system": "Procesos empresariales y datos",
       "autonomy": "Flujos de trabajo y gestión de riesgos",
       "centroni": "Familiaridad con proyectos digitales"
-    }
+    },
+    "nativeCount": "{native} de {total} recursos enlazan a una edición en español",
+    "teachingPartial": "AI Teaching Lab: cinco lecturas y 15 diapositivas en texto están disponibles en español; las actividades interactivas siguen en italiano.",
+    "teachingRead": "Abrir los materiales en español"
   }
 }

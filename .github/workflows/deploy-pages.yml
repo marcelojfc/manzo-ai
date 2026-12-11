@@ -88,6 +88,7 @@ on:
       - product/learning-experience/**
       - theme/publish-learning-experience.py
       - theme/publish-ai-teaching-lab.py
+      - theme/teaching_reading_companion.py
       - theme/check-ai-teaching-lab-contracts.cjs
       - product/preview/**
       - product/learning-console/**

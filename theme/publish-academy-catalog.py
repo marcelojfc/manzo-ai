@@ -16,6 +16,7 @@ import re
 import shutil
 
 from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route
+from teaching_reading_companion import ROUTES as READING_ROUTES
 
 SOURCE = ROOT / "product/learning-experience"
 MARKER = 'data-ma-unified-catalog="v1"'
@@ -52,14 +53,16 @@ def discovery_data(locale, rows, t):
     """Describe only the actual rendered catalogue; preserve native edition URLs."""
     hub = PUBLIC_ORIGIN.rstrip("/") + BASE + HUBS[locale] + "/"
     items = []
+    native = {r["id"]: r for r in inventory("it")}
     for position, row in enumerate(rows, 1):
+        content_row = native[row["id"]] if row["language"] != locale else row
         item = {
             "@type": ["Course", "LearningResource"] if row["kind_key"] == "course" else "LearningResource",
             "url": PUBLIC_ORIGIN.rstrip("/") + BASE + row["route"] + "/",
-            "name": row["title"],
-            "description": t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:],
-            "educationalLevel": t["levels"][row["level"]],
-            "learningResourceType": t["formats"][row["kind_key"]],
+            "name": content_row["title"],
+            "description": content_row["outcome"],
+            "educationalLevel": content_row["level"],
+            "learningResourceType": content_row["kind_key"],
             "inLanguage": row["language"],
             "isAccessibleForFree": True,
         }
@@ -103,6 +106,8 @@ def render_card(row, rows, t, *, presentation=None):
         item.update(presentation)
     labels = dict(featured=level, orientationLabel=t["prerequisite"], open={"it": "Apri il percorso", "en": "Open learning path", "es": "Abrir el itinerario"}[t["locale"]])
     markup = CARD_RENDERER(item, labels, 2)
+    if row["language"] != t["locale"]:
+        markup = markup.replace('<a class="ma-course-link"', f'<a hreflang="{e(row["language"])}" class="ma-course-link"', 1)
     # One type badge; the shared renderer's second badge repeats it for non-featured cards.
     markup = re.sub(r'<span class="ma-course-series">.*?</span>', "", markup)
     attributes = f' data-ma-path="{e(row["path"])}" data-ma-resource-id="{e(row["id"])}" data-ma-level="{e(row["level"])}" data-ma-format="{e(row["kind_key"])}"'
@@ -125,11 +130,17 @@ def render(locale, rows, t, journeys):
     topic_options = options({}) + f'<optgroup label="{e(t["pathGroup"])}">' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in path_options.items()) + '</optgroup>' + f'<optgroup label="{e(t["topicGroup"])}">' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in t["topics"].items()) + '</optgroup>'
     selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" aria-label="{e(t[key])}" data-ma-select="{key}">{topic_options if key == "topic" else options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
     cards = "".join(render_card(row, rows, t) for row in rows)
+    native_count = sum(row["language"] == locale for row in rows)
+    availability = f'<p data-ma-native-count="{native_count}">{e(t["nativeCount"].format(native=native_count,total=len(rows)))}</p>'
+    companion = ""
+    if locale in READING_ROUTES:
+        companion = f'<p data-ma-teaching-companion="1">{e(t["teachingPartial"])} <a href="{BASE}{READING_ROUTES[locale]}">{e(t["teachingRead"])}</a></p>'
     return f'''<section class="ma-pathways ma-academy-catalog" data-ma-pathways="v1" {MARKER} data-ma-academy-locale="{locale}" aria-labelledby="ma-catalog-title">
 <header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"])}</p></header>
 <div class="ma-catalog-body"><aside class="ma-catalog-first" aria-labelledby="ma-catalog-first-title"><div><p>{e(t["first"])}</p><h2 id="ma-catalog-first-title">{e(t["beginner"])}</h2><p>{e(t["beginnerLead"])}</p><small>{e(t["noPrerequisite"])}</small></div><div class="ma-catalog-first-actions"><a class="ma-journey-start" href="{e(foundational_route(locale))}">{e(t["begin"])}</a><a href="#ma-journey-title-{locale}">{e(t["seePlan"])}</a><a href="#ma-catalog-grid-heading">{e(t["browse"])}</a></div></aside>
 {journeys}
 <div class="ma-catalog-heading"><h2 id="ma-catalog-grid-heading">{e(t["catalog"])}</h2><p class="ma-catalog-count" role="status" aria-live="polite" aria-atomic="true"><strong data-ma-count>{len(rows)}</strong> {e(t["count"].format(total=len(rows)))}</p></div>
+{availability}{companion}
 <fieldset class="ma-unified-controls" disabled><legend class="ma-visually-hidden">{e(t["search"])}</legend><label class="ma-unified-search" for="ma-course-search">{e(t["search"])}<input id="ma-course-search" type="search" placeholder="{e(t["placeholder"])}" autocomplete="off"></label>{selectors}<button type="button" data-ma-clear hidden>{e(t["reset"])}</button></fieldset>
 <noscript><p>{e(t["noJs"])}</p></noscript><div class="ma-catalog-empty" data-ma-empty hidden><h3>{e(t["empty"])}</h3><p>{e(t["emptyHint"])}</p></div>
 <div class="ma-course-grid" data-ma-course-grid>{cards}</div><p class="ma-catalog-disclaimer">{e(t["disclosure"])}</p></div></section>'''
@@ -176,8 +187,17 @@ def verify(site):
         if parsed.h1 != 1 or len(parsed.ids) != len(set(parsed.ids)):
             raise RuntimeError("Invalid Academy document structure: " + locale)
         for row in rows:
-            if not (site / row["route"] / "index.html").is_file():
+            target = site / row["route"] / "index.html"
+            if not target.is_file():
                 raise RuntimeError("Unpublished Academy resource: " + row["route"])
+            target_html = target.read_text(encoding="utf-8")
+            if not re.search(r'<html\b[^>]*\blang=["\']' + re.escape(row["language"]) + r'["\']', target_html, re.I):
+                raise RuntimeError("Incorrect target page language: " + row["route"])
+        native_count = sum(row["language"] == locale for row in rows)
+        if doc.count(f'data-ma-native-count="{native_count}"') != 1:
+            raise RuntimeError("Native edition count drift: " + locale)
+        if locale in READING_ROUTES and (doc.count('data-ma-teaching-companion="1"') != 1 or not (site / READING_ROUTES[locale] / "index.html").is_file()):
+            raise RuntimeError("Missing localized teaching materials: " + locale)
         if f'<strong data-ma-count>{len(rows)}</strong>' not in doc or doc.count('id="ma-course-search"') != 1:
             raise RuntimeError("Incorrect public count/search: " + locale)
         for removed in ('data-ma-v2-academy="preview"', 'class="ps-academy-discovery"', 'data-atl-feature="2026-11"'):

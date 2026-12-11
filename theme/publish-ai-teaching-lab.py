@@ -12,6 +12,7 @@ import re
 import shutil
 from zipfile import ZipFile
 from markdown import markdown
+from teaching_reading_companion import publish as publish_reading_companions
 
 ROOT=Path(__file__).resolve().parent.parent
 SRC=ROOT/"editorial"/"learning"/"ai-teaching-lab"
@@ -488,6 +489,7 @@ def publish(site,verify=False):
     for name in ("AI_per_Docenti.web.mp4","IA_e_Progettazione_Didattica.pdf","IA_e_Progettazione_Didattica.pptx"):
         if (MEDIA/name).is_file() and not (target/"media"/name).is_file():raise RuntimeError("Missing staged media "+name)
     feature(site,verify)
+    publish_reading_companions(site,verify)
     print("PASS AI Teaching Lab publisher: 5 complete lessons, public course, 3 Academy features, verified="+str(verify))
 
 if __name__=="__main__":

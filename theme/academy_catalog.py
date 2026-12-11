@@ -131,7 +131,7 @@ EXTRAS = [
        tr("E se domani l’IA sparisse?", "What if AI disappeared tomorrow?", "¿Y si mañana desapareciera la IA?"),
        tr("Distinguere prestazione assistita, apprendimento e autonomia", "Distinguish assisted performance, learning and autonomy", "Distinguir rendimiento asistido, aprendizaje y autonomía"), "augmented"),
  extra("teaching", "course", "intermediate", "teaching",
-       tr("it/formazione/ia-per-la-didattica/inizia", "it/formazione/ia-per-la-didattica/inizia", "it/formazione/ia-per-la-didattica/inizia"),
+       tr("it/formazione/ia-per-la-didattica", "it/formazione/ia-per-la-didattica", "it/formazione/ia-per-la-didattica"),
        tr("AI Teaching Lab", "AI Teaching Lab", "AI Teaching Lab"),
        tr("Progettare una risorsa didattica con obiettivo e verifica", "Design a teaching resource with a learning goal and assessment", "Diseñar un recurso didáctico con objetivo y evaluación"), "checking"),
 ]

@@ -39,7 +39,7 @@ def page_title(text: str, fallback: str) -> str:
     return label[:110] or fallback
 
 def group_for(rel: str) -> str:
-    if any(segment in rel for segment in ('/academy/', '/academia/', '/impara/', '/aprende/', '/learn/', '/formazione/')): return 'academy'
+    if any(segment in rel for segment in ('/academy/', '/academia/', '/impara/', '/aprende/', '/learn/', '/formazione/', '/learning/', '/formacion/')): return 'academy'
     if '/prompt-mastery/' in rel: return 'prompt'
     if any(segment in rel for segment in ('/ricerca/','/investigacion/','/research/')): return 'research'
     if any(segment in rel for segment in ('/pensiero-critico/', '/pensamiento-critico/', '/critical-thinking/')): return 'critical'

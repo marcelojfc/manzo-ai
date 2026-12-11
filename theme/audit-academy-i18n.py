@@ -15,6 +15,11 @@ ROOT=Path(__file__).resolve().parent.parent
 ED=ROOT/"editorial/learning"
 LOCALES=("it","en","es")
 CATALOGUE={
+ "enterprise-nervous-system":{
+   "display":"The Enterprise Nervous System (educational release)",
+   "files":{locale:[f"enterprise-nervous-system/unita{i:02}/{locale}.md" for i in range(1,5)] for locale in LOCALES},
+   "minimum_bytes":15000,
+ },
  "numbers-charts":{
    "display":"Numbers and Charts, with Credits and Formats Workshop",
    "files":{locale:[f"numbers-charts/{locale}.json",f"numbers-charts/credits-{locale}.json"] for locale in LOCALES},
@@ -107,17 +112,24 @@ def evaluate():
         statuses={}
         for locale in LOCALES:
             paths=data["files"][locale]
-            missing=[];too_short=[]
+            missing=[];too_short=[];malformed=[]
             for relative in paths:
                 source=ED/relative
                 if not source.is_file():missing.append(relative)
                 elif source.stat().st_size < data["minimum_bytes"] and source.suffix==".md":
                     too_short.append(relative)
-            if missing or too_short:
-                statuses[locale]={"source_present":False,"missing":missing,"too_short":too_short,
+                elif source.suffix == ".json":
+                    try:
+                        payload = json.loads(source.read_text(encoding="utf-8"))
+                        if not isinstance(payload, (dict,list)) or not payload:
+                            malformed.append(relative)
+                    except (ValueError, UnicodeError):
+                        malformed.append(relative)
+            if missing or too_short or malformed:
+                statuses[locale]={"source_present":False,"missing":missing,"too_short":too_short,"malformed":malformed,
                     "interpretation":"Missing full source material; do not claim this course is translated."}
             else:
-                statuses[locale]={"source_present":True,"missing":[],"too_short":[],
+                statuses[locale]={"source_present":True,"missing":[],"too_short":[],"malformed":[],
                     "interpretation":"Source exists; requires page and human quality review."}
         result[key]={"title":data["display"],"languages":statuses,
                      "source_complete":all(statuses[loc]["source_present"] for loc in LOCALES)}
