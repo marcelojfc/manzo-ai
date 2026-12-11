@@ -1,7 +1,7 @@
 {
   "it": {
     "title": "Scegli cosa vuoi imparare",
-    "lead": "25 risorse aperte: lezioni, corsi e laboratori per applicare un metodo, produrre un elaborato e verificare le prove. Nessuna iscrizione richiesta.",
+    "lead": "{total} risorse aperte: lezioni, corsi e laboratori per applicare un metodo, produrre un elaborato e verificare le prove. Nessuna iscrizione richiesta.",
     "first": "È il tuo primo incontro con l’IA?",
     "beginner": "Dalle basi al primo workflow",
     "beginnerLead": "Cinque lezioni in ordine: comprendi l’IA, scopri i modelli, scrivi un prompt, verifica le risposte e progetta un flusso di lavoro.",
@@ -59,11 +59,13 @@
       "autonomy": "Workflow e gestione dei rischi",
       "centroni": "Familiarità con progetti digitali"
     },
-    "nativeCount": "{native} di {total} risorse con destinazione nella lingua selezionata"
+    "nativeCount": "{native} di {total} risorse con destinazione nella lingua selezionata",
+    "durationLabel": "Tempo stimato",
+    "durationUnknown": "Tempo non stimato"
   },
   "en": {
     "title": "Choose what you want to learn",
-    "lead": "25 open resources: lessons, courses and labs to apply a method, produce an artefact and check evidence. No registration required.",
+    "lead": "{total} open resources: lessons, courses and labs to apply a method, produce an artefact and check evidence. No registration required.",
     "first": "New to AI?",
     "beginner": "From the basics to your first workflow",
     "beginnerLead": "Five lessons in order: understand AI, explore models, write a prompt, check answers and design a workflow.",
@@ -123,11 +125,13 @@
     },
     "nativeCount": "{native} of {total} resources link to an English edition",
     "teachingPartial": "AI Teaching Lab: five readings and 15 textual slide adaptations are available in English; interactive activities remain in Italian.",
-    "teachingRead": "Open the English study materials"
+    "teachingRead": "Open the English study materials",
+    "durationLabel": "Estimated time",
+    "durationUnknown": "Time not estimated"
   },
   "es": {
     "title": "Elige qué quieres aprender",
-    "lead": "25 recursos abiertos: lecciones, cursos y talleres para aplicar un método, crear un entregable y verificar las pruebas. Sin inscripción.",
+    "lead": "{total} recursos abiertos: lecciones, cursos y talleres para aplicar un método, crear un entregable y verificar las pruebas. Sin inscripción.",
     "first": "¿Es tu primer contacto con la IA?",
     "beginner": "De los fundamentos a tu primer flujo de trabajo",
     "beginnerLead": "Cinco lecciones en orden: comprende la IA, descubre los modelos, escribe un prompt, verifica las respuestas y diseña un flujo de trabajo.",
@@ -187,6 +191,8 @@
     },
     "nativeCount": "{native} de {total} recursos enlazan a una edición en español",
     "teachingPartial": "AI Teaching Lab: cinco lecturas y 15 diapositivas en texto están disponibles en español; las actividades interactivas siguen en italiano.",
-    "teachingRead": "Abrir los materiales en español"
+    "teachingRead": "Abrir los materiales en español",
+    "durationLabel": "Tiempo estimado",
+    "durationUnknown": "Tiempo no estimado"
   }
 }

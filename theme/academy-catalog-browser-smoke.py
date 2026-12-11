@@ -21,6 +21,11 @@ def main():
                 catalog = page.locator('[data-ma-unified-catalog="v1"]')
                 cards = catalog.locator('[data-ma-resource-id]')
                 assert cards.count() == len(rows)
+                for row in rows:
+                    card=catalog.locator(f'[data-ma-resource-id="{row["id"]}"]')
+                    assert card.locator('.ma-course-info > p').inner_text()==row['summary']
+                    assert card.locator('[data-ma-duration]').count()==1
+                    assert card.locator('[data-ma-duration] time').count()==len(row['duration_minutes'] or [])
                 assert catalog.locator('[data-ma-count]').inner_text() == str(len(rows))
                 assert page.locator('h1').count() == 1
                 assert catalog.locator('[data-ma-journeys]').count() == 1
