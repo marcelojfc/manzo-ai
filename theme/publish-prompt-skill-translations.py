@@ -179,8 +179,7 @@ def local_card(site,locale,t):
         if not target.is_file():raise RuntimeError(locale+": missing catalog "+str(target))
         html=target.read_text(encoding="utf-8")
         if marker in html:raise RuntimeError(locale+": duplicate translated card")
-        if "{pa_prompt.prompt_closure(locale)}
-</main>" not in html:raise RuntimeError(locale+": catalog main missing")
+        if "</main>" not in html:raise RuntimeError(locale+": catalog main missing")
         url=BASE+ROUTES[locale]+"/"
         card=f'''<section class="ps-academy-discovery" {marker} aria-labelledby="ps-translation-{locale}-{dest}">
 <div class="ps-discovery-top"><span>MANZO AI · {e(t["catalogTag"])}</span><span>{e(t["catalogBadge"])}</span></div>
@@ -249,6 +248,7 @@ def make_page(site,locale):
 <p>{e(t["quizLead"])}</p><div id="ps-quiz-form"></div><script type="application/json" id="ps-quiz-data">{json_quiz}</script></section>
 <section class="ps-shell ps-outro"><p class="ps-overline">{e(t["navQuiz"])}</p><h2>{e(t["outroTitle"])}</h2><p>{e(t["outroText"])}</p>
 <a href="#lettura-6" data-open-reading="lettura-6">{e(t["outroLink"])} <span aria-hidden="true">↗</span></a></section>
+{pa_prompt.prompt_closure(locale)}
 </main><footer class="ps-footer"><div class="ps-shell"><p><strong>MANZO AI</strong> · {e(t["course"])}</p><p>{e(t["footer"])}</p>
 <a href="{BASE}{ACADEMY[locale]}/">{e(t["academy"])}</a></div></footer>
 <script src="{BASE}assets/{ASSET}" defer></script><script src="{BASE}assets/pa03-evidence.js" defer></script></body></html>'''
