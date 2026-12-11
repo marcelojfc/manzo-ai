@@ -45,6 +45,47 @@ def section(doc, attribute):
             return doc[start.start():start.end() + token.end()]
     raise RuntimeError("Unbalanced Academy section")
 
+PUBLIC_ORIGIN = "https://marcelojfc.github.io/"
+DISCOVERY_MARKER = 'data-ma-academy-discovery="1"'
+
+def discovery_data(locale, rows, t):
+    """Describe only the actual rendered catalogue; preserve native edition URLs."""
+    hub = PUBLIC_ORIGIN.rstrip("/") + BASE + HUBS[locale] + "/"
+    items = []
+    for position, row in enumerate(rows, 1):
+        item = {
+            "@type": ["Course", "LearningResource"] if row["kind_key"] == "course" else "LearningResource",
+            "url": PUBLIC_ORIGIN.rstrip("/") + BASE + row["route"] + "/",
+            "name": row["title"],
+            "description": t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:],
+            "educationalLevel": t["levels"][row["level"]],
+            "learningResourceType": t["formats"][row["kind_key"]],
+            "inLanguage": row["language"],
+            "isAccessibleForFree": True,
+        }
+        if row["id"] == "enterprise-nervous-system" and row.get("facts"):
+            item["timeRequired"] = "PT20H"
+        items.append({"@type": "ListItem", "position": position, "item": item})
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": hub + "#collection",
+        "url": hub,
+        "name": SEO_TITLES[locale],
+        "description": t["lead"],
+        "inLanguage": locale,
+        "isAccessibleForFree": True,
+        "publisher": {"@type": "Organization", "name": "MANZO AI", "url": PUBLIC_ORIGIN.rstrip("/") + BASE},
+        "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items},
+    }
+
+def inject_discovery(doc, locale, rows, t):
+    doc = re.sub(r'<script\b(?=[^>]*' + DISCOVERY_MARKER + r')[^>]*>.*?</script\s*>', "", doc, flags=re.S | re.I)
+    payload = json.dumps(discovery_data(locale, rows, t), ensure_ascii=False).replace("<", "\\u003c")
+    if "</head>" not in doc:
+        raise RuntimeError("Academy head missing: " + locale)
+    return doc.replace("</head>", '<script type="application/ld+json" ' + DISCOVERY_MARKER + '>' + payload + '</script></head>', 1)
+
 def render_card(row, rows, t, *, presentation=None):
     previous = next((r for r in rows if r["id"] == row["prerequisite"]), None)
     required = previous["title"].rstrip(". ?") if previous else t["noPrerequisite"]
@@ -117,6 +158,10 @@ def verify(site):
         rows = inventory(locale)
         doc = (site / HUBS[locale] / "index.html").read_text(encoding="utf-8")
         parsed = Inspect(); parsed.feed(doc)
+        t = dict(json.loads((SOURCE / "catalog-ui.json").read_text(encoding="utf-8"))[locale], locale=locale)
+        blocks = re.findall(r'<script\b(?=[^>]*' + DISCOVERY_MARKER + r')[^>]*>(.*?)</script\s*>', doc, flags=re.S | re.I)
+        if len(blocks) != 1 or json.loads(blocks[0]) != discovery_data(locale, rows, t):
+            raise RuntimeError("Academy discovery metadata drift: " + locale)
         if doc.count(MARKER) != 1 or parsed.resources != [row["id"] for row in rows]:
             raise RuntimeError("Incomplete or duplicated public inventory: " + locale)
         if parsed.h1 != 1 or len(parsed.ids) != len(set(parsed.ids)):
@@ -169,6 +214,7 @@ def publish(site):
                                       ("name", "twitter:description", t["lead"])):
             pattern = r'<meta\b(?=[^>]*' + attribute + r'=["\']' + re.escape(key) + r'["\'])[^>]*>'
             doc = re.sub(pattern, f'<meta {attribute}="{key}" content="{e(value)}">', doc, flags=re.I)
+        doc = inject_discovery(doc, locale, inventory(locale), t)
         # All existing lesson/course URLs and the Academy canonical identity remain stable.
         path.write_text(doc, encoding="utf-8")
         synchronise_home(site, locale, featured_cards(doc))
