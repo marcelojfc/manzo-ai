@@ -17,6 +17,8 @@ class DocumentCourseTests(unittest.TestCase):
    self.assertIn('24',t['documents'][0]['sections'][1][1])
    self.assertIn('18',t['documents'][1]['sections'][1][1])
    self.assertTrue(all(c['feedback'] and c['reference'] for c in t['claims']))
+   self.assertEqual(len(t['ui']['sourceInfo']),3)
+   self.assertTrue(all(u['output'] for u in t['units']))
  def test_approved_home_artwork_is_unchanged(self):
   import ast,hashlib
   source=(ROOT/'theme/publish-home-magic-v2.py').read_text(encoding='utf-8')
