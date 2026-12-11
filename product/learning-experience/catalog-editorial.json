@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "baseline": "33f4ad4183e8a64126058bab073ba77d55b41e8c",
+  "resources": {
+    "intro": {
+      "it": {
+        "summary": "Distingui IA, machine learning e IA generativa. Classifica casi quotidiani e motiva la risposta finale, riconoscendo il limite di ogni esempio.",
+        "minutes": [
+          20
+        ]
+      },
+      "en": {
+        "summary": "Distinguish AI, machine learning and generative AI. Classify everyday examples and explain your final answer, identifying the limits of each case.",
+        "minutes": [
+          20
+        ]
+      },
+      "es": {
+        "summary": "Distingue IA, aprendizaje automático e IA generativa. Clasifica ejemplos cotidianos y justifica tu respuesta final, identificando sus límites.",
+        "minutes": [
+          20
+        ]
+      }
+    },
+    "model": {
+      "it": {
+        "summary": "Comprendi token, contesto e generazione del testo. Spiega perché una risposta plausibile può essere errata e verifica i limiti del modello linguistico.",
+        "minutes": [
+          25
+        ]
+      },
+      "en": {
+        "summary": "Explore tokens, context and text generation. Explain why a plausible answer can be wrong and check the limitations of a language model with examples.",
+        "minutes": [
+          25,
+          30
+        ]
+      },
+      "es": {
+        "summary": "Comprende tokens, contexto y generación de texto. Explica por qué una respuesta plausible puede ser errónea y comprueba los límites del modelo.",
+        "minutes": [
+          25
+        ]
+      }
+    },
+    "prompt": {
+      "it": {
+        "summary": "Scrivi un prompt con obiettivo, contesto, materiali e formato. Confronta gli esempi e definisci criteri di accettazione per controllare il risultato.",
+        "minutes": [
+          30
+        ]
+      },
+      "en": {
+        "summary": "Write a prompt with a goal, context, source materials and format. Compare examples and define acceptance criteria to check the resulting output.",
+        "minutes": [
+          25,
+          30
+        ]
+      },
+      "es": {
+        "summary": "Escribe un prompt con objetivo, contexto, materiales y formato. Compara ejemplos y define criterios de aceptación para comprobar el resultado.",
+        "minutes": [
+          30
+        ]
+      }
+    },
+    "checking": {
+      "it": {
+        "summary": "Isola un’affermazione dell’IA, confrontala con una fonte e documenta l’incertezza. Prepara una nota di verifica prima di utilizzare il risultato.",
+        "minutes": [
+          30
+        ]
+      },
+      "en": {
+        "summary": "Isolate an AI claim, compare it with a source and document uncertainty. Prepare a verification note before relying on the result in your work.",
+        "minutes": [
+          25,
+          30
+        ]
+      },
+      "es": {
+        "summary": "Aísla una afirmación de IA, contrástala con una fuente y documenta la incertidumbre. Prepara una nota de verificación antes de usar el resultado.",
+        "minutes": [
+          30
+        ]
+      }
+    },
+    "workflow": {
+      "it": {
+        "summary": "Progetta un workflow IA con passaggi, responsabilità e punti di controllo. Definisci le prove di successo e verifica che il processo sia ripetibile.",
+        "minutes": [
+          45
+        ]
+      },
+      "en": {
+        "summary": "Design an AI workflow with steps, responsibilities and checkpoints. Define evidence of success and verify whether the process can be repeated reliably.",
+        "minutes": [
+          25,
+          30
+        ]
+      },
+      "es": {
+        "summary": "Diseña un flujo de trabajo con IA, pasos, responsables y controles. Define las pruebas de éxito y comprueba si el proceso puede repetirse.",
+        "minutes": [
+          45
+        ]
+      }
+    },
+    "society": {
+      "it": {
+        "summary": "Ricostruisci l’evoluzione dell’IA e il suo impatto sul lavoro. Distingui compiti, responsabilità e limiti con una riflessione motivata su un caso.",
+        "minutes": [
+          30
+        ]
+      },
+      "en": {
+        "summary": "Explore the history of AI and its impact on work. Distinguish tasks, responsibilities and limitations by writing a reasoned reflection on a case.",
+        "minutes": [
+          25,
+          30
+        ]
+      },
+      "es": {
+        "summary": "Recorre la historia de la IA y su impacto en el trabajo. Distingue tareas, responsabilidades y límites con una reflexión razonada sobre un caso.",
+        "minutes": [
+          30
+        ]
+      }
+    },
+    "prompt-primer": {
+      "it": {
+        "summary": "Trasforma una domanda generica in una richiesta precisa. Applica i cinque elementi del prompt, confronta gli esempi e rivedi la tua istruzione.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Turn a vague question into a precise request. Apply the five elements of a prompt, compare examples and revise your instruction using the exercise.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Convierte una pregunta genérica en una petición precisa. Aplica los cinco elementos del prompt, compara ejemplos y revisa tu propia instrucción.",
+        "minutes": null
+      }
+    },
+    "hallucinations": {
+      "it": {
+        "summary": "Riconosci le allucinazioni dell’IA con MANZO VERIFY. Analizza casi simulati, costruisci una catena di prove e motiva le tue decisioni di verifica.",
+        "minutes": [
+          375
+        ]
+      },
+      "en": {
+        "summary": "Identify AI hallucinations with MANZO VERIFY. Analyse simulated cases, build a chain of evidence and justify your verification decisions in writing.",
+        "minutes": [
+          375
+        ]
+      },
+      "es": {
+        "summary": "Reconoce las alucinaciones de IA con MANZO VERIFY. Analiza casos simulados, construye una cadena de pruebas y justifica tus decisiones por escrito.",
+        "minutes": [
+          375
+        ]
+      }
+    },
+    "coding": {
+      "it": {
+        "summary": "Valuta codice generato dall’IA con Engineering Assurance. Esamina quattro scenari, applica quality gate e motiva il rilascio con prove verificabili.",
+        "minutes": [
+          75
+        ]
+      },
+      "en": {
+        "summary": "Evaluate AI-generated code with Engineering Assurance. Examine four scenarios, apply quality gates and support your release decision with evidence.",
+        "minutes": [
+          75
+        ]
+      },
+      "es": {
+        "summary": "Evalúa código generado por IA con Engineering Assurance. Examina cuatro escenarios, aplica controles de calidad y justifica la entrega con pruebas.",
+        "minutes": [
+          75
+        ]
+      }
+    },
+    "numbers-charts": {
+      "it": {
+        "summary": "Controlla percentuali, medie, dati mancanti e grafici. Ricalcola i risultati, individua le conclusioni non sostenute e documenta i limiti dei dati.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Check percentages, averages, missing data and charts. Recalculate results, identify unsupported conclusions and document the limits of the data.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Comprueba porcentajes, medias, datos ausentes y gráficos. Recalcula resultados, detecta conclusiones sin respaldo y documenta los límites de los datos.",
+        "minutes": null
+      }
+    },
+    "credits-formats": {
+      "it": {
+        "summary": "Confronta crediti, formati e precisione di due tentativi. Compila un registro A/B e valuta consumi e qualità solo quando i risultati sono comparabili.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Compare credits, formats and precision across two attempts. Complete an A/B log and assess usage and quality only when the results are comparable.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Compara créditos, formatos y precisión de dos intentos. Completa un registro A/B y evalúa consumo y calidad solo cuando los resultados sean comparables.",
+        "minutes": null
+      }
+    },
+    "project-context": {
+      "it": {
+        "summary": "Gestisci finestra di contesto, memoria e continuità del progetto. Prepara un dossier di handover con stato, fonti, vincoli e controlli di completezza.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Manage context windows, memory and project continuity. Prepare a handover dossier with project status, sources, constraints and completeness checks.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Gestiona la ventana de contexto, la memoria y la continuidad del proyecto. Prepara un dosier de traspaso con estado, fuentes, límites y comprobaciones.",
+        "minutes": null
+      }
+    },
+    "document-literacy": {
+      "it": {
+        "summary": "Confronta i documenti D1, D2 e D3, verifica versioni e affermazioni e prepara una sintesi motivata. Esporta il dossier con le fonti e le lacune.",
+        "minutes": [
+          45,
+          90
+        ]
+      },
+      "en": {
+        "summary": "Compare documents D1, D2 and D3, verify versions and claims and prepare a reasoned summary. Export your dossier with sources and unresolved gaps.",
+        "minutes": [
+          45,
+          90
+        ]
+      },
+      "es": {
+        "summary": "Compara los documentos D1, D2 y D3, verifica versiones y afirmaciones y prepara una síntesis razonada. Exporta el dosier con fuentes y lagunas.",
+        "minutes": [
+          45,
+          90
+        ]
+      }
+    },
+    "prompt-skill": {
+      "it": {
+        "summary": "Distingui prompt, template e skill riutilizzabili. Scegli il metodo proporzionato a un caso, motiva la decisione e prepara i criteri per il collaudo.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Distinguish prompts, templates and reusable skills. Choose a proportionate method for a case, justify the decision and prepare acceptance criteria.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Distingue prompts, plantillas y skills reutilizables. Elige un método proporcionado al caso, justifica la decisión y prepara criterios de aceptación.",
+        "minutes": null
+      }
+    },
+    "skill-workshop": {
+      "it": {
+        "summary": "Costruisci un file SKILL.md con input, procedura, output e verifiche. Definisci i test di accettazione e distingui validità formale da esiti osservati.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Build a SKILL.md file with inputs, procedure, outputs and checks. Define acceptance tests and distinguish structural validity from observed results.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Construye SKILL.md con entradas, procedimiento, salidas y controles. Define pruebas de aceptación y distingue la validez formal de los resultados.",
+        "minutes": null
+      }
+    },
+    "technical-prompts": {
+      "it": {
+        "summary": "Progetta prompt con output strutturati e JSON Schema. Prepara quattro test offline, eseguili nel tuo ambiente e annota esiti effettivi e correzioni.",
+        "minutes": [
+          90
+        ]
+      },
+      "en": {
+        "summary": "Design prompts with structured outputs and JSON Schema. Prepare four offline tests, run them in your own environment and record results and fixes.",
+        "minutes": [
+          90
+        ]
+      },
+      "es": {
+        "summary": "Diseña prompts con salidas estructuradas y JSON Schema. Prepara cuatro pruebas offline, ejecútalas en tu entorno y registra resultados y correcciones.",
+        "minutes": [
+          90
+        ]
+      }
+    },
+    "reliability": {
+      "it": {
+        "summary": "Confronta quattro varianti di un caso con modelli mentali e griglia 0–2. Individua gli errori critici e documenta le prove prima di decidere.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Compare four variations of a case using mental models and a 0–2 rubric. Identify critical errors and document evidence before making a decision.",
+        "minutes": [
+          150,
+          180
+        ]
+      },
+      "es": {
+        "summary": "Compara cuatro variantes de un caso mediante modelos mentales y rúbrica 0–2. Identifica errores críticos y documenta las pruebas antes de decidir.",
+        "minutes": [
+          150,
+          180
+        ]
+      }
+    },
+    "centroni": {
+      "it": {
+        "summary": "Trasforma un bisogno civico in un prototipo con Centroni City. Definisci il blueprint, identifica i rischi e prepara criteri per verificarne l’utilità.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Turn a civic need into a prototype with Centroni City. Define a blueprint, identify risks and prepare criteria for testing the usefulness of the design.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Convierte una necesidad cívica en un prototipo con Centroni City. Define el blueprint, identifica riesgos y prepara criterios para evaluar su utilidad.",
+        "minutes": null
+      }
+    },
+    "build-safely": {
+      "it": {
+        "summary": "Classifica dati e fornitori, riconosci istruzioni estranee e definisci regole di arresto. Prepara una procedura di sicurezza con supervisione umana.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Classify data and providers, recognise injected instructions and define stop conditions. Prepare a safety procedure with evidence and human oversight.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Clasifica datos y proveedores, reconoce instrucciones inyectadas y define condiciones de parada. Prepara un procedimiento con supervisión humana.",
+        "minutes": null
+      }
+    },
+    "autonomy": {
+      "it": {
+        "summary": "Definisci privilegi, limiti e condizioni di arresto di un agente IA. Costruisci una matrice dei confini e motiva la decisione di rilascio didattica.",
+        "minutes": null
+      },
+      "en": {
+        "summary": "Define privileges, limits and stop conditions for an AI agent. Build a boundary matrix and justify a simulated release decision with clear evidence.",
+        "minutes": null
+      },
+      "es": {
+        "summary": "Define privilegios, límites y condiciones de parada de un agente IA. Construye una matriz de límites y justifica una decisión de entrega simulada.",
+        "minutes": null
+      }
+    },
+    "compliance": {
+      "it": {
+        "summary": "Progetta un registro IA vivo con ruoli, metriche e trigger di revisione. Simula un audit e documenta le fonti normative da verificare nel caso.",
+        "minutes": [
+          150,
+          180
+        ]
+      },
+      "en": {
+        "summary": "Design a living AI register with roles, metrics and review triggers. Simulate an audit and document the regulatory sources that require verification.",
+        "minutes": [
+          150,
+          180
+        ]
+      },
+      "es": {
+        "summary": "Diseña un registro IA vivo con roles, métricas y disparadores de revisión. Simula una auditoría y documenta las fuentes normativas por comprobar.",
+        "minutes": [
+          150,
+          180
+        ]
+      }
+    },
+    "augmented": {
+      "it": {
+        "summary": "Valuta il lavoro trasferito dall’IA, i rischi di bias e la revisione umana. Prepara regole di collaborazione e una nota motivata sulla delega.",
+        "minutes": [
+          150,
+          180
+        ]
+      },
+      "en": {
+        "summary": "Assess work shifted by AI, bias risks and human review. Prepare collaboration rules and a reasoned note on what to delegate and what to retain.",
+        "minutes": [
+          150,
+          180
+        ]
+      },
+      "es": {
+        "summary": "Evalúa el trabajo trasladado por la IA, el riesgo de sesgo y la revisión humana. Prepara reglas de colaboración y una nota razonada sobre la delegación.",
+        "minutes": [
+          150,
+          180
+        ]
+      }
+    },
+    "human-intelligence-lab": {
+      "it": {
+        "summary": "Distingui prestazione assistita, apprendimento e autonomia. Confronta prove senza IA e con guida, poi programma una verifica reale dopo sette giorni.",
+        "minutes": [
+          180
+        ]
+      },
+      "en": {
+        "summary": "Distinguish assisted performance, learning and autonomy. Compare independent and guided work, then plan a real follow-up exercise after seven days.",
+        "minutes": [
+          180
+        ]
+      },
+      "es": {
+        "summary": "Distingue rendimiento asistido, aprendizaje y autonomía. Compara pruebas autónomas y guiadas, y programa una prueba real siete días después.",
+        "minutes": [
+          180
+        ]
+      }
+    },
+    "teaching": {
+      "it": {
+        "summary": "Progetta risorse didattiche con obiettivi, laboratori e verifiche. Integra cinque elaborati e applica una rubrica con revisione umana al progetto.",
+        "minutes": [
+          1200
+        ]
+      },
+      "en": {
+        "summary": "Design teaching resources with goals, labs and assessment. Combine five artefacts and apply a rubric with human review in the full Italian course.",
+        "minutes": [
+          1200
+        ]
+      },
+      "es": {
+        "summary": "Diseña recursos didácticos con objetivos, talleres y evaluación. Integra cinco entregables y aplica una rúbrica con revisión humana en el curso italiano.",
+        "minutes": [
+          1200
+        ]
+      }
+    },
+    "enterprise-nervous-system": {
+      "it": {
+        "summary": "Integra dati ERP, API e IA operativa in quattro unità. Riconcilia fonti, definisci soglie e policy, poi motiva una decisione con piano a 30 giorni.",
+        "minutes": [
+          1200
+        ]
+      },
+      "en": {
+        "summary": "Integrate ERP data, APIs and operational AI in four units. Reconcile sources, define thresholds and policies, then justify a decision with a 30-day plan.",
+        "minutes": [
+          1200
+        ]
+      },
+      "es": {
+        "summary": "Integra datos ERP, API e IA operativa en cuatro unidades. Concilia fuentes, define umbrales y políticas, y justifica una decisión con un plan de 30 días.",
+        "minutes": [
+          1200
+        ]
+      }
+    }
+  }
+}
