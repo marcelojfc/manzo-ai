@@ -5,6 +5,7 @@ only an Italian native edition; its availability is disclosed in every locale.
 """
 from __future__ import annotations
 import json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,6 +14,12 @@ BASE = "/manzo-ai/"
 HUBS = {"it": "it/academy", "en": "en/academy", "es": "es/academia"}
 FOUNDATIONS = ("intro", "model", "prompt", "checking", "workflow")
 FEATURED = ("hallucinations", "coding", "model", "prompt", "checking", "workflow")
+
+def home_showcase_ids(rows):
+    """Six specialist resources, distinct from the three Home entry points and foundations."""
+    keys={r['id'] for r in rows}
+    enterprise='enterprise-nervous-system' if 'enterprise-nervous-system' in keys else 'numbers-charts'
+    return ('hallucinations','coding',enterprise,'project-context','reliability','centroni')
 
 # Primary editorial classification, not a mandatory linear syllabus.
 PATHS = {
@@ -139,6 +146,23 @@ EXTRAS = [
 from enterprise_release import ready as enterprise_ready, ROUTES as ENTERPRISE_ROUTES, TITLE as ENTERPRISE_TITLE, LEAD as ENTERPRISE_LEAD
 ENTERPRISE=extra("enterprise-nervous-system","course","advanced","workflow",ENTERPRISE_ROUTES,ENTERPRISE_TITLE,ENTERPRISE_LEAD,"autonomy")
 
+@lru_cache(maxsize=1)
+def editorial_catalog():
+    data=json.loads((ROOT / "product/learning-experience/catalog-editorial.json").read_text(encoding="utf-8"))
+    rows=data["resources"]
+    if data["version"]!=1 or set(rows)!=set(PATH_BY_ID):
+        raise ValueError("Editorial inventory differs from resource identities")
+    for key,local in rows.items():
+        if set(local)!=set(LOCALES):
+            raise ValueError("Editorial locale coverage: "+key)
+        for loc,entry in local.items():
+            summary,minutes=entry["summary"],entry["minutes"]
+            if not isinstance(summary,str) or not 130<=len(summary)<=155:
+                raise ValueError("Editorial summary length: "+key+"/"+loc)
+            if minutes is not None and (not isinstance(minutes,list) or len(minutes) not in (1,2) or any(type(n) is not int or n<=0 for n in minutes) or (len(minutes)==2 and minutes[0]>=minutes[1])):
+                raise ValueError("Editorial duration invalid: "+key+"/"+loc)
+    return rows
+
 def inventory(locale, *, include_enterprise=None):
     if include_enterprise is None: include_enterprise=enterprise_ready()
     labels = json.loads((ROOT / "product/learning-experience/labels.json").read_text(encoding="utf-8"))[locale]["hub"]
@@ -174,6 +198,11 @@ def inventory(locale, *, include_enterprise=None):
         raise ValueError("Duplicated Academy resource")
     for row in rows:
         row["path"] = PATH_BY_ID[row["id"]]
+        entry=editorial_catalog()[row["id"]][locale]
+        row["summary"]=entry["summary"]
+        row["duration_minutes"]=entry["minutes"]
+        if locale=="es" and row["id"]=="credits-formats":
+            row["title"]="Créditos, formatos y precisión: reduce trabajo innecesario"
     validate_guided(rows)
     return rows
 

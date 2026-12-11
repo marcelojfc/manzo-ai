@@ -7,6 +7,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from academy_catalog import LOCALES, FEATURED, FOUNDATIONS, inventory, foundational_route, PATHS, GUIDED
 
 class CatalogTests(unittest.TestCase):
+    def test_editorial_contract(self):
+        for locale in LOCALES:
+            rows=inventory(locale,include_enterprise=True)
+            self.assertEqual(len(rows),25)
+            self.assertEqual(len({r["summary"] for r in rows}),25)
+            for row in rows:
+                self.assertTrue(130<=len(row["summary"])<=155)
+                self.assertLessEqual(len(row["title"].rstrip(". ")),60)
+            by_id={r["id"]:r for r in rows}
+            self.assertEqual(by_id["intro"]["duration_minutes"],[20])
+            self.assertEqual(by_id["document-literacy"]["duration_minutes"],[45,90])
+            self.assertEqual(by_id["enterprise-nervous-system"]["duration_minutes"],[1200])
+            self.assertIsNone(by_id["skill-workshop"]["duration_minutes"])
+            self.assertEqual(by_id["workflow"]["duration_minutes"],[25,30] if locale=="en" else [45])
+            self.assertEqual(by_id["reliability"]["duration_minutes"],None if locale=="it" else [150,180])
+
     def test_inventory_and_prerequisites(self):
         for locale in LOCALES:
             rows = inventory(locale)

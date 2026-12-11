@@ -34,6 +34,15 @@ COPY = {
 def e(text):
     return escape(str(text), quote=True)
 
+def normalize_intro_headings(html):
+    """The module supplies h2. Promote leading orphan h4 headings to h3.
+    Leave the later in-depth reading h3/h4 hierarchy and source text intact.
+    """
+    first_parent=re.search(r'<h3\b',html)
+    boundary=first_parent.start() if first_parent else len(html)
+    intro=re.sub(r'<(/?)h4\b',lambda m:"<"+m[1]+"h3",html[:boundary])
+    return intro+html[boundary:]
+
 def source_material(locale):
     readings = []
     for i in range(1, 6):
@@ -56,6 +65,7 @@ def source_material(locale):
                         lambda m:m[1]+"<"+m[2]+">", source)
         html = markdown(source, extensions=["tables", "fenced_code", "sane_lists"])
         html = re.sub(r"<(/?)h([2-5])\b", lambda m: "<" + m[1] + "h" + str(int(m[2])+1), html)
+        html = normalize_intro_headings(html)
         readings.append((title_line[3:], html, hashlib.sha256(raw.encode("utf-8")).hexdigest()))
     slides = json.loads((SOURCE / locale / "presentation.json").read_text(encoding="utf-8"))
     if slides.get("locale") != locale or slides.get("slides_count") != 15 or len(slides.get("slides", [])) != 15:

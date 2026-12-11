@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import shutil
 
-from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route
+from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route, home_showcase_ids
 from teaching_reading_companion import ROUTES as READING_ROUTES
 
 SOURCE = ROOT / "product/learning-experience"
@@ -49,6 +49,21 @@ def section(doc, attribute):
 PUBLIC_ORIGIN = "https://marcelojfc.github.io/"
 DISCOVERY_MARKER = 'data-ma-academy-discovery="1"'
 
+def iso_minutes(n):
+    hours,minutes=divmod(n,60)
+    return "PT"+(str(hours)+"H" if hours else "")+(str(minutes)+"M" if minutes else "")
+
+def duration_markup(row,t):
+    label=t["durationLabel"];minutes=row["duration_minutes"]
+    if minutes is None:
+        return f'<span data-ma-duration="unknown">{e(t["durationUnknown"])}</span>'
+    def one(n):
+        h,m=divmod(n,60)
+        value=" ".join(part for part in (f"{h} h" if h else "",f"{m} min" if m else "") if part)
+        return f'<time datetime="{iso_minutes(n)}">{e(value)}</time>'
+    body="–".join(one(n) for n in minutes)
+    return f'<span data-ma-duration="estimated">{e(label)} · {body}</span>'
+
 def discovery_data(locale, rows, t):
     """Describe only the actual rendered catalogue; preserve native edition URLs."""
     hub = PUBLIC_ORIGIN.rstrip("/") + BASE + HUBS[locale] + "/"
@@ -60,7 +75,7 @@ def discovery_data(locale, rows, t):
             "@type": ["Course", "LearningResource"] if row["kind_key"] == "course" else "LearningResource",
             "url": PUBLIC_ORIGIN.rstrip("/") + BASE + row["route"] + "/",
             "name": content_row["title"],
-            "description": content_row["outcome"],
+            "description": content_row["summary"],
             "teaches": content_row["outcome"],
             "provider": {"@type": "Organization", "@id": PUBLIC_ORIGIN.rstrip("/") + BASE + "#organization", "name": "MANZO AI"},
             "educationalLevel": content_row["level"],
@@ -77,8 +92,9 @@ def discovery_data(locale, rows, t):
                 "url": PUBLIC_ORIGIN.rstrip("/") + BASE + prerequisite["route"] + "/",
                 "name": prerequisite["title"], "inLanguage": row["language"],
                 "description": labels[row["language"]] + ": " + prerequisite["outcome"]}
-        if row["id"] == "enterprise-nervous-system" and row.get("facts"):
-            item["timeRequired"] = "PT20H"
+        minutes=content_row["duration_minutes"]
+        if minutes is not None and len(minutes)==1:
+            item["timeRequired"]=iso_minutes(minutes[0])
         items.append({"@type": "ListItem", "position": position, "item": item})
     return {
         "@context": "https://schema.org",
@@ -86,7 +102,7 @@ def discovery_data(locale, rows, t):
         "@id": hub + "#collection",
         "url": hub,
         "name": SEO_TITLES[locale],
-        "description": t["lead"],
+        "description": t["lead"].format(total=len(rows)),
         "inLanguage": locale,
         "isAccessibleForFree": True,
         "publisher": {"@type": "Organization", "name": "MANZO AI", "url": PUBLIC_ORIGIN.rstrip("/") + BASE},
@@ -109,14 +125,16 @@ def render_card(row, rows, t, *, presentation=None):
         raise RuntimeError("Incorrect edition language: " + row["id"])
     if row["id"] == "teaching":
         facts.append(t["italianOnly"])
-    elif row.get("facts"):
+    elif row.get("facts") and row["id"]!="enterprise-nervous-system":
         facts.append(row["facts"][0])
     item = dict(row, kind=t["formats"][row["kind_key"]], facts=facts,
-                description=t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:], pathHint=required)
+                description=row["summary"], pathHint=required)
     if presentation:
         item.update(presentation)
-    labels = dict(featured=level, orientationLabel=t["prerequisite"], open={"it": "Apri il percorso", "en": "Open learning path", "es": "Abrir el itinerario"}[t["locale"]])
+    labels = dict(featured=level, orientationLabel=t["prerequisite"], open=item.get("cta", {"it": {"lesson":"Inizia la lezione","course":"Inizia il corso","lab":"Apri il laboratorio"}, "en":{"lesson":"Start lesson","course":"Start course","lab":"Open the lab"}, "es":{"lesson":"Inicia la lección","course":"Inicia el curso","lab":"Abre el laboratorio"}}[t["locale"]][row["kind_key"]]))
     markup = CARD_RENDERER(item, labels, 2)
+    if not presentation:
+        markup=markup.replace('<div class="ma-course-facts">', '<div class="ma-course-facts">'+duration_markup(row,t),1)
     if row["language"] != t["locale"]:
         markup = markup.replace('<a class="ma-course-link"', f'<a hreflang="{e(row["language"])}" class="ma-course-link"', 1)
     # One type badge; the shared renderer's second badge repeats it for non-featured cards.
@@ -125,7 +143,7 @@ def render_card(row, rows, t, *, presentation=None):
     if row["id"] in FEATURED:
         attributes += f' data-ma-featured-order="{FEATURED.index(row["id"]) + 1}"'
     # Search includes the task, prerequisite, level and resource type in this language.
-    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"], row.get("keywords",""), t["paths"][row["path"]], t["topics"][row["category"]]))
+    search = " ".join((row["title"], row["description"], row["summary"], row["outcome"], required, level, item["kind"], row["id"], row.get("keywords",""), t["paths"][row["path"]], t["topics"][row["category"]]))
     markup = re.sub(r'data-ma-search="[^"]*"', lambda _: 'data-ma-search="' + e(search) + '"', markup)
     skills = t["skills"].get(row["id"])
     if skills:
@@ -147,7 +165,7 @@ def render(locale, rows, t, journeys):
     if locale in READING_ROUTES:
         companion = f'<p data-ma-teaching-companion="1">{e(t["teachingPartial"])} <a href="{BASE}{READING_ROUTES[locale]}">{e(t["teachingRead"])}</a></p>'
     return f'''<section class="ma-pathways ma-academy-catalog" data-ma-pathways="v1" {MARKER} data-ma-academy-locale="{locale}" aria-labelledby="ma-catalog-title">
-<header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"])}</p></header>
+<header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"].format(total=len(rows)))}</p><p>{e(t["disclosure"])}</p></header>
 <div class="ma-catalog-body"><aside class="ma-catalog-first" aria-labelledby="ma-catalog-first-title"><div><p>{e(t["first"])}</p><h2 id="ma-catalog-first-title">{e(t["beginner"])}</h2><p>{e(t["beginnerLead"])}</p><small>{e(t["noPrerequisite"])}</small></div><div class="ma-catalog-first-actions"><a class="ma-journey-start" href="{e(foundational_route(locale))}">{e(t["begin"])}</a><a href="#ma-journey-title-{locale}">{e(t["seePlan"])}</a><a href="#ma-catalog-grid-heading">{e(t["browse"])}</a></div></aside>
 {journeys}
 <div class="ma-catalog-heading"><h2 id="ma-catalog-grid-heading">{e(t["catalog"])}</h2><p class="ma-catalog-count" role="status" aria-live="polite" aria-atomic="true"><strong data-ma-count>{len(rows)}</strong> {e(t["count"].format(total=len(rows)))}</p></div>
@@ -158,6 +176,10 @@ def render(locale, rows, t, journeys):
 
 def featured_cards(doc):
     return {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card for card in CARD.findall(doc) if "data-ma-featured-order=" in card}
+
+def showcase_cards(doc, locale):
+    by_id={re.search(r'data-ma-resource-id="([^"]+)"', card).group(1):card for card in CARD.findall(doc)}
+    return {i:by_id[key] for i,key in enumerate(home_showcase_ids(inventory(locale)),1)}
 
 def synchronise_home(site, locale, cards):
     page = site / locale / "index.html"
@@ -197,7 +219,10 @@ def verify(site):
             raise RuntimeError("Guided discovery must precede catalogue: " + locale)
         if parsed.h1 != 1 or len(parsed.ids) != len(set(parsed.ids)):
             raise RuntimeError("Invalid Academy document structure: " + locale)
+        if CARD.findall(doc)!=[render_card(row, rows, t) for row in rows]:
+            raise RuntimeError("Rendered editorial card drift: "+locale)
         for row in rows:
+            if len(row["title"].rstrip(". "))>60:raise RuntimeError("Card title exceeds editorial limit: "+row["id"])
             target = site / row["route"] / "index.html"
             if not target.is_file():
                 raise RuntimeError("Unpublished Academy resource: " + row["route"])
@@ -219,7 +244,7 @@ def verify(site):
         if len(feature) != len(FEATURED): raise RuntimeError("Home featured selection lost")
         home = (site / locale / "index.html").read_text(encoding="utf-8")
         if 'data-ma-home-v2="preview"' in home:
-            for index, card in feature.items():
+            for index, card in showcase_cards(doc, locale).items():
                 if card.replace("<article", f'<article data-ma-v2-card="{index}"', 1) not in home:
                     raise RuntimeError("Home/Academy component drift")
             if e(foundational_route(locale)) not in home:
@@ -247,17 +272,18 @@ def publish(site):
         links = f'<link data-ma-unified-assets="css" rel="stylesheet" href="{BASE}assets/learning-experience/catalog.css?v={revision}"><script data-ma-unified-assets="js" src="{BASE}assets/learning-experience/catalog.js?v={revision}" defer></script>'
         doc = doc.replace("</head>", links + "</head>", 1)
         doc = re.sub(r'<title\b[^>]*>.*?</title>', '<title>' + e(SEO_TITLES[locale]) + '</title>', doc, count=1, flags=re.I | re.S)
-        for attribute, key, value in (("name", "description", t["lead"]),
+        lead=t["lead"].format(total=len(inventory(locale)))
+        for attribute, key, value in (("name", "description", lead),
                                       ("property", "og:title", SEO_TITLES[locale]),
-                                      ("property", "og:description", t["lead"]),
+                                      ("property", "og:description", lead),
                                       ("name", "twitter:title", SEO_TITLES[locale]),
-                                      ("name", "twitter:description", t["lead"])):
+                                      ("name", "twitter:description", lead)):
             pattern = r'<meta\b(?=[^>]*' + attribute + r'=["\']' + re.escape(key) + r'["\'])[^>]*>'
             doc = re.sub(pattern, f'<meta {attribute}="{key}" content="{e(value)}">', doc, flags=re.I)
         doc = inject_discovery(doc, locale, inventory(locale), t)
         # All existing lesson/course URLs and the Academy canonical identity remain stable.
         path.write_text(doc, encoding="utf-8")
-        synchronise_home(site, locale, featured_cards(doc))
+        synchronise_home(site, locale, showcase_cards(doc, locale))
     verify(site)
 
 if __name__ == "__main__":

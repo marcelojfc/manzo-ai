@@ -14,6 +14,8 @@ def main():
                 assert response and response.status == 200
                 expect(page.locator("html")).to_have_attribute("lang", locale)
                 expect(page.locator("h1")).to_have_count(1)
+                levels=page.locator("h1,h2,h3,h4,h5,h6").evaluate_all("(nodes)=>nodes.map(n=>Number(n.tagName.slice(1)))")
+                assert all(b<=a+1 for a,b in zip(levels,levels[1:])),(locale,width,levels)
                 expect(page.locator("[data-ma-reading-module]")).to_have_count(5)
                 expect(page.locator("[data-ma-text-slide]")).to_have_count(15)
                 expect(page.locator(".atl-alert")).to_be_visible()

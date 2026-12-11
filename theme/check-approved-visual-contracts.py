@@ -7,6 +7,7 @@ publishers. Does not impose a new design or rewrite content.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from html import unescape
 from pathlib import Path
 import re
@@ -53,10 +54,16 @@ def inspect(site: Path) -> None:
         check(":focus-visible" in css and "prefers-reduced-motion:reduce" in css,
               "Missing accessible interaction fallback: " + staged)
 
+    # Lock exact artwork and animation assets against the approved production release.
+    visual_hashes={"assets/home-magic-v2.css":"d04744833149ba9dc654bcc33cb476f0fe12c1559def22ca0521a03d386986ca","assets/home-magic-v2.js":"69183d311b9f1501d6a6aec1f65e835e414cc6703f5ad60cad5a7ff4e847455f"}
+    for path,expected in visual_hashes.items():
+        check(hashlib.sha256((site/path).read_bytes()).hexdigest()==expected,"Approved Home asset changed: "+path)
     checked = 0
     for locale, segment in LOCALES.items():
         home = (site / locale / "index.html").read_text(encoding="utf-8")
         academy = (site / locale / segment / "index.html").read_text(encoding="utf-8")
+        artwork=re.findall(r'<svg\b[^>]*data-ma-cognitive-flow="v1"[^>]*>.*?</svg>',home,re.S)
+        check(len(artwork)==1 and hashlib.sha256(artwork[0].encode("utf-8")).hexdigest()=="0aa828fcaf24c8240543dc0be1fdba6f67f547eb827158fcd9fad674fc535de2","Approved Cognitive Flow SVG changed: "+locale)
         check('data-ma-surface="landing"' in home,
               "Missing branded Home surface: " + locale)
         check('data-ma-surface="learning"' in academy,
@@ -68,11 +75,10 @@ def inspect(site: Path) -> None:
         original = ACADEMY_CARD.findall(academy)
         unified = 'data-ma-unified-catalog="v1"' in academy
         if unified:
-            from academy_catalog import inventory
+            from academy_catalog import inventory, home_showcase_ids
             check(len(original) == len(inventory(locale)), "Unified inventory incomplete: " + locale)
-            selected = {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card
-                        for card in original if 'data-ma-featured-order=' in card}
-            original = [selected[number] for number in range(1, 7)]
+            selected = {re.search(r'data-ma-resource-id="([^"]+)"', card).group(1):card for card in original}
+            original = [selected[key] for key in home_showcase_ids(inventory(locale))]
         featured = HOME_CARD.findall(home)
         check(len(original) == len(featured) == 6,
               "Exactly six native Academy cards expected: " + locale)

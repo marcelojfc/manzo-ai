@@ -26,7 +26,7 @@ import importlib.util
 import json
 import shutil
 from urllib.parse import urlsplit
-from academy_catalog import foundational_route, FEATURED, inventory
+from academy_catalog import foundational_route, FEATURED, inventory, home_showcase_ids
 
 ROOT=Path(__file__).resolve().parent
 BASE="/manzo-ai/"
@@ -37,24 +37,24 @@ LOCALES=("it","en","es")
 ACADEMY={"it":"academy","en":"academy","es":"academia"}
 ABOUT={"it":"chi-siamo","en":"about","es":"quienes-somos"}
 PROF={"it":"it/formazione/costruire-in-sicurezza","en":"en/learning/build-safely","es":"es/formacion/construir-con-seguridad"}
-TEACHING_IT="it/formazione/ia-per-la-didattica/inizia"
+TEACHING_IT="it/formazione/ia-per-la-didattica"
 PAGES={
  "it":{
   "title":"Impara a usare l’intelligenza artificiale | MANZO AI",
   "desc":"Impara a usare l’intelligenza artificiale con lezioni gratuite, esercizi e laboratori: prompt, verifica delle risposte e skill. Parti da zero, senza account.",
-  "eyebrow":"MANZO AI / ACADEMY APERTA",
-  "h1":"Impara a usare l’IA, un passo alla volta",
-  "lead":"Nella prima lezione distingui IA, chatbot e automazione. Con un breve esercizio inizi a riconoscere quando verificare un risultato.",
-  "primary":"Inizia la prima lezione",
-  "secondary":"Esplora il catalogo",
+  "eyebrow":"MANZO AI · ACADEMY APERTA E GRATUITA",
+  "h1":"Impara a usare l’IA con metodo, un passo alla volta",
+  "lead":"Dalla prima domanda ai flussi di lavoro controllati: distingui ciò che è vero da ciò che l’IA inventa, senza tecnicismi inutili.",
+  "primary":"Inizia la Lezione 01 (20 min)",
+  "secondary":"Esplora i 25 moduli",
   "magic_alt":"Tre tappe connesse del metodo: la domanda, il metodo e la prova.",
-  "magic_note":"La magia incuriosisce. Il metodo ti rende autonomo.",
-  "pause":"Metti in pausa l’animazione","play":"Riprendi l’animazione",
-  "pause_short":"Pausa","play_short":"Riprendi","lab_label":"Conoscenza e prompt",
+  "magic_note":"La magia incuriosisce, ma spesso sbaglia. Il metodo ti rende autonomo.",
+  "pause":"Ferma lo scorrimento del manifesto","play":"Riprendi lo scorrimento del manifesto",
+  "pause_short":"Ferma scorrimento","play_short":"Riprendi","lab_label":"Conoscenza e prompt",
   "magic_steps":["LA DOMANDA","IL METODO","LA PROVA"],
-  "featured":"Comincia da ciò che vuoi fare",
-  "featured_lead":"Tre punti di partenza. Ogni percorso indica che cosa imparerai e ti porta a un’attività concreta.",
-  "selection":"Esplora una selezione di corsi",
+  "featured":"Scegli il tuo punto di partenza",
+  "featured_lead":"Fai la domanda giusta, applica il metodo, verifica le prove. Tre ingressi, tre risultati concreti.",
+  "selection":"Approfondisci con i corsi verticali",
   "academy":"Esplora tutta l’Academy",
   "kind":["Corso","Modulo","Lezione","Lezione","Lezione","Lezione"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -68,42 +68,42 @@ PAGES={
   ],
   "tags":[["Fonti","Verificabilità"],["Coding","Controllo"],["Modelli","Fondamenti"],["Prompt","Metodo"],["Qualità","Evidenze"],["Processi","Supervisione"]],
   "open":"Apri il percorso",
-  "focus_title":"L’IA cambia i compiti. Il giudizio resta tuo",
+  "focus_title":"L’IA accelera il lavoro. La responsabilità resta tua",
   "focus_intro":"Approfondisci con percorsi pensati per chi insegna e per chi prende decisioni sul lavoro.",
   "teacher":"Porta l’IA in classe senza perdere il controllo",
   "teacher_text":"Progetta attività, verifica i materiali e mantieni centrale la responsabilità educativa.",
   "teacher_note":"Il corso completo è attualmente disponibile in italiano",
-  "teacher_cta":"Esplora AI Teaching Lab",
+  "teacher_cta":"Scopri AI Teaching Lab",
   "professional":"Quando un errore dell’IA costa caro",
   "professional_text":"Dati, sicurezza e supervisione umana: costruisci flussi che puoi controllare.",
   "professional_cta":"Impara a costruire in sicurezza",
   "challenge_eyebrow":"IL PENSIERO CRITICO SI ALLENA",
   "challenge":"Sai distinguere un’intuizione da una prova?",
   "challenge_text":"Metti alla prova le tue certezze. Non serve conoscere tutte le risposte: serve sapere cosa controllare.",
-  "challenge_cta":"Accetta la sfida",
+  "challenge_cta":"Fai il test di pensiero critico",
   "closing":"Un progetto indipendente, costruito sulle fonti",
-  "closing_text":"MANZO AI è curato da Marcelo Javier Fernandez Caballero, sotto il marchio MARCELUS AI LAB.",
+  "closing_text":"MANZO AI è curato da Marcelo Javier Fernandez Caballero, sotto il marchio MARCELUS AI LAB. Laboratorio educativo indipendente, con fonti tracciabili e accesso libero, senza certificazioni accreditate.",
   "about":"Scopri chi siamo",
   "extra":"Altri percorsi da esplorare",
   "extra_lead":"Sono già pubblicati e rimangono disponibili in questa Academy.",
-  "note":"Risorse formative aperte · Senza attestati inventati",
+  "note":"Risorse formative aperte · Nessuna certificazione accreditata",
  },
  "en":{
   "title":"Learn artificial intelligence: free AI lessons | MANZO AI",
   "desc":"Learn AI with free lessons, exercises and practical labs on prompts, source checking and reusable skills. Start with the basics, without an account.",
-  "eyebrow":"MANZO AI / OPEN ACADEMY",
-  "h1":"Learn to use AI, one step at a time",
-  "lead":"In your first lesson, distinguish AI, chatbots and automation. A short exercise helps you recognise when a result needs checking.",
-  "primary":"Start your first lesson",
-  "secondary":"Explore the catalogue",
+  "eyebrow":"MANZO AI · FREE OPEN ACADEMY",
+  "h1":"Learn to use AI with method, one step at a time",
+  "lead":"From your first question to controlled workflows: distinguish what is true from what AI invents, without unnecessary jargon.",
+  "primary":"Start Lesson 01 (20 min)",
+  "secondary":"Explore all 25 resources",
   "magic_alt":"Three connected stages of the method: the question, the method and the evidence.",
-  "magic_note":"Magic sparks curiosity. Method builds independence.",
-  "pause":"Pause the animation","play":"Resume the animation",
-  "pause_short":"Pause","play_short":"Resume","lab_label":"Knowledge & Prompt Lab",
+  "magic_note":"Magic sparks curiosity, but often gets things wrong. Method builds independence.",
+  "pause":"Stop the manifesto animation","play":"Resume the manifesto animation",
+  "pause_short":"Stop motion","play_short":"Resume","lab_label":"Knowledge & Prompt Lab",
   "magic_steps":["THE QUESTION","THE METHOD","THE EVIDENCE"],
-  "featured":"Start with what you want to do",
-  "featured_lead":"Three starting points. Each path explains what you will learn and leads to a practical activity.",
-  "selection":"Explore a selection of courses",
+  "featured":"Choose your starting point",
+  "featured_lead":"Ask the right question, apply the method, check the evidence. Three starting points, three practical outcomes.",
+  "selection":"Go deeper with specialist courses",
   "academy":"Explore the full Academy",
   "kind":["Course","Module","Lesson","Lesson","Lesson","Lesson"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -117,42 +117,42 @@ PAGES={
   ],
   "tags":[["Sources","Evidence"],["Coding","Review"],["Models","Foundations"],["Prompts","Method"],["Quality","Verification"],["Workflows","Oversight"]],
   "open":"Open learning path",
-  "focus_title":"AI changes the work. Judgment stays with you",
+  "focus_title":"AI speeds up work. Responsibility stays with you",
   "focus_intro":"Go deeper with learning paths for educators and working professionals.",
   "teacher":"Bring AI into your classroom without losing control",
   "teacher_text":"Design activities, verify materials and keep educational responsibility human.",
   "teacher_note":"The full AI Teaching Lab is currently available in Italian",
-  "teacher_cta":"Explore the Italian Teaching Lab",
+  "teacher_cta":"Explore AI Teaching Lab in Italian",
   "professional":"When an AI error has real consequences",
   "professional_text":"Protect data, manage operational risk and design workflows with human oversight.",
   "professional_cta":"Learn to build safely",
   "challenge_eyebrow":"CRITICAL THINKING TAKES PRACTICE",
   "challenge":"Can you tell an intuition from evidence?",
   "challenge_text":"Challenge your assumptions. You need not know every answer; you need to know what to check.",
-  "challenge_cta":"Take the challenge",
+  "challenge_cta":"Take the critical thinking test",
   "closing":"An independent project grounded in sources",
-  "closing_text":"MANZO AI is curated by Marcelo Javier Fernandez Caballero under the MARCELUS AI LAB brand.",
+  "closing_text":"MANZO AI is curated by Marcelo Javier Fernandez Caballero under the MARCELUS AI LAB brand. An independent educational lab with traceable sources, open access and no accredited certification.",
   "about":"About this project",
   "extra":"More learning paths",
   "extra_lead":"These published courses remain available through the Academy.",
-  "note":"Open learning resources · No unearned certificates",
+  "note":"Open learning resources · No accredited certification",
  },
  "es":{
   "title":"Aprende inteligencia artificial gratis | MANZO AI",
   "desc":"Aprende inteligencia artificial con lecciones gratuitas, ejercicios y talleres de prompts, verificación y skills. Empieza desde cero, sin cuenta.",
-  "eyebrow":"MANZO AI / ACADEMIA ABIERTA",
-  "h1":"Aprende a usar la IA, paso a paso",
-  "lead":"En tu primera lección distinguirás IA, chatbots y automatización. Un breve ejercicio te ayuda a reconocer cuándo comprobar un resultado.",
-  "primary":"Empieza tu primera lección",
-  "secondary":"Explora el catálogo",
+  "eyebrow":"MANZO AI · ACADEMIA ABIERTA Y GRATUITA",
+  "h1":"Aprende a usar la IA con método, paso a paso",
+  "lead":"Desde tu primera pregunta hasta los flujos de trabajo controlados: distingue lo verdadero de lo que inventa la IA, sin tecnicismos innecesarios.",
+  "primary":"Inicia la Lección 01 (20 min)",
+  "secondary":"Explora los 25 recursos",
   "magic_alt":"Tres etapas conectadas del método: la pregunta, el método y la prueba.",
-  "magic_note":"La magia despierta curiosidad. El método te da autonomía.",
-  "pause":"Pausar la animación","play":"Reanudar la animación",
-  "pause_short":"Pausar","play_short":"Reanudar","lab_label":"Conocimiento y prompts",
+  "magic_note":"La magia despierta curiosidad, pero a menudo se equivoca. El método te da autonomía.",
+  "pause":"Detener la animación del manifiesto","play":"Reanudar la animación del manifiesto",
+  "pause_short":"Detener animación","play_short":"Reanudar","lab_label":"Conocimiento y prompts",
   "magic_steps":["LA PREGUNTA","EL MÉTODO","LA PRUEBA"],
-  "featured":"Empieza por lo que quieres hacer",
-  "featured_lead":"Tres puntos de partida. Cada recorrido explica qué aprenderás y te lleva a una actividad práctica.",
-  "selection":"Explora una selección de cursos",
+  "featured":"Elige tu punto de partida",
+  "featured_lead":"Haz la pregunta adecuada, aplica el método y verifica las pruebas. Tres entradas, tres resultados concretos.",
+  "selection":"Profundiza con cursos especializados",
   "academy":"Explora toda la Academia",
   "kind":["Curso","Módulo","Lección","Lección","Lección","Lección"],
   "codes":["AI / 01","DEV / 02","AI / 03","LAB / 04","QA / 05","OPS / 06"],
@@ -166,83 +166,71 @@ PAGES={
   ],
   "tags":[["Fuentes","Evidencias"],["Código","Revisión"],["Modelos","Fundamentos"],["Prompts","Método"],["Calidad","Comprobación"],["Procesos","Supervisión"]],
   "open":"Abrir itinerario",
-  "focus_title":"La IA cambia el trabajo. El criterio sigue siendo tuyo",
+  "focus_title":"La IA acelera el trabajo. La responsabilidad sigue siendo tuya",
   "focus_intro":"Profundiza con itinerarios para docentes y profesionales.",
   "teacher":"Lleva la IA al aula sin perder el control",
   "teacher_text":"Diseña actividades, verifica materiales y mantén la responsabilidad educativa en manos humanas.",
   "teacher_note":"El curso completo AI Teaching Lab está disponible actualmente en italiano",
-  "teacher_cta":"Explora AI Teaching Lab en italiano",
+  "teacher_cta":"Descubre AI Teaching Lab en italiano",
   "professional":"Cuando un error de IA tiene consecuencias",
   "professional_text":"Datos, seguridad y control humano: diseña procesos que puedas supervisar.",
   "professional_cta":"Aprende a construir con seguridad",
   "challenge_eyebrow":"EL PENSAMIENTO CRÍTICO SE ENTRENA",
   "challenge":"¿Sabes distinguir una intuición de una prueba?",
   "challenge_text":"Pon a prueba tus certezas. No hace falta saber todas las respuestas, sino saber qué comprobar.",
-  "challenge_cta":"Acepta el reto",
+  "challenge_cta":"Haz la prueba de pensamiento crítico",
   "closing":"Un proyecto independiente basado en fuentes",
-  "closing_text":"MANZO AI está coordinado por Marcelo Javier Fernandez Caballero bajo la marca MARCELUS AI LAB.",
+  "closing_text":"MANZO AI está coordinado por Marcelo Javier Fernandez Caballero bajo la marca MARCELUS AI LAB. Laboratorio educativo independiente, con fuentes trazables, acceso libre y sin certificación acreditada.",
   "about":"Quiénes somos",
   "extra":"Más itinerarios disponibles",
   "extra_lead":"Estos cursos publicados siguen disponibles en la Academia.",
-  "note":"Recursos formativos abiertos · Sin certificados inventados",
+  "note":"Recursos formativos abiertos · Sin certificación acreditada",
  },
 }
 
 CARD=re.compile(r'<article\b(?=[^>]*data-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>',re.I|re.S)
 ENTRY={
  "it": {
-  "facts": [
-   "20 min stimati",
-   "Nessun prerequisito",
-   "Gratuita, senza account"
-  ],
+  "facts": ["20 min stimati per iniziare","Zero prerequisiti tecnici","Subito aperta, senza iscrizione"],
   "factsLabel": "La tua prima lezione",
-  "demoKicker": "Una piccola prova · Esempio simulato",
-  "demoTitle": "Quale dettaglio va ancora verificato?",
+  "demoKicker": "PROVA SUBITO · 15 SECONDI (STIMA)",
+  "demoTitle": "Riesci a trovare l’errore nascosto in questa risposta IA?",
   "demoLead": "Confronta l’avviso con la sintesi proposta. Puoi provare subito, senza lasciare questa pagina.",
-  "sourceLabel": "L’avviso originale",
+  "sourceLabel": "Fonte originale (avviso)",
   "source": "Il laboratorio inizia sabato alle 10. La sede verrà comunicata.",
-  "responseLabel": "Una risposta IA simulata",
+  "responseLabel": "Riassunto dell’IA (simulato)",
   "response": "Il laboratorio si terrà sabato alle 10, nella sala A.",
-  "reveal": "Confronta il ragionamento",
-  "feedback": "La sala A non compare nella fonte. Giorno e orario sono indicati; il luogo resta da verificare. Una frase precisa non basta a rendere un’informazione attendibile.",
-  "transfer": "Hai applicato il primo controllo: distinguere ciò che la fonte dice da ciò che una risposta aggiunge."
+  "reveal": "Verifica la tua risposta ↓",
+  "feedback": "La sala A non compare nella fonte: l’IA ha aggiunto un luogo non documentato. Giorno e orario sono indicati; la sede resta da verificare.",
+  "transfer": "Regola n. 1 del metodo: un tono sicuro non è una prova. Controlla sempre ciò che il testo originale non dice."
  },
  "en": {
-  "facts": [
-   "Estimated 20 min",
-   "No prerequisites",
-   "Free, no account needed"
-  ],
+  "facts": ["Estimated 20 min to start","No technical prerequisites","Open now, no registration"],
   "factsLabel": "Your first lesson",
-  "demoKicker": "A short exercise · Simulated example",
-  "demoTitle": "Which detail still needs checking?",
+  "demoKicker": "TRY NOW · 15 SECONDS (ESTIMATE)",
+  "demoTitle": "Can you find the hidden error in this AI answer?",
   "demoLead": "Compare the notice with the proposed summary. Try it now without leaving this page.",
-  "sourceLabel": "The original notice",
+  "sourceLabel": "Original source (notice)",
   "source": "The workshop starts on Saturday at 10. The venue will be announced.",
-  "responseLabel": "A simulated AI response",
+  "responseLabel": "AI summary (simulated)",
   "response": "The workshop will take place on Saturday at 10, in room A.",
-  "reveal": "Compare the reasoning",
-  "feedback": "Room A does not appear in the source. The day and time are given; the venue still needs checking. Precise wording does not make information reliable.",
-  "transfer": "You have applied the first check: distinguish what the source says from what a response adds."
+  "reveal": "Check your answer ↓",
+  "feedback": "Room A does not appear in the source: the AI added an undocumented location. The day and time are given; the venue still needs checking.",
+  "transfer": "Rule 1 of the method: confident wording is not evidence. Always check what the original text does not say."
  },
  "es": {
-  "facts": [
-   "20 min estimados",
-   "Sin requisitos previos",
-   "Gratis, sin cuenta"
-  ],
+  "facts": ["20 min estimados para empezar","Sin requisitos técnicos previos","Acceso inmediato, sin inscripción"],
   "factsLabel": "Tu primera lección",
-  "demoKicker": "Una pequeña prueba · Ejemplo simulado",
-  "demoTitle": "¿Qué detalle falta comprobar?",
+  "demoKicker": "PRUEBA AHORA · 15 SEGUNDOS (ESTIMACIÓN)",
+  "demoTitle": "¿Puedes detectar el error oculto en esta respuesta de IA?",
   "demoLead": "Compara el aviso con el resumen propuesto. Puedes probarlo sin salir de esta página.",
-  "sourceLabel": "El aviso original",
+  "sourceLabel": "Fuente original (aviso)",
   "source": "El taller empieza el sábado a las 10. El lugar se comunicará más adelante.",
-  "responseLabel": "Una respuesta de IA simulada",
+  "responseLabel": "Resumen de IA (simulado)",
   "response": "El taller tendrá lugar el sábado a las 10, en la sala A.",
-  "reveal": "Compara el razonamiento",
-  "feedback": "La sala A no aparece en la fuente. Se indican día y hora; falta comprobar el lugar. Una frase precisa no garantiza información fiable.",
-  "transfer": "Has aplicado el primer control: distinguir lo que dice la fuente de lo que añade una respuesta."
+  "reveal": "Comprueba tu respuesta ↓",
+  "feedback": "La sala A no aparece en la fuente: la IA añadió un lugar no documentado. Se indican día y hora; falta comprobar la sede.",
+  "transfer": "Regla 1 del método: un tono seguro no es una prueba. Comprueba siempre lo que el texto original no dice."
  }
 }
 
@@ -286,9 +274,8 @@ def academy_card_markup(site,loc):
  academy=file_for(site,academy_path(loc)).read_text(encoding="utf-8")
  cards=CARD.findall(academy)
  if 'data-ma-unified-catalog="v1"' in academy:
-  by_order={int(re.search(r'data-ma-featured-order="(\d+)"',card).group(1)):card
-            for card in cards if 'data-ma-featured-order=' in card}
-  cards=[by_order[i] for i in range(1,len(FEATURED)+1)]
+  by_id={re.search(r'data-ma-resource-id="([^"]+)"',card).group(1):card for card in cards}
+  cards=[by_id[key] for key in home_showcase_ids(inventory(loc))]
  if len(cards)!=6:raise RuntimeError(f"{loc}: expected six Academy components; got {len(cards)}")
  seen=set()
  for index,raw in enumerate(cards,1):
@@ -394,9 +381,66 @@ def magic_box(loc):
          +e(d['pause_short'])+'</button></figure>')
 
 HOME_GOALS={
- "it":[("Parto da zero","Capire l’IA e costruire le basi","Cinque lezioni in ordine: IA, modelli, prompt, verifica e workflow","Inizia da M01"),("Voglio applicarla","Leggere e verificare documenti","Confronta tre documenti, trova gli errori e prepara una sintesi con le prove","Apri il nuovo corso"),("Voglio un metodo riutilizzabile","Passare dai prompt alle skill","Distingui richieste, template e procedure; poi costruisci il tuo SKILL.md","Esplora Prompt vs Skill")],
- "en":[("I am starting out","Understand AI and build foundations","Five lessons in order: AI, models, prompts, verification and workflows","Start with M01"),("I want to apply it","Read and verify documents","Compare three documents, find errors and prepare an evidence-based summary","Open the new course"),("I want a reusable method","Move from prompts to skills","Distinguish requests, templates and procedures; then build your own SKILL.md","Explore Prompt vs Skill")],
- "es":[("Empiezo desde cero","Comprender la IA y construir las bases","Cinco lecciones en orden: IA, modelos, prompts, verificación y flujos de trabajo","Empieza por M01"),("Quiero aplicarla","Leer y verificar documentos","Compara tres documentos, encuentra errores y prepara una síntesis con pruebas","Abre el nuevo curso"),("Quiero un método reutilizable","Pasar de prompts a skills","Distingue peticiones, plantillas y procedimientos; después construye tu SKILL.md","Explora Prompt vs Skill")],
+ "it": [
+  [
+   "Parto da zero",
+   "Capire l’IA e costruire le basi",
+   "Cinque lezioni in ordine: IA, modelli, prompt, verifica e workflow",
+   "Parti dalla Lezione 01"
+  ],
+  [
+   "Voglio applicarla",
+   "Leggere e verificare documenti senza farsi ingannare",
+   "Confronta tre documenti, trova gli errori e prepara una sintesi con le prove",
+   "Apri il laboratorio documenti"
+  ],
+  [
+   "Voglio un metodo riutilizzabile",
+   "Passare dai prompt alle skill riutilizzabili",
+   "Costruisci SKILL.md con procedura e test di accettazione: il metodo prima dello strumento.",
+   "Costruisci la tua prima Skill"
+  ]
+ ],
+ "en": [
+  [
+   "I am starting out",
+   "Understand AI and build foundations",
+   "Five lessons in order: AI, models, prompts, verification and workflows",
+   "Start Lesson 01"
+  ],
+  [
+   "I want to apply it",
+   "Read and verify documents without being misled",
+   "Compare three documents, find errors and prepare an evidence-based summary",
+   "Open the document lab"
+  ],
+  [
+   "I want a reusable method",
+   "Move from prompts to reusable skills",
+   "Build SKILL.md with a procedure and acceptance tests: method before tools.",
+   "Build your first skill"
+  ]
+ ],
+ "es": [
+  [
+   "Empiezo desde cero",
+   "Comprender la IA y construir las bases",
+   "Cinco lecciones en orden: IA, modelos, prompts, verificación y flujos de trabajo",
+   "Empieza la Lección 01"
+  ],
+  [
+   "Quiero aplicarla",
+   "Leer y verificar documentos sin dejarte engañar",
+   "Compara tres documentos, encuentra errores y prepara una síntesis con pruebas",
+   "Abre el laboratorio de documentos"
+  ],
+  [
+   "Quiero un método reutilizable",
+   "Pasar de prompts a skills reutilizables",
+   "Construye SKILL.md con procedimiento y pruebas de aceptación: el método antes de la herramienta.",
+   "Crea tu primera skill"
+  ]
+ ]
 }
 
 def goal_cards(loc):
@@ -407,9 +451,9 @@ def goal_cards(loc):
  t=dict(json.loads((ROOT.parent/'product/learning-experience/catalog-ui.json').read_text(encoding='utf-8'))[loc],locale=loc)
  guided={'it':('Percorso guidato','5 lezioni'),'en':('Guided path','5 lessons'),'es':('Itinerario guiado','5 lecciones')}[loc]
  cards=[]
- for i,(key,copy,tone) in enumerate(zip(('intro','document-literacy','prompt-skill'),HOME_GOALS[loc],('teal','blue','violet')),1):
-  _label,title,body,_action=copy
-  presentation=dict(title=title,description=body,tone=tone)
+ for i,(key,copy,tone) in enumerate(zip(('intro','document-literacy','skill-workshop'),HOME_GOALS[loc],('teal','blue','violet')),1):
+  _label,title,body,action=copy
+  presentation=dict(title=title,description=body,tone=tone,cta=action)
   if key=='intro':presentation.update(kind=guided[0],facts=[t['levels']['base'],guided[1]])
   card=catalog.render_card(by_id[key],rows,t,presentation=presentation)
   card=card.replace('<article',f'<article data-ma-home-goal="{i}"',1)
@@ -474,12 +518,12 @@ def render(loc,cards,brain,academy_cards):
  '<h2 id="ma-v2-focus-title">'+e(d["focus_title"])+'</h2><p>'+e(d["focus_intro"])+'</p></div>'
  '<div class="ma-v2-focus-grid">'
  '<a class="ma-v2-focus-card ma-v2-focus-teacher" href="'+e(teacher)+'">'
- '<span class="ma-v2-focus-label">AI TEACHING LAB</span><h3>'+e(d["teacher"])+'</h3>'
+ '<span class="ma-v2-focus-label">'+e({'it':'PER DOCENTI E FORMATORI','en':'FOR TEACHERS AND TRAINERS','es':'PARA DOCENTES Y FORMADORES'}[loc])+'</span><h3>'+e(d["teacher"])+'</h3>'
  '<p>'+e(d["teacher_text"])+'</p>'
  '<small>'+e(d["teacher_note"])+'</small>'
  '<strong>'+e(d["teacher_cta"])+' <span aria-hidden="true">↗</span></strong></a>'
  '<a class="ma-v2-focus-card ma-v2-focus-pro" href="'+e(professional)+'">'
- '<span class="ma-v2-focus-label">AI / GOVERNANCE</span><h3>'+e(d["professional"])+'</h3>'
+ '<span class="ma-v2-focus-label">'+e({'it':'PER TEAM E DECISION MAKER','en':'FOR TEAMS AND DECISION MAKERS','es':'PARA EQUIPOS Y RESPONSABLES'}[loc])+'</span><h3>'+e(d["professional"])+'</h3>'
  '<p>'+e(d["professional_text"])+'</p>'
  '<strong>'+e(d["professional_cta"])+' <span aria-hidden="true">↗</span></strong></a>'
  '</div></section>'

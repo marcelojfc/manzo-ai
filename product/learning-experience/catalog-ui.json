@@ -1,12 +1,12 @@
 {
   "it": {
     "title": "Scegli cosa vuoi imparare",
-    "lead": "Tutti i corsi, le lezioni e i laboratori in un solo catalogo. Cerca una competenza e scegli il livello adatto a te.",
+    "lead": "{total} risorse aperte: lezioni, corsi e laboratori per applicare un metodo, produrre un elaborato e verificare le prove. Nessuna iscrizione richiesta.",
     "first": "È il tuo primo incontro con l’IA?",
     "beginner": "Dalle basi al primo workflow",
     "beginnerLead": "Cinque lezioni in ordine: comprendi l’IA, scopri i modelli, scrivi un prompt, verifica le risposte e progetta un flusso di lavoro.",
     "noPrerequisite": "Nessun prerequisito",
-    "begin": "Inizia da M01",
+    "begin": "Inizia la Lezione 01 (20 min)",
     "seePlan": "Vedi le tappe e i risultati",
     "catalog": "Il catalogo completo",
     "search": "Cerca nel catalogo",
@@ -22,7 +22,7 @@
     "prerequisite": "Modulo consigliato",
     "outcome": "Saprai",
     "italianOnly": "Corso completo in italiano",
-    "disclosure": "Accesso libero. I livelli sono indicazioni editoriali. Le attività aiutano a verificare ciò che sai fare; non rilasciano una certificazione accreditata.",
+    "disclosure": "Accesso libero, senza account per le risorse pubbliche. Livelli e tempi sono indicazioni editoriali, non certificazioni. Le bozze, dove previste, restano nel browser; puoi esportarle. Nessuna certificazione accreditata.",
     "noJs": "Il catalogo completo e tutti i collegamenti sono disponibili anche senza JavaScript. Attivalo per usare ricerca e filtri.",
     "topics": {
       "fundamentals": "Fondamenti",
@@ -59,16 +59,18 @@
       "autonomy": "Workflow e gestione dei rischi",
       "centroni": "Familiarità con progetti digitali"
     },
-    "nativeCount": "{native} di {total} risorse con destinazione nella lingua selezionata"
+    "nativeCount": "{native} di {total} risorse con destinazione nella lingua selezionata",
+    "durationLabel": "Tempo stimato",
+    "durationUnknown": "Tempo non stimato"
   },
   "en": {
     "title": "Choose what you want to learn",
-    "lead": "Every course, lesson and workshop in one catalogue. Search for a skill and choose the level that suits you.",
+    "lead": "{total} open resources: lessons, courses and labs to apply a method, produce an artefact and check evidence. No registration required.",
     "first": "New to AI?",
     "beginner": "From the basics to your first workflow",
     "beginnerLead": "Five lessons in order: understand AI, explore models, write a prompt, check answers and design a workflow.",
     "noPrerequisite": "No prerequisites",
-    "begin": "Start with M01",
+    "begin": "Start Lesson 01 (20 min)",
     "seePlan": "See the steps and learning outcomes",
     "catalog": "The complete catalogue",
     "search": "Search the catalogue",
@@ -84,7 +86,7 @@
     "prerequisite": "Recommended module",
     "outcome": "You will be able to",
     "italianOnly": "Full interactive course in Italian",
-    "disclosure": "Open access. Levels are editorial recommendations. Activities help you assess what you can do; they do not award an accredited qualification.",
+    "disclosure": "Open access, no account for public resources. Levels and times are editorial guidance, not credentials. Drafts, where provided, stay in the browser and can be exported. No accredited certification.",
     "noJs": "The full catalogue and all links are available without JavaScript. Enable it to use search and filters.",
     "topics": {
       "fundamentals": "Foundations",
@@ -123,16 +125,18 @@
     },
     "nativeCount": "{native} of {total} resources link to an English edition",
     "teachingPartial": "AI Teaching Lab: five readings and 15 textual slide adaptations are available in English; interactive activities remain in Italian.",
-    "teachingRead": "Open the English study materials"
+    "teachingRead": "Open the English study materials",
+    "durationLabel": "Estimated time",
+    "durationUnknown": "Time not estimated"
   },
   "es": {
     "title": "Elige qué quieres aprender",
-    "lead": "Todos los cursos, lecciones y talleres en un solo catálogo. Busca una competencia y elige el nivel adecuado para ti.",
+    "lead": "{total} recursos abiertos: lecciones, cursos y talleres para aplicar un método, crear un entregable y verificar las pruebas. Sin inscripción.",
     "first": "¿Es tu primer contacto con la IA?",
     "beginner": "De los fundamentos a tu primer flujo de trabajo",
     "beginnerLead": "Cinco lecciones en orden: comprende la IA, descubre los modelos, escribe un prompt, verifica las respuestas y diseña un flujo de trabajo.",
     "noPrerequisite": "Sin requisitos previos",
-    "begin": "Empieza por M01",
+    "begin": "Inicia la Lección 01 (20 min)",
     "seePlan": "Ver las etapas y los resultados",
     "catalog": "El catálogo completo",
     "search": "Buscar en el catálogo",
@@ -148,7 +152,7 @@
     "prerequisite": "Módulo recomendado",
     "outcome": "Sabrás",
     "italianOnly": "Curso interactivo completo en italiano",
-    "disclosure": "Acceso libre. Los niveles son recomendaciones editoriales. Las actividades ayudan a comprobar lo que sabes hacer; no otorgan una certificación acreditada.",
+    "disclosure": "Acceso libre, sin cuenta para los recursos públicos. Niveles y tiempos son orientaciones editoriales, no acreditaciones. Los borradores, cuando existen, quedan en el navegador y pueden exportarse. Sin certificación acreditada.",
     "noJs": "El catálogo completo y todos los enlaces están disponibles sin JavaScript. Actívalo para usar la búsqueda y los filtros.",
     "topics": {
       "fundamentals": "Fundamentos",
@@ -187,6 +191,8 @@
     },
     "nativeCount": "{native} de {total} recursos enlazan a una edición en español",
     "teachingPartial": "AI Teaching Lab: cinco lecturas y 15 diapositivas en texto están disponibles en español; las actividades interactivas siguen en italiano.",
-    "teachingRead": "Abrir los materiales en español"
+    "teachingRead": "Abrir los materiales en español",
+    "durationLabel": "Tiempo estimado",
+    "durationUnknown": "Tiempo no estimado"
   }
 }

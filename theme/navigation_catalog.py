@@ -1,7 +1,7 @@
 """One public navigation inventory, rendered statically and reused by the mobile drawer."""
 from html import escape
 from urllib.parse import urlsplit
-from academy_catalog import foundational_route
+from academy_catalog import foundational_route, inventory
 
 BASE='/manzo-ai/'
 LABELS={
@@ -10,16 +10,16 @@ LABELS={
  'es':('Todos los contenidos','Inicio','Aprende','Practica','Recursos','El proyecto'),
 }
 ENTRIES=(
- ('academy',2,('AI Academy','AI Academy','AI Academia'),('academy/','academy/','academia/')),
- ('beginner',2,('Inizia dalle basi','Start with the basics','Empieza por lo básico'),None),
- ('glossary',2,('Vocabolario','Glossary','Glosario'),('vocabolario/','glossary/','glosario/')),
- ('skills',3,('Prompt e skill','Prompts and skills','Prompts y skills'),('formazione/prompt-vs-skill/','learning/prompt-vs-skill/','formacion/prompt-vs-skill/')),
- ('technical',3,('Laboratorio tecnico','Technical lab','Laboratorio técnico'),('prompt-mastery/laboratorio-tecnico/','prompt-mastery/technical-lab/','prompt-mastery/laboratorio-tecnico/')),
- ('exercises',3,('Esercizi di base','Foundation exercises','Ejercicios básicos'),('laboratorio/','lab/','laboratorio/')),
- ('critical',3,('Pensiero critico','Critical thinking','Pensamiento crítico'),('pensiero-critico/','critical-thinking/','pensamiento-critico/')),
- ('materials',4,('Materiali didattici','Learning materials','Materiales didácticos'),('risorse/','resources/','recursos/')),
- ('media',4,('Video e slide','Videos and slides','Vídeos y diapositivas'),('video-e-slide/','videos-and-slides/','videos-y-diapositivas/')),
- ('research',4,('Ricerca ACR','ACR research','Investigación ACR'),('ricerca/acr/','research/acr/','investigacion/acr/')),
+ ('academy',2,('Catalogo completo (25)','Full catalogue (25)','Catálogo completo (25)'),('academy/','academy/','academia/')),
+ ('beginner',2,('Parti da zero (5 lezioni)','Start from zero (5 lessons)','Desde cero (5 lecciones)'),None),
+ ('glossary',2,('Glossario essenziale','Essential glossary','Glosario esencial'),('vocabolario/','glossary/','glosario/')),
+ ('skills',3,('Da prompt a Skill','From prompt to skill','De prompt a skill'),('formazione/prompt-vs-skill/','learning/prompt-vs-skill/','formacion/prompt-vs-skill/')),
+ ('technical',3,('Lab Output & JSON','Output & JSON lab','Lab Output y JSON'),('prompt-mastery/laboratorio-tecnico/','prompt-mastery/technical-lab/','prompt-mastery/laboratorio-tecnico/')),
+ ('exercises',3,('Palestra prompt','Prompt practice','Práctica de prompts'),('laboratorio/','lab/','laboratorio/')),
+ ('critical',3,('Allenamento anti-errore','Error-checking practice','Práctica contra errores'),('pensiero-critico/','critical-thinking/','pensamiento-critico/')),
+ ('materials',4,('Kit e schede scaricabili','Downloadable kits and sheets','Kits y fichas descargables'),('risorse/','resources/','recursos/')),
+ ('media',4,('Slide e video','Slides and videos','Diapositivas y vídeos'),('video-e-slide/','videos-and-slides/','videos-y-diapositivas/')),
+ ('research',4,('Ricerca ACR (Analisi critica)','ACR research (critical analysis)','Investigación ACR (análisis crítico)'),('ricerca/acr/','research/acr/','investigacion/acr/')),
  ('method',5,('Metodo editoriale','Editorial method','Método editorial'),('metodo/','method/','metodo/')),
  ('sources',5,('Fonti','Sources','Fuentes'),('fonti/','sources/','fuentes/')),
  ('about',5,('Chi siamo','About us','Quiénes somos'),('chi-siamo/','about/','quienes-somos/')),
@@ -44,7 +44,7 @@ ICONS={
 def entries(locale):
  i=('it','en','es').index(locale)
  return [dict(id='home',group=1,label=LABELS[locale][1],href=BASE+locale+'/')]+[
-  dict(id=key,group=group,label=labels[i],href=foundational_route(locale) if routes is None else BASE+locale+'/'+routes[i])
+  dict(id=key,group=group,label=labels[i].replace('(25)',f'({len(inventory(locale))})') if key=='academy' else labels[i],href=foundational_route(locale) if routes is None else BASE+locale+'/'+routes[i])
   for key,group,labels,routes in ENTRIES]
 
 def current_entry(locale,path):

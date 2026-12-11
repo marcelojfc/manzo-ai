@@ -24,7 +24,7 @@ ROUTES = {"it":"academy", "en":"academy", "es":"academia"}
 COPY = {
  "it": {
   "eyebrow":"MANZO AI / PERCORSI GUIDATI",
-  "title":"Non sai da dove iniziare?",
+  "title":"Inizia da un percorso guidato",
   "subtitle":"Scegli un obiettivo e segui una sequenza ragionata di lezioni già disponibili. Nessuna iscrizione e nessun avanzamento fittizio",
   "tabs":["Capire l’AI","Verificare le risposte","AI e sviluppo"],
   "goals":[
@@ -41,7 +41,7 @@ COPY = {
  },
  "en": {
   "eyebrow":"MANZO AI / GUIDED LEARNING",
-  "title":"Not sure where to begin?",
+  "title":"Start with a guided learning path",
   "subtitle":"Choose an outcome and follow an evidence-based sequence of lessons already available. No enrollment or fictional progress",
   "tabs":["Understand AI","Verify answers","AI and coding"],
   "goals":[
@@ -58,7 +58,7 @@ COPY = {
  },
  "es": {
   "eyebrow":"MANZO AI / ITINERARIOS GUIADOS",
-  "title":"¿No sabes por dónde empezar?",
+  "title":"Empieza con un itinerario guiado",
   "subtitle":"Elige un objetivo y sigue una secuencia razonada de clases ya publicadas. Sin inscripción ni progreso ficticio",
   "tabs":["Comprender la IA","Verificar respuestas","IA y desarrollo"],
   "goals":[

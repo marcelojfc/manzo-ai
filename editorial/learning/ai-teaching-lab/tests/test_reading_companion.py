@@ -18,11 +18,13 @@ class Page(HTMLParser):
         self.hrefs = []
         self.alternates = {}
         self.h1 = 0
+        self.headings = []
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if "id" in a: self.ids.append(a["id"])
         if tag == "h1": self.h1 += 1
+        if tag in ("h1","h2","h3","h4","h5","h6"): self.headings.append(int(tag[1]))
         if tag == "a": self.hrefs.append(a.get("href", ""))
         if tag == "link" and a.get("rel") == "alternate": self.alternates[a["hreflang"]] = a["href"]
 
@@ -33,6 +35,7 @@ class CompanionTests(unittest.TestCase):
                 html = COMPANION.render(locale)
                 page = Page(html)
                 self.assertEqual(page.h1, 1)
+                self.assertTrue(all(b<=a+1 for a,b in zip(page.headings,page.headings[1:])),page.headings)
                 self.assertEqual(len(page.ids), len(set(page.ids)))
                 self.assertEqual(html.count("data-ma-reading-module="), 5)
                 self.assertEqual(html.count("data-ma-text-slide="), 15)
@@ -44,6 +47,12 @@ class CompanionTests(unittest.TestCase):
                 self.assertIn(COMPANION.e(COMPANION.COPY[locale]["notice"]), html)
                 self.assertNotIn('"@type": "Course"', html)
                 self.assertNotIn('"timeRequired":', html)
+
+    def test_heading_normalization_preserves_text_and_later_hierarchy(self):
+        raw='<p>Intro</p><h4>Study independently</h4><h4>Method</h4><h3>Reading</h3><h4>Part 1</h4>'
+        expected='<p>Intro</p><h3>Study independently</h3><h3>Method</h3><h3>Reading</h3><h4>Part 1</h4>'
+        self.assertEqual(COMPANION.normalize_intro_headings(raw),expected)
+        self.assertEqual(COMPANION.normalize_intro_headings(expected),expected)
 
     def test_source_hashes_and_idempotent_build(self):
         with tempfile.TemporaryDirectory() as tmp:
