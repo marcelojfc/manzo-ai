@@ -847,6 +847,8 @@ jobs:
           python3 theme/publish-pa03-legacy-pedagogy.py --site _site --verify-only
           python3 theme/publish-pa03-governance-pedagogy.py --site _site
           python3 theme/publish-pa03-governance-pedagogy.py --site _site --verify-only
+          python3 theme/publish-pa03-teaching-pedagogy.py --site _site
+          python3 theme/publish-pa03-teaching-pedagogy.py --site _site --verify-only
           python3 theme/finalize-search-index.py --site _site
           python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/check-pedagogical-structure.py --site _site --report /tmp/manzo-pedagogy.json

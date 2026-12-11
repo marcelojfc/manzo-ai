@@ -92,7 +92,9 @@ def audit(site,output):
         route=teaching["route"]+f"/modulo-{n:02}"
         page,hash_=read(site,route)
         if page.lang!="it":raise RuntimeError("Teaching module language drift "+route)
-        supporting.append({"id":"teaching","route":route,"native_locale":"it","sha256":hash_,"scope":"PA02_MODULE_NOT_STANDARDIZED","headings":page.headings})
+        migrated=RES["teaching"]["stage"]=="PA03_STRUCTURAL_PASS"
+        if migrated and tuple(page.blocks)!=BLOCKS:raise RuntimeError("Teaching module six-block drift "+route)
+        supporting.append({"id":"teaching","route":route,"native_locale":"it","sha256":hash_,"scope":"PA03_NATIVE_MODULE" if migrated else "PA02_MODULE_NOT_STANDARDIZED","headings":page.headings,"pedagogy_blocks":page.blocks})
     if len(target_records)!=75 or len(unique)!=73 or len(supporting)!=17 or len(companion_records)!=2:raise RuntimeError("PA02 target counts drift")
     report={"baseline":MODEL["baseline"],"scope":MODEL["scope"],"profiles":dict(profiles),"catalogue_cards":target_records,"native_targets":list(unique.values()),"supporting_units":supporting,"partial_companions":companion_records,"resources":RES}
     output.mkdir(parents=True,exist_ok=True)

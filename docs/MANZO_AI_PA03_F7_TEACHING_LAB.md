@@ -1,0 +1,3 @@
+# PA03 F7 — AI Teaching Lab
+
+Native Italian course: six ordered pedagogical blocks on the hub and five module pages. The static map uses the original five outcomes and artifacts; existing interactive activities, ten labs, five cruciverba, glossario, slides and multimedia tools remain unchanged. The final project exposes the existing proposed 100-point rubric, 75-point threshold and critical exclusions, with human review and no automated grades or certificates. Twenty hours remain an unvalidated design estimate. EN/ES reading companions are not full localized courses and are not counted as such. No changes to public deployment, storage, assessment engine or existing routes.

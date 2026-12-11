@@ -822,7 +822,7 @@
       "method": "Percorso IT con letture, quiz, scenari, cruciverba, glossario e studio multimediale.",
       "artifact": "Risorsa didattica utilizzabile e prove della qualità.",
       "assessment": "Valutazioni e laboratori per modulo, output Studio; EN/ES solo letture e slide testuali.",
-      "gap": "Mappare cinque moduli e strumenti con grammatica B, non forzare quattro unità; tradurre i dieci JSON mancanti e le interazioni; non presentare companion come corso integrale.",
+      "gap": "Struttura nativa italiana implementata: hub e cinque moduli. Localizzazione completa EN/ES ancora da sviluppare; i companion restano parziali.",
       "publisher": "theme/publish-ai-teaching-lab.py",
       "anchors": {
         "sequence": [
@@ -839,13 +839,14 @@
           "atl-final-glossary"
         ]
       },
-      "limitations": "20 ore del corso IT; EN/ES materiali complementari, nessuna parità integrale",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "limitations": "20 ore progettate, non validate; revisione umana e rubrica proposta; EN/ES solo letture e slide testuali, nessuna parità integrale",
+      "stage": "PA03_STRUCTURAL_PASS",
       "companions": {
         "en": "en/learning/ai-teaching-lab-reading",
         "es": "es/formacion/ai-teaching-lab-lecturas"
       },
-      "localized_publisher": "theme/teaching_reading_companion.py"
+      "localized_publisher": "theme/teaching_reading_companion.py",
+      "implementation": "theme/publish-pa03-teaching-pedagogy.py"
     },
     "document-literacy": {
       "profile": "A",
