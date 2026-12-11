@@ -652,6 +652,7 @@ jobs:
           python3 theme/finalize-search-index.py --site _site
           python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/check-pedagogical-structure.py --site _site --report /tmp/manzo-pedagogy.json
+          python3 theme/audit-pedagogy-content-map.py --site _site --output /tmp/manzo-pedagogy-map
           python3 theme/site-integrity-audit.py --site _site
 
       - name: Upload canonical discovery evidence
@@ -661,6 +662,7 @@ jobs:
           path: |
             /tmp/manzo-search-discovery.json
             /tmp/manzo-pedagogy.json
+            /tmp/manzo-pedagogy-map/
           retention-days: 7
       - name: Candidate Academy browser regression (no deploy)
         run: |
