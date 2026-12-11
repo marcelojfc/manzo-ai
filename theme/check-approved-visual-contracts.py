@@ -109,9 +109,13 @@ def inspect(site: Path) -> None:
               len(set(positions)) == len(positions),
               "Academy catalog/paths/specialist order changed: " + locale)
 
+        if unified:
+            check(academy.index('data-ma-journeys="v1"') < academy.index('id="ma-catalog-grid-heading"'),
+                  "Guided orientation must precede full inventory: " + locale)
+
     print("PASS Sprint 2 visual contract: 3 Home + 3 Academy, "
           f"{checked} canonical card instances, original CSS parity, "
-          "keyboard focus, reduced motion, editorial punctuation and catalog-first UX")
+          "keyboard focus, reduced motion, editorial punctuation and guided discovery UX")
 
 
 if __name__ == "__main__":

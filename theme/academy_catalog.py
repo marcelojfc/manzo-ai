@@ -14,6 +14,36 @@ HUBS = {"it": "it/academy", "en": "en/academy", "es": "es/academia"}
 FOUNDATIONS = ("intro", "model", "prompt", "checking", "workflow")
 FEATURED = ("hallucinations", "coding", "model", "prompt", "checking", "workflow")
 
+# Primary editorial classification, not a mandatory linear syllabus.
+PATHS = {
+    "foundations": ("intro", "model", "prompt", "checking", "workflow", "society", "prompt-primer"),
+    "verification": ("hallucinations", "numbers-charts", "document-literacy", "reliability", "augmented",
+                     "human-intelligence-lab", "build-safely", "autonomy", "compliance"),
+    "development": ("coding", "credits-formats", "project-context", "prompt-skill", "skill-workshop",
+                    "technical-prompts", "centroni", "teaching", "enterprise-nervous-system"),
+}
+GUIDED = (
+    FOUNDATIONS,
+    ("intro", "model", "prompt", "checking", "hallucinations"),
+    ("intro", "model", "prompt", "checking", "hallucinations", "coding"),
+)
+PATH_BY_ID = {key: path for path, keys in PATHS.items() for key in keys}
+if len(PATH_BY_ID) != sum(map(len, PATHS.values())):
+    raise ValueError("Resource assigned to multiple primary paths")
+
+def validate_guided(rows):
+    by_id = {row["id"]: row for row in rows}
+    for sequence in GUIDED:
+        seen = set()
+        for key in sequence:
+            if key in seen or key not in by_id:
+                raise ValueError("Invalid guided resource: " + key)
+            required = by_id[key]["prerequisite"]
+            if required and required not in seen:
+                raise ValueError("Guided prerequisite missing: " + key + " -> " + required)
+            seen.add(key)
+
+
 def tr(it, en, es):
     return dict(zip(LOCALES, (it, en, es)))
 
@@ -101,7 +131,7 @@ EXTRAS = [
        tr("E se domani l’IA sparisse?", "What if AI disappeared tomorrow?", "¿Y si mañana desapareciera la IA?"),
        tr("Distinguere prestazione assistita, apprendimento e autonomia", "Distinguish assisted performance, learning and autonomy", "Distinguir rendimiento asistido, aprendizaje y autonomía"), "augmented"),
  extra("teaching", "course", "intermediate", "teaching",
-       tr("it/formazione/ia-per-la-didattica/inizia", "it/formazione/ia-per-la-didattica/inizia", "it/formazione/ia-per-la-didattica/inizia"),
+       tr("it/formazione/ia-per-la-didattica", "it/formazione/ia-per-la-didattica", "it/formazione/ia-per-la-didattica"),
        tr("AI Teaching Lab", "AI Teaching Lab", "AI Teaching Lab"),
        tr("Progettare una risorsa didattica con obiettivo e verifica", "Design a teaching resource with a learning goal and assessment", "Diseñar un recurso didáctico con objetivo y evaluación"), "checking"),
 ]
@@ -142,6 +172,9 @@ def inventory(locale, *, include_enterprise=None):
         rows.insert(len(FOUNDATIONS),entry)
     if len({r["id"] for r in rows}) != len(rows) or len({r["route"] for r in rows}) != len(rows):
         raise ValueError("Duplicated Academy resource")
+    for row in rows:
+        row["path"] = PATH_BY_ID[row["id"]]
+    validate_guided(rows)
     return rows
 
 def foundational_route(locale):

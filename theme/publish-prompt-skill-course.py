@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import pa03_prompt as pa_prompt
 from prompt_skill_visuals import decorate_reading, family_map
 
 try:
@@ -159,7 +160,7 @@ def build_page(site):
 <nav aria-label="Navigazione del corso"><a href="{BASE}it/academy/">Academy</a><a href="#indice-letture">Letture</a><a href="#laboratorio">Laboratorio</a><a href="#verifica">Verifica</a></nav>
 </div></header>
 <main id="ps-main">
-<section class="ps-hero"><div class="ps-shell">
+<section class="ps-hero" data-ma-pedagogy-block="orientation"><div class="ps-shell">
 <span class="ps-eyebrow">MANZO AI / ACADEMY · CORSO COMPLETO</span>
 <p class="ps-context">Dal prompt alla skill, dall'istruzione al ragionamento</p>
 <h1>Prompt <span class="ps-vs">vs</span> Skill</h1>
@@ -167,12 +168,13 @@ def build_page(site):
 <div class="ps-hero-bottom"><span>Per studenti, professionisti, freelance e persone curiose</span><span>6 letture approfondite</span><span>Laboratorio + cruciverba + quiz</span></div>
 <a class="ps-main-cta" href="#indice-letture">Inizia il corso <span aria-hidden="true">↘</span></a>
 </div></section>
+{pa_prompt.prompt_intro("it")}
 <section class="ps-shell ps-intro" aria-label="Presentazione del corso">
 <div><p class="ps-overline">IL PERCORSO</p><h2>Non imparare soltanto a chiedere<br>Impara a progettare il lavoro</h2></div>
 <div><p>Partiamo da una studentessa universitaria e seguiamo le sue decisioni: dalla prima richiesta generica alla costruzione di un metodo affidabile. Le storie sono esempi didattici; le definizioni tecniche sono documentate con fonti primarie.</p>
 <p>Ogni parte del corso è una <strong>lettura di approfondimento</strong>, non un capitolo numerato. Apri una lettura alla volta, sperimenta e torna all'indice quando desideri. Il percorso è gratuito, senza iscrizione e senza progressi salvati sul server.</p></div>
 </section>
-<section class="ps-shell ps-guide" id="indice-letture"><div class="ps-section-heading"><div><p class="ps-overline">CONTENUTI DEL CORSO</p><h2>Le letture di approfondimento</h2></div><p>Sei percorsi narrativi, dal primo prompt al metodo applicato nella vita quotidiana</p></div>
+<section class="ps-shell ps-guide" id="indice-letture" data-ma-pedagogy-block="sequence"><div class="ps-section-heading"><div><p class="ps-overline">CONTENUTI DEL CORSO</p><h2>Le letture di approfondimento</h2></div><p>Sei percorsi narrativi, dal primo prompt al metodo applicato nella vita quotidiana</p></div>
 <div class="ps-toc">{"".join(toc)}</div>
 <nav class="ps-viz-jumps" aria-label="Apri le mappe visive">
 <strong>Mappe visive del corso</strong>
@@ -185,7 +187,7 @@ def build_page(site):
 </section>
 <div class="ps-shell ps-readings">{"".join(blocks)}</div>
 {family_map()}
-<section class="ps-shell ps-lab" id="laboratorio">
+<section class="ps-shell ps-lab" id="laboratorio" data-ma-pedagogy-block="practice">
 <p class="ps-overline">LABORATORIO DI PROGETTAZIONE</p><h2>Un problema, tre architetture</h2>
 <p>Giulia ripete il ripasso ogni settimana. Confronta un prompt scritto una volta, un prompt template e una skill Agent Skills. La tua sfida non è costruire la soluzione più complessa, ma giustificare quando un metodo riutilizzabile produce un vantaggio concreto.</p>
 <div class="ps-step-grid"><article><span>FASE A</span><h3>Prompt strutturato</h3><p>Definisci obiettivo, materiali, compito, vincoli, output e verifica per un singolo incarico.</p></article>
@@ -193,6 +195,7 @@ def build_page(site):
 <article><span>FASE C</span><h3>Skill documentata</h3><p>Se il contesto lo giustifica, descrivi attivazione, procedura, input necessari, eccezioni, controllo e casi di test.</p></article></div>
 <details class="ps-practice"><summary>Apri la consegna pratica e il criterio di valutazione <span>+</span></summary><div><p><strong>Consegna.</strong> Usa un incarico reale ma non sensibile: organizzare una scheda di studio, preparare un breve report o sintetizzare un dossier. Scrivi tre versioni equivalenti, poi confronta numero di passaggi manuali, errori, facilità di aggiornamento e tempo di verifica.</p><p><strong>Criterio.</strong> La skill è giustificata solo se il metodo ricorre, ha istruzioni stabili e l'ambiente è compatibile. Se il template è più semplice e offre risultati equivalenti, puoi sceglierlo.</p><p><strong>Test.</strong> Prova con dati completi, incompleti e con una richiesta non pertinente. Registra che cosa succede anziché limitarti a un'impressione.</p></div></details>
 </section>
+{pa_prompt.decision("it")}
 <section class="ps-shell ps-cross" id="cruciverba">
 <div class="ps-section-heading"><div><p class="ps-overline">ESERCIZIO INTERATTIVO</p><h2>Cruciverba del lessico IA</h2></div><p>Otto termini da riconoscere. Le definizioni riprendono le parole incontrate nelle letture</p></div>
 <div class="ps-cross-layout"><div>{board}<div class="ps-cross-actions"><button id="ps-check-cross" type="button">Controlla le risposte</button><button id="ps-clear-cross" type="button" class="ps-outline">Ricomincia</button></div><p id="ps-cross-result" role="status" aria-live="polite">Scrivi una lettera per casella</p></div><div><h3>Definizioni</h3>{clues}</div></div>
@@ -204,9 +207,10 @@ def build_page(site):
 <script type="application/json" id="ps-quiz-data">{quiz_json}</script>
 </section>
 <section class="ps-shell ps-outro"><p class="ps-overline">RIFLESSIONE CONCLUSIVA</p><h2>E se domani l'IA si spegnesse?</h2><p>Il valore di questo percorso non è possedere il prompt più lungo o la skill più complessa. È riuscire a riconoscere un problema, distinguere dati e ipotesi, progettare un metodo, verificare gli errori e modificare le decisioni quando la realtà cambia.</p><a href="#lettura-6" data-open-reading="lettura-6">Rileggi la riflessione sulla famiglia <span aria-hidden="true">↗</span></a></section>
+{pa_prompt.prompt_closure("it")}
 </main>
 <footer class="ps-footer"><div class="ps-shell"><p><strong>MANZO AI</strong> · Corso divulgativo indipendente · 19 novembre 2026</p><p>Testi con riferimenti documentali nelle letture · Nessuna certificazione accreditata · Esercizi svolti localmente nel browser, senza invio di risposte al server</p><a href="{BASE}it/academy/">Torna all'Academy</a></div></footer>
-<script src="{BASE}assets/prompt-vs-skill.js" defer></script></body></html>"""
+<script src="{BASE}assets/prompt-vs-skill.js" defer></script><script src="{BASE}assets/pa03-evidence.js" defer></script></body></html>"""
     path.write_text(page,encoding="utf-8")
     return path
 

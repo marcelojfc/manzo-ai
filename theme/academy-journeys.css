@@ -247,7 +247,9 @@ body .ma-journey-continuation p,
  body.ma-print-journey-mode #shell,
  body.ma-print-journey-mode #shell .page,
  body.ma-print-journey-mode main{width:100%!important;max-width:none!important;display:block!important;margin:0!important;padding:0!important}
- body.ma-print-journey-mode main > :not(.ma-learning-journey){display:none!important}
+ body.ma-print-journey-mode main > :not(.ma-learning-journey):not([data-ma-unified-catalog]){display:none!important}
+ body.ma-print-journey-mode [data-ma-unified-catalog] > :not(.ma-catalog-body),
+ body.ma-print-journey-mode [data-ma-unified-catalog] .ma-catalog-body > :not(.ma-learning-journey){display:none!important}
  .ma-learning-journey{margin:10mm auto;border:0;box-shadow:none;background:white}
  .ma-journey-choices,.ma-journey-print{display:none!important}
  .ma-journey-panel[hidden]{display:none!important}

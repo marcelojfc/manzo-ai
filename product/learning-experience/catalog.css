@@ -110,3 +110,6 @@ body[data-ma-surface] [data-ma-unified-catalog="v1"] .ma-unified-controls :is(in
  [data-ma-unified-catalog="v1"] .ma-catalog-hero:before,
  [data-ma-unified-catalog="v1"] .ma-catalog-hero:after{display:none}
 }
+
+/* IA03: reset only when filters are active. */
+[data-ma-unified-catalog] [data-ma-clear][hidden]{display:none!important}

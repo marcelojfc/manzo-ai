@@ -90,3 +90,6 @@ body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#f1f6
 body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow figcaption{color:#13243f!important}
 body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow li{color:#26476a!important}
 @media print{body[data-ma-surface][data-foundation-course] .fd-hero .dc-flow{background:#fff!important}}
+
+/* PA03 F1: section grouping within the preserved original reading content. */
+body[data-foundation-course] .fd-pedagogy-group{margin-block:24px;min-width:0}body[data-foundation-course] .fd-phase-title{font-size:clamp(1.15rem,2vw,1.55rem);color:var(--dc-ink,#13243f);margin:0 0 16px}body[data-foundation-course] .fd-pedagogy-group .dc-note{overflow-wrap:anywhere}body[data-foundation-course] .fd-pedagogy-group .fd-editorial{margin-bottom:16px}

@@ -38,6 +38,20 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertNotIn(b'lastmod',b''.join(maps.values()))
         self.assertIn(base.encode(),maps['sitemap-common.xml'])
 
+    def test_schema_fallback_is_truthful_and_idempotent(self):
+        html='<html lang="en"><head><title>Real title</title><meta name="description" content="Real description"></head></html>'
+        url=search.BASE+'en/about/'
+        result=search.ensure_schema(html,url,'en')
+        schema=search.schema_payloads(result)[0]
+        self.assertEqual(schema['@type'],'AboutPage')
+        self.assertEqual(schema['url'],url)
+        self.assertEqual(schema['name'],'Real title')
+        self.assertNotIn('timeRequired',schema)
+        self.assertEqual(result,search.ensure_schema(result,url,'en'))
+    def test_schema_parser_rejects_bad_json(self):
+        with self.assertRaisesRegex(RuntimeError,'Invalid JSON-LD'):
+            search.schema_payloads('<script type="application/ld+json">{bad}</script>')
+
     def test_sitemaps_reject_one_way_alternates(self):
         base=search.BASE
         it=search.Page('<link rel="alternate" hreflang="es" href="'+base+'es/">')

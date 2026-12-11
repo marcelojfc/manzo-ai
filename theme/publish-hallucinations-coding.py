@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import pa03_evidence as pa
 
 ROOT=Path(__file__).resolve().parent.parent
 SRC=ROOT/'editorial'/'learning'/'hallucinations'
@@ -79,7 +80,7 @@ def html_page(loc,d):
   <link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
   <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/course.css">
   <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/coding.css?v={CSS_REV}">
-  <script src="{BASE}assets/learning/hallucinations/coding.js" defer></script>
+  <script src="{BASE}assets/learning/hallucinations/coding.js" defer></script><script defer src="{BASE}assets/pa03-evidence.js"></script>
   <script type="application/ld+json">{safe_json(schema)}</script>
   </head><body class="hx-page hc-page" data-hc-module="v1">
   <a class="hx-skip" href="#hc-main">Skip to content / Vai al contenuto</a>
@@ -91,17 +92,17 @@ def html_page(loc,d):
   <a class="hx-navlink" href="#hc-gate">{e(h['gate'])}</a>
   <a class="hx-navlink" href="#hc-sources">{e(h['sources'])}</a>
   <span class="hx-langs">{langs}</span></nav></div></header>
-  <main id="hc-main"><section class="hc-hero"><div class="hc-content">
+  <main id="hc-main"><section class="hc-hero" data-ma-pedagogy-block="orientation"><div class="hc-content">
   <p class="hx-kicker">{e(d['eyebrow'])}</p><h1>{e(d['title'])}</h1>
   <p class="hc-hero-lead">{e(d['lead'])}</p><p class="hc-thesis">{e(d['thesis'])}</p>
   <div class="hc-utility"><a class="hx-btn hx-btn-primary" href="#hc-lesson">{e(h['program'])} ↗</a>
   <a class="hx-btn" href="{e(parent)}">{e(h['home'])} ↗</a></div>
   <div class="hc-pills"><span>{e(h['time'])}</span><span>4 CASE STUDIES</span><span>4 REVIEW DECISIONS</span></div>
-  </div></section><div class="hc-body" id="hc-lesson"><div class="hc-content">''']
+  </div></section>{pa.intro(loc,"coding",d["cases"])}<div class="hc-body" id="hc-lesson" data-ma-pedagogy-block="sequence"><div class="hc-content">''']
  for ch in d['chapters']:
   parts.append(f'''<section class="hc-section" id="hc-section-{e(ch['id'])}">
   <aside class="hc-side"><p class="hc-id">{e(ch['id'])}</p><p class="hc-eyebrow">{e(d['eyebrow'])}</p></aside>
-  <article class="hc-prose"><h2>{e(ch['title'])}</h2><p class="hc-deck">{e(ch['deck'])}</p>''')
+  <article class="hc-prose"><h2>{e(ch['title'])}</h2><p class="hc-deck">{e(ch['deck'])}</p>{pa.output(loc,"coding",int(ch["id"]),d["cases"])}''')
   parts.extend('<p>'+e(p)+'</p>' for p in ch['paragraphs'])
   if 'points' in ch:
    parts.append('<div class="hc-taxonomy">')
@@ -130,7 +131,7 @@ def html_page(loc,d):
     parts.append(f'''<label class="hc-gate"><input type="checkbox" data-hc-gate="1">
       <span><b>{e(title)}</b><em>{e(desc)}</em></span></label>''')
    parts.append('<div class="hc-gate-status" data-hc-gate-status aria-live="polite"></div></div></section>')
- parts.append(f'''</div></div><section class="hc-lab" id="hc-lab"><div class="hc-content">
+ parts.append(f'''</div></div><section class="hc-lab" id="hc-lab" data-ma-pedagogy-block="practice"><div class="hc-content">
  <div class="hx-headline"><p class="hx-kicker">{e(h['cases'])}</p><h2>{e(h['quizLabel'])}</h2>
  <p>{e(h['quizLead'])}</p></div><div class="hc-card-grid">''')
  for i,case in enumerate(d['cases'],1):
@@ -143,7 +144,7 @@ def html_page(loc,d):
   <span class="hc-help" data-hc-help>{e(h['min'])}</span>
   <div class="hc-answer" data-hc-solution hidden>{e(case['solution'])}</div></article>''')
  parts.append(f'''</div></div></section>
- <section class="hc-assessment" id="hc-quiz"><div class="hc-content">
+ {pa.closure(loc,"coding",d["cases"],d["title"])}<section class="hc-assessment" id="hc-quiz"><div class="hc-content">
  <div class="hx-headline"><p class="hx-kicker">{e(h['quizLabel'])}</p>
  <h2>{e(h['quizLabel'])}</h2><p>{e(h['quizLead'])}</p></div>
  <div class="hc-quiz-shell"><div class="hc-quiz-meter" aria-hidden="true"><span data-hc-bar></span></div>
@@ -193,6 +194,7 @@ def publish(site,verify_only=False):
  assets=site/'assets'/'learning'/'hallucinations'
  data={loc:validate(json.loads((SRC/f'coding-{loc}.json').read_text(encoding='utf-8')),loc) for loc in ROUTES}
  if not verify_only:
+  pa.publish_asset(site)
   assets.mkdir(parents=True,exist_ok=True)
   for name in ('coding.css','coding.js'):shutil.copyfile(SRC/name,assets/name)
   for loc,d in data.items():

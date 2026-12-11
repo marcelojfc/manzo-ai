@@ -20,20 +20,24 @@ def test(page,lang,route,width):
    .filter(el=>el.matches('.ma-academy-catalog,.ma-learning-journey,.atl-academy-feature'))
    .map(el=>el.classList.contains('ma-academy-catalog')?'catalog':
      el.classList.contains('ma-learning-journey')?'journeys':'teaching')""")
- assert order==["catalog","journeys","teaching"],(lang,width,"Academy content order",order)
+ unified=page.locator("[data-ma-unified-catalog]").count()==1
+ if unified:
+  assert section.evaluate('el=>Boolean(el.compareDocumentPosition(document.getElementById("ma-catalog-grid-heading")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+ else:
+  assert order==["catalog","journeys","teaching"],(lang,width,"Academy content order",order)
  assert section.locator("h2").count()==1
  assert not section.locator("h2").inner_text().strip().endswith(".")
  options=section.locator("[data-ma-journey-choice]")
  panels=section.locator("[data-ma-journey-panel]")
  assert options.count()==3 and panels.count()==3
- assert page.locator("[data-ma-course-card='1']").count()==6, "Original catalog changed"
+ assert page.locator("[data-ma-course-card='1']").count()==(25 if unified else 6), "Original catalog changed"
  for i in range(3):
   options.nth(i).click()
   assert options.nth(i).get_attribute("aria-pressed")=="true"
   assert panels.nth(i).is_visible()
   assert sum(panel.is_visible() for panel in panels.all())==1
   links=panels.nth(i).locator("ol a.ma-journey-step-title")
-  assert links.count()==(5 if i==0 else 3)
+  assert links.count()==(5,5,6)[i]
   for link in links.all():
    url=link.get_attribute("href")
    assert url and url.startswith(f"/manzo-ai/{lang}/")

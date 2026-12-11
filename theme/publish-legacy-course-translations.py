@@ -59,7 +59,16 @@ def read_source(kind,loc):
     if len(toolkit)<650:raise RuntimeError(f"{kind}/{loc}: incomplete toolkit")
     return intro,readings,toolkit
 
-def md(s):return markdown.markdown(s,extensions=["tables","fenced_code","sane_lists"])
+def reference_urls(s):
+    # These bibliography entries place one bare URL at the end of a list item.
+    return re.findall(r"(?m)^\s*(?:\d+\.|-)\s+[^\n]*?(?<![<(])(https?://[^\s<>]+)\s*$", s)
+
+def md(s):
+    # Preserve the source text and link destination; use native Markdown autolinks.
+    def link_reference(match):
+        return match[1] + "<" + match[2] + ">"
+    s = re.sub(r"(?m)^(\s*(?:\d+\.|-)\s+[^\n]*?)(?<![<(])(https?://[^\s<>]+)\s*$", link_reference, s)
+    return markdown.markdown(s,extensions=["tables","fenced_code","sane_lists"])
 def language_switch(kind,loc):
     t=SHARED[loc]
     return '<nav class="lgi-langs" aria-label="'+e(t["sitemap"])+'">'+''.join(
@@ -271,6 +280,11 @@ def verify(site):
                     raise RuntimeError(kind+"/"+loc+": phases and QA cases missing")
                 if doc.count('class="ft-field"')<8 or doc.count('class="lgi-scenario ft-button')!=4:
                     raise RuntimeError(kind+"/"+loc+": blueprint and civic simulation missing")
+            source = (cfg["source"] / (loc+".md")).read_text(encoding="utf-8")
+            refs = set(reference_urls(source))
+            expected = 12 if kind == "reliability" else 9
+            if len(refs) != expected or any('href="'+e(link)+'"' not in doc for link in refs):
+                raise RuntimeError(kind+"/"+loc+": source hyperlinks missing")
             for lang in ("it","en","es"):
                 if f'hreflang="{lang}"' not in doc:raise RuntimeError("Missing hreflang")
             for folder in (ACADEMY[loc],RESOURCES[loc]):

@@ -15,6 +15,12 @@ exerciseCards.forEach(card=>{
    if(!feedback.hidden&&!card.dataset.reviewed){card.dataset.reviewed='1';examined++;const out=document.getElementById('hx-case-progress');if(out)out.textContent=examined+' / '+exerciseCards.length;}
  });
 });
+document.addEventListener('manzo:written-evidence-reset',event=>{
+ if(event.detail?.kind!=='core')return;
+ examined=0;
+ for(const card of exerciseCards){card.querySelector('.hx-case-feedback').hidden=true;card.querySelector('.hx-reveal').textContent=labels.compare;delete card.dataset.reviewed;}
+ const progress=document.getElementById('hx-case-progress');if(progress)progress.textContent='0 / '+exerciseCards.length;
+});
 const questions=JSON.parse(document.getElementById('hx-quiz-data').textContent);
 const qhost=document.getElementById('hx-question'),progress=document.getElementById('hx-quiz-bar'),position=document.getElementById('hx-quiz-position');
 const next=document.getElementById('hx-quiz-next'),check=document.getElementById('hx-quiz-check'),qfeedback=document.getElementById('hx-quiz-feedback'),qresult=document.getElementById('hx-quiz-result');

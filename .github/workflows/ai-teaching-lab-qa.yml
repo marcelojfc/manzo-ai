@@ -9,6 +9,7 @@ on:
       - 'editorial/learning/ai-teaching-lab/**'
       - 'tools/ai-teaching-*/**'
       - 'theme/publish-ai-teaching-lab.py'
+      - 'theme/teaching_reading_companion.py'
       - 'theme/check-ai-teaching-lab-contracts.cjs'
       - 'theme/build-seo.py'
       - '.github/workflows/deploy-pages.yml'
@@ -18,6 +19,7 @@ on:
       - 'editorial/learning/ai-teaching-lab/**'
       - 'tools/ai-teaching-*/**'
       - 'theme/publish-ai-teaching-lab.py'
+      - 'theme/teaching_reading_companion.py'
       - 'theme/check-ai-teaching-lab-contracts.cjs'
       - 'theme/build-seo.py'
       - '.github/workflows/deploy-pages.yml'
@@ -114,6 +116,7 @@ jobs:
           python3 -m http.server 8767 --bind 127.0.0.1 --directory _teacher_webroot >/tmp/ai-teaching-public-http.log 2>&1 &
           sleep 1
           python3 editorial/learning/ai-teaching-lab/tests/published-browser-smoke.py
+          python3 editorial/learning/ai-teaching-lab/tests/reading-companion-browser-smoke.py
           python3 editorial/learning/ai-teaching-lab/tests/studios-workspace-smoke.py
           python3 editorial/learning/ai-teaching-lab/tests/mission-browser-smoke.py
       - name: Confirm non-public preview status

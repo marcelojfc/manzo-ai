@@ -31,6 +31,8 @@ def main():
     page.locator('#dc-check').click()
     assert '12 / 12' in page.locator('#dc-result').inner_text()
     assert page.locator('.dc-answer:visible').count()==6
+    assert t['ui']['yours'] in page.locator('#feedback-1').inner_text()
+    assert t['ui']['expected'] in page.locator('#feedback-1').inner_text()
     page.locator('#dc-rewrite').fill('My reviewed summary — learner work')
     assert page.locator('.dc-answer:visible').count()==6
     with page.expect_download() as downloaded:page.locator('#dc-export').click()
@@ -38,6 +40,26 @@ def main():
     assert 'My reviewed summary — learner work' in exported
     page.locator('#reason-1').fill('changed evidence')
     assert page.locator('.dc-answer:visible').count()==0
+    page.locator('#rubric-1').select_option('2')
+    page.reload(wait_until='load')
+    assert page.locator('#reason-1').input_value()=='changed evidence'
+    assert page.locator('#dc-rewrite').input_value()=='My reviewed summary — learner work'
+    assert page.locator('#rubric-1').input_value()=='2'
+    assert t['ui']['restored'] in page.locator('#dc-draft-status').inner_text()
+    trigger=page.locator('.dc-section-nav [data-dc-consult]')
+    trigger.click()
+    assert page.locator('#dc-quick-dossier').is_visible()
+    assert page.locator('#dc-quick-dossier details').count()==3
+    page.keyboard.press('Escape')
+    assert not page.locator('#dc-quick-dossier').is_visible()
+    page.once('dialog',lambda dialog:dialog.dismiss())
+    page.locator('#dc-reset').click()
+    assert page.locator('#reason-1').input_value()=='changed evidence'
+    page.once('dialog',lambda dialog:dialog.accept())
+    page.locator('#dc-reset').click()
+    assert page.locator('#reason-1').input_value()==''
+    page.reload(wait_until='load')
+    assert page.locator('#dc-rewrite').input_value()==''
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
     assert not errors,errors
     page.close()

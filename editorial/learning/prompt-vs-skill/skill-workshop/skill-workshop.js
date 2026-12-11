@@ -1,4 +1,4 @@
-/* Local text assembly only. No requests, analytics, storage or AI generation. */
+/* Local text assembly and optional scoped draft. No requests, analytics or AI generation. */
 (function (root) {
   "use strict";
   const sections = ["inputs", "procedure", "output", "checks"];
@@ -29,6 +29,25 @@
   const converter = document.getElementById("copy-converter");
   const fields = Object.keys(config.defaults);
   const values = () => Object.fromEntries(fields.map(key => [key, form.elements.namedItem(key).value]));
+  const draft = config.draft, draftStatus = document.getElementById("skill-draft-status");
+  const storageKey = "manzo-pa03-skill-v1:" + document.documentElement.lang;
+  const max = key => key === "name" ? 64 : key === "description" ? 1024 : 12000;
+  for (const key of fields) form.elements.namedItem(key).maxLength = max(key);
+  function saveDraft() {
+    try {
+      root.localStorage.setItem(storageKey, JSON.stringify({version:1, values:values()}));
+      draftStatus.textContent = draft.workshopSaved;
+    } catch (_) { draftStatus.textContent = draft.workshopError; }
+  }
+  try {
+    const raw = root.localStorage.getItem(storageKey);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (raw.length > 150000 || data.version !== 1 || !data.values || fields.some(key => typeof data.values[key] !== "string")) throw Error("schema");
+      for (const key of fields) form.elements.namedItem(key).value = data.values[key].slice(0,max(key));
+      draftStatus.textContent = draft.workshopRestored;
+    }
+  } catch (_) { draftStatus.textContent = draft.workshopError; }
   const update = () => {
     const current = values();
     const error = validate(current, config);
@@ -49,7 +68,7 @@
     }
   }
   form.addEventListener("submit", event => event.preventDefault());
-  form.addEventListener("input", update);
+  form.addEventListener("input", () => {update();saveDraft();});
   copy.addEventListener("click", () => copyText(assemble(values(), config.headings), status, config.copied));
   download.addEventListener("click", () => {
     const current = values();
@@ -65,9 +84,12 @@
     status.textContent = config.downloaded;
   });
   reset.addEventListener("click", () => {
+    if (!root.confirm(draft.workshopConfirm)) return;
+    let removed = true;
+    try { root.localStorage.removeItem(storageKey); } catch (_) { removed = false; }
     fields.forEach(key => { form.elements.namedItem(key).value = config.defaults[key]; });
     update();
-    status.textContent = config.resetDone;
+    draftStatus.textContent = removed ? draft.workshopCleared : draft.workshopError;
   });
   converter.addEventListener("click", () => copyText(document.querySelector("#conversion-prompt code").textContent, document.getElementById("converter-status"), config.converterCopied));
   document.getElementById("skill-fields").disabled = false;

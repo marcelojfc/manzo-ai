@@ -1,0 +1,921 @@
+{
+  "version": 1,
+  "baseline": "5740184ca61aad800b9c0b3837b7258a4eefbc77",
+  "scope": "Pedagogical mapping, not certification or completed implementation",
+  "profiles": {
+    "L": "Lightweight lesson profile; six conceptual blocks proportionate to a short lesson, no invented duration or compulsory storage",
+    "A": "Single-page monographic course/lab; actual duration may exceed brief estimate",
+    "B": "Multi-unit course; preserve actual number of units and assessment scope"
+  },
+  "resources": {
+    "intro": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Classificare situazioni di IA, machine learning, generazione e automazione.",
+      "scenario": "Esempio professionale e attività «AI o semplice automazione?»",
+      "method": "Distinzioni concettuali; dati, addestramento e utilizzo.",
+      "artifact": "Classificazione motivata dei casi e risposta finale.",
+      "assessment": "Verifica rapida, rubrica della domanda finale, esercizio browser.",
+      "gap": "Esercizio breve; nessun archivio obbligatorio. Portare caso e limiti prima della teoria; rendere evidente il prodotto della lezione.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2",
+          "section-6"
+        ],
+        "case": [
+          "section-7"
+        ],
+        "practice": [
+          "section-8"
+        ],
+        "closure": [
+          "section-9",
+          "section-10"
+        ]
+      },
+      "limitations": "Nessuna durata misurata; fonti presenti",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "model": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Spiegare token e contesto; identificare un limite del modello.",
+      "scenario": "Esempio svolto e attività autonoma della lezione.",
+      "method": "Meccanismo del modello, contesto, verifica del testo generato.",
+      "artifact": "Spiegazione motivata del comportamento e dei limiti del modello.",
+      "assessment": "Quiz commentato e rubrica.",
+      "gap": "Riposizionare esempio, limiti e output; mantenere i 9 blocchi editoriali come contenuto interno dei sei blocchi comuni.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2"
+        ],
+        "case": [
+          "section-3"
+        ],
+        "practice": [
+          "section-4"
+        ],
+        "closure": [
+          "section-5",
+          "section-6"
+        ],
+        "transparency": [
+          "section-7"
+        ],
+        "sources": [
+          "section-8"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "prompt": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Scrivere un prompt con obiettivo, materiali e criteri di verifica.",
+      "scenario": "Esempio svolto e attività autonoma della lezione.",
+      "method": "Istruzioni, contesto, esempi, formato e controllo.",
+      "artifact": "Prompt strutturato con criteri di accettazione.",
+      "assessment": "Quiz commentato e rubrica.",
+      "gap": "Dichiarare esplicitamente l'artefatto e riordinare perimetro/caso; non aggiungere campi di salvataggio senza esigenza.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2"
+        ],
+        "case": [
+          "section-3"
+        ],
+        "practice": [
+          "section-4"
+        ],
+        "closure": [
+          "section-5",
+          "section-6"
+        ],
+        "transparency": [
+          "section-7"
+        ],
+        "sources": [
+          "section-8"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "checking": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Controllare un'affermazione e documentare fonti e incertezza.",
+      "scenario": "Esempio svolto e attività autonoma della lezione.",
+      "method": "Isolamento dell'affermazione, riscontro e dichiarazione del limite.",
+      "artifact": "Nota di verifica con fonte e incertezza.",
+      "assessment": "Quiz commentato e rubrica.",
+      "gap": "Spostare trasparenza e caso all'inizio; collegare rubrica alla nota e al corso sulle allucinazioni.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2"
+        ],
+        "case": [
+          "section-3"
+        ],
+        "practice": [
+          "section-4"
+        ],
+        "closure": [
+          "section-5",
+          "section-6"
+        ],
+        "transparency": [
+          "section-7"
+        ],
+        "sources": [
+          "section-8"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "workflow": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Progettare un workflow con responsabilità e checkpoint.",
+      "scenario": "Esempio svolto e attività autonoma; input completo, incompleto e contraddittorio.",
+      "method": "Flusso, criteri di successo e test ripetibili.",
+      "artifact": "Schema del workflow e registro delle prove.",
+      "assessment": "Quiz commentato e rubrica.",
+      "gap": "Mappa caso/attori e artefatto in apertura; esplicitare la continuità con il laboratorio contesto.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2"
+        ],
+        "case": [
+          "section-3"
+        ],
+        "practice": [
+          "section-4"
+        ],
+        "closure": [
+          "section-5",
+          "section-6"
+        ],
+        "transparency": [
+          "section-7"
+        ],
+        "sources": [
+          "section-8"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "society": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Distinguere sviluppo dell'IA, compiti e impatti sociali.",
+      "scenario": "Piccolo caso a basso rischio con misura del tempo e degli errori.",
+      "method": "Storia, trasformazione del lavoro, responsabilità e misura.",
+      "artifact": "Nota ragionata su un compito e sui suoi limiti.",
+      "assessment": "Quiz commentato e rubrica.",
+      "gap": "Applicare profilo leggero; tenere distinta analisi dei fatti da opinioni e scenari; nessuna promessa di certificazione.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "section-1",
+          "section-2"
+        ],
+        "case": [
+          "section-3"
+        ],
+        "practice": [
+          "section-4"
+        ],
+        "closure": [
+          "section-5",
+          "section-6"
+        ],
+        "transparency": [
+          "section-7"
+        ],
+        "sources": [
+          "section-8"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "prompt-primer": {
+      "profile": "L",
+      "wave": "F1",
+      "goal": "Trasformare una richiesta generica in una richiesta precisa.",
+      "scenario": "Prima/dopo: organizzare le scadenze.",
+      "method": "Cinque elementi del prompt; confronto tra esempi.",
+      "artifact": "Prompt rivisto.",
+      "assessment": "Verifica in pratica; archivio di esempi.",
+      "gap": "Aggiungere criteri essenziali di autovalutazione del prompt e perimetro; mantenere formato breve e copia dell'esempio.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "fd-section-1",
+          "fd-section-2"
+        ],
+        "case": [
+          "fd-section-3"
+        ],
+        "practice": [
+          "fd-section-4"
+        ],
+        "closure": [
+          "fd-section-6"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "hallucinations": {
+      "profile": "A",
+      "wave": "F3",
+      "goal": "Riconoscere errori e costruire una catena di prove.",
+      "scenario": "Dieci dossier simulati trasversali, con casi di coding separati.",
+      "method": "MANZO VERIFY; sei unità, metodo e riscontri.",
+      "artifact": "Decisioni motivate sui dossier; prova scritta nelle risposte.",
+      "assessment": "Dieci casi, dieci domande, cruciverba e feedback.",
+      "gap": "Portare mappa dei dossier prima delle letture; associare a ogni unità un output e rendere esportabili decisioni/riferimenti; non confondere progressione con padronanza.",
+      "publisher": "theme/publish-hallucinations.py",
+      "anchors": {
+        "sequence": [
+          "hx-program",
+          "hx-method"
+        ],
+        "case": [
+          "hx-lab"
+        ],
+        "practice": [
+          "hx-lab"
+        ],
+        "closure": [
+          "hx-quiz",
+          "hx-crossword"
+        ],
+        "sources": [
+          "hx-sources"
+        ]
+      },
+      "limitations": "guide.js non è un archivio degli elaborati",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "coding": {
+      "profile": "A",
+      "wave": "F3",
+      "goal": "Motivare il rilascio del codice con controlli verificabili.",
+      "scenario": "Quattro decisioni da responsabile tecnico; difetto, vulnerabilità e rischio commerciale.",
+      "method": "Sei capitoli, quality gate e prove di rilascio.",
+      "artifact": "Decisione motivata sul rilascio con evidenze.",
+      "assessment": "Quattro casi e verifica specialistica.",
+      "gap": "Collegare ogni capitolo al caso e al quality gate; esportare scheda di decisione; non creare un obbligo di certificazione.",
+      "publisher": "theme/publish-hallucinations-coding.py",
+      "anchors": {
+        "sequence": [
+          "hc-lesson",
+          "hc-section-01",
+          "hc-section-06"
+        ],
+        "case": [
+          "hc-lab"
+        ],
+        "practice": [
+          "hc-gate",
+          "hc-lab"
+        ],
+        "closure": [
+          "hc-quiz"
+        ],
+        "sources": [
+          "hc-sources"
+        ]
+      },
+      "limitations": "Nessuna durata misurata",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "numbers-charts": {
+      "profile": "A",
+      "wave": "F2",
+      "goal": "Verificare percentuali, medie, assenze e conclusioni nei dati.",
+      "scenario": "Corso: D1–D3, domanda se il miglioramento sia davvero attribuibile all'IA.",
+      "method": "Sei letture, ricalcolo e confronto di grafici.",
+      "artifact": "Conclusione corretta, limiti e calcoli.",
+      "assessment": "Sei risposte numeriche e confronto, grafico interattivo, esportazione Markdown.",
+      "gap": "Adattare direttamente il pattern PA01 documenti: mappa dati, output per lettura, bozza per lingua, feedback spiegato e reset; preservare formule/soluzioni.",
+      "publisher": "theme/publish-numbers-charts.py",
+      "anchors": {
+        "sequence": [
+          "path",
+          "unit-1",
+          "unit-6"
+        ],
+        "case": [
+          "case",
+          "chart"
+        ],
+        "practice": [
+          "lab",
+          "nc-check"
+        ],
+        "closure": [
+          "nc-conclusion",
+          "nc-export"
+        ]
+      },
+      "limitations": "course.js: export Markdown, non localStorage",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "credits-formats": {
+      "profile": "A",
+      "wave": "F2",
+      "goal": "Confrontare qualità e consumi di due tentativi con registro A/B.",
+      "scenario": "Stesso resoconto D1–D3 con variazione controllata di una sola condizione.",
+      "method": "Confronto di strumenti, unità e formati; ridurre tentativi non necessari.",
+      "artifact": "Registro Markdown A/B.",
+      "assessment": "Confronto dei tentativi; interpretazione condizionata alla comparabilità.",
+      "gap": "Adattare il laboratorio con mappa del caso, criteri di comparabilità, salvataggio e reset; distinguere stime/costi reali, nessuna durata inventata.",
+      "publisher": "theme/publish-numbers-charts.py",
+      "anchors": {
+        "sequence": [
+          "tools",
+          "formats",
+          "language",
+          "method"
+        ],
+        "case": [
+          "method"
+        ],
+        "practice": [
+          "log",
+          "cr-compare"
+        ],
+        "closure": [
+          "cr-export",
+          "cr-result"
+        ]
+      },
+      "limitations": "course.js: download, non localStorage",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "project-context": {
+      "profile": "A",
+      "wave": "F2",
+      "goal": "Preparare dossier e passaggio di consegne verificabile.",
+      "scenario": "Nora riprende una guida IA lasciata a metà: brief, decisioni, evidenze.",
+      "method": "Sei letture, ricostruzione dello stato e consegna strutturata.",
+      "artifact": "Scheda di handover Markdown e file progetto JSON.",
+      "assessment": "Controllo di completezza, export e import con annullamento.",
+      "gap": "Usare stessa grammatica PA01; aggiungere bozza locale opzionale, reset con conferma, rubrica di qualità distinta dal controllo campi; mantenere import/export già utile.",
+      "publisher": "theme/publish-project-context.py",
+      "anchors": {
+        "sequence": [
+          "path",
+          "unit-1",
+          "unit-6"
+        ],
+        "case": [
+          "case"
+        ],
+        "practice": [
+          "lab",
+          "pc-form",
+          "pc-check"
+        ],
+        "closure": [
+          "pc-md",
+          "pc-json",
+          "pc-undo"
+        ]
+      },
+      "limitations": "course.js: download/clipboard, non localStorage",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "prompt-skill": {
+      "profile": "A",
+      "wave": "F4",
+      "goal": "Scegliere tra prompt, template e skill e motivare la scelta.",
+      "scenario": "Giulia, Elena e mappa della famiglia; tre architetture per un problema.",
+      "method": "Sei letture; procedura riutilizzabile e casi di test.",
+      "artifact": "Decisione motivata e schema di metodo, con passaggio al workshop.",
+      "assessment": "Cruciverba e quiz spiegato; pratica guidata e collegamento al laboratorio skill.",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
+      "publisher": "theme/publish-prompt-skill-course.py",
+      "anchors": {
+        "sequence": [
+          "indice-letture"
+        ],
+        "case": [
+          "mappa-famiglia"
+        ],
+        "practice": [
+          "laboratorio"
+        ],
+        "closure": [
+          "cruciverba",
+          "verifica"
+        ]
+      },
+      "limitations": "Bozza locale della decisione scritta per lingua, non dei quiz/cruciverba.",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "localized_publisher": "theme/publish-prompt-skill-translations.py"
+    },
+    "skill-workshop": {
+      "profile": "A",
+      "wave": "F4",
+      "goal": "Costruire SKILL.md e preparare test di accettazione.",
+      "scenario": "Conversione del prompt che produce una scheda di ripasso.",
+      "method": "Estrarre metodo, anatomia SKILL.md, collaudo del comportamento.",
+      "artifact": "SKILL.md e casi di test.",
+      "assessment": "Validazione del file e test di accettazione; export/copia.",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
+      "publisher": "theme/publish-skill-workshop.py",
+      "anchors": {
+        "sequence": [
+          "method",
+          "anatomy"
+        ],
+        "case": [
+          "method"
+        ],
+        "practice": [
+          "workshop",
+          "skill-form",
+          "tests"
+        ],
+        "closure": [
+          "skill-validation",
+          "download-skill"
+        ]
+      },
+      "limitations": "Bozza campi della skill locale per lingua; validazione formale non dimostra l'esecuzione dei test.",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "technical-prompts": {
+      "profile": "A",
+      "wave": "F4",
+      "goal": "Validare output strutturati con schemi e casi di test.",
+      "scenario": "Bar: ordine 24 bottiglie, ricevute 21, documento 24; variante incompleta.",
+      "method": "Contratto input/output, procedura, quattro test senza API, few-shot.",
+      "artifact": "Prompt, schema e registro di test con esito.",
+      "assessment": "Esercizio/autovalutazione e codice dei test.",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
+      "publisher": "theme/publish-foundation-format.py",
+      "anchors": {
+        "sequence": [
+          "lab-section-1",
+          "lab-section-2",
+          "lab-section-4",
+          "lab-section-8"
+        ],
+        "case": [
+          "lab-section-3"
+        ],
+        "practice": [
+          "lab-section-6",
+          "lab-section-9"
+        ],
+        "closure": [
+          "lab-section-10",
+          "lab-section-11"
+        ],
+        "sources": [
+          "lab-section-7"
+        ]
+      },
+      "limitations": "Archivio originale site-v0.7.zip, 90 minuti indicativi già dichiarati nell'originale; quattro test da eseguire nel proprio ambiente, nessuna esecuzione certificata o bozza automatica.",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "source_archive": "site-v0.7.zip"
+    },
+    "reliability": {
+      "profile": "A",
+      "wave": "F5",
+      "goal": "Confrontare ipotesi e valutare quanto regge un risultato.",
+      "scenario": "Quattro stress test: regolamento fittizio, controfattuale, dato assente, pressione verbale.",
+      "method": "Sei letture, confronto controllato e griglia 0–2.",
+      "artifact": "Scheda di valutazione manuale e motivazione dei controlli.",
+      "assessment": "Quattro prove, 12 criteri e dieci quiz.",
+      "gap": "Implementazione F5: sei blocchi, output per sei letture, bozza per lingua ed export dell'elaborato; preserve native renderers.",
+      "publisher": "theme/publish-reliability-course.py",
+      "anchors": {
+        "sequence": [
+          "mr-letture"
+        ],
+        "case": [
+          "mr-laboratorio"
+        ],
+        "practice": [
+          "mr-laboratorio"
+        ],
+        "closure": [
+          "mr-rubric",
+          "mr-verifica"
+        ]
+      },
+      "limitations": "Durata del laboratorio IT 70–90 min, non durata totale corso; campi scritti e valutazioni con ID salvati localmente, quiz/progresso/checklist senza ID non salvati",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "locale_anchors": {
+        "en": {
+          "sequence": [
+            "lgi-readings"
+          ],
+          "case": [
+            "lgi-case-1",
+            "lgi-case-4"
+          ],
+          "practice": [
+            "lgi-lab"
+          ],
+          "closure": [
+            "lgi-sources",
+            "lgi-quiz"
+          ],
+          "sources": [
+            "lgi-sources"
+          ]
+        },
+        "es": {
+          "sequence": [
+            "lgi-readings"
+          ],
+          "case": [
+            "lgi-case-1",
+            "lgi-case-4"
+          ],
+          "practice": [
+            "lgi-lab"
+          ],
+          "closure": [
+            "lgi-sources",
+            "lgi-quiz"
+          ],
+          "sources": [
+            "lgi-sources"
+          ]
+        }
+      },
+      "localized_publisher": "theme/publish-legacy-course-translations.py"
+    },
+    "centroni": {
+      "profile": "A",
+      "wave": "F5",
+      "goal": "Passare da bisogno civico a prototipo e piano di verifica.",
+      "scenario": "Centroni City, progettazione di una scheda civica e prototipo simulato.",
+      "method": "Sei letture, input/processo/output, blueprint e checklist.",
+      "artifact": "Blueprint operativo, prototipo e piano di controllo.",
+      "assessment": "Checklist di rilascio e dieci quiz.",
+      "gap": "Implementazione F5: sei blocchi, output per sei letture, bozza per lingua ed export dell'elaborato; preserve native renderers.",
+      "publisher": "theme/publish-centroni-city-course.py",
+      "anchors": {
+        "sequence": [
+          "cc-percorso",
+          "cc-letture"
+        ],
+        "case": [
+          "cc-ipo"
+        ],
+        "practice": [
+          "cc-blueprint",
+          "cc-prototipo"
+        ],
+        "closure": [
+          "cc-verifiche",
+          "cc-quiz"
+        ]
+      },
+      "limitations": "centroni-city-course.js: clipboard; EN/ES renderer differente; campi scritti e valutazioni con ID salvati localmente, quiz/progresso/checklist senza ID non salvati",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "locale_anchors": {
+        "en": {
+          "sequence": [
+            "lgi-readings"
+          ],
+          "case": [
+            "lgi-lab"
+          ],
+          "practice": [
+            "lgi-lab"
+          ],
+          "closure": [
+            "lgi-sources",
+            "lgi-quiz"
+          ],
+          "sources": [
+            "lgi-sources"
+          ]
+        },
+        "es": {
+          "sequence": [
+            "lgi-readings"
+          ],
+          "case": [
+            "lgi-lab"
+          ],
+          "practice": [
+            "lgi-lab"
+          ],
+          "closure": [
+            "lgi-sources",
+            "lgi-quiz"
+          ],
+          "sources": [
+            "lgi-sources"
+          ]
+        }
+      },
+      "localized_publisher": "theme/publish-legacy-course-translations.py"
+    },
+    "build-safely": {
+      "profile": "A",
+      "wave": "F6",
+      "goal": "Definire controlli per dati, strumenti e supervisione umana.",
+      "scenario": "Tre decisioni su dati sintetici: classificazione, human gate, injection.",
+      "method": "Sei letture, semaforo dati, processo di sicurezza.",
+      "artifact": "Procedura di controllo con prove e regole di arresto.",
+      "assessment": "Classificazione, rubrica 0–2, quiz e cruciverba.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
+      "publisher": "theme/publish-build-safely-course.py",
+      "anchors": {
+        "sequence": [
+          "safe-readings",
+          "safe-process-map",
+          "safe-traffic-map"
+        ],
+        "case": [
+          "safe-laboratory"
+        ],
+        "practice": [
+          "safe-data-lab",
+          "safe-human-gate",
+          "safe-injection-lab"
+        ],
+        "closure": [
+          "safe-rubric",
+          "safe-crossword",
+          "safe-quiz"
+        ]
+      },
+      "limitations": "build-safely-course.js: nessun localStorage o download rilevato; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "autonomy": {
+      "profile": "A",
+      "wave": "F6",
+      "goal": "Definire privilegi, approvazioni e condizioni di arresto.",
+      "scenario": "Mission Control, azioni, limiti e incidenti di un agente.",
+      "method": "Sei letture, quattro mappe, matrice dei confini.",
+      "artifact": "Matrice permessi/limiti/incidenti e decisione di rilascio.",
+      "assessment": "Rubrica, decisione GO didattica, quiz e cruciverba.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
+      "publisher": "theme/publish-govern-autonomy-course.py",
+      "anchors": {
+        "sequence": [
+          "ga-readings",
+          "ga-map-action",
+          "ga-map-boundaries"
+        ],
+        "case": [
+          "ga-mission-control"
+        ],
+        "practice": [
+          "ga-station-actions",
+          "ga-station-limits",
+          "ga-station-incidents"
+        ],
+        "closure": [
+          "ga-station-release",
+          "ga-rubric",
+          "ga-release",
+          "ga-quiz-section",
+          "ga-crossword"
+        ]
+      },
+      "limitations": "govern-autonomy-course.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "compliance": {
+      "profile": "A",
+      "wave": "F6",
+      "goal": "Progettare registro evidenze e ciclo di revisione.",
+      "scenario": "Audit Express: otto funzioni AI, quattro casi, metriche, trigger e responsabilità.",
+      "method": "Sei letture, registro vivo e governance continua.",
+      "artifact": "Registro AI, metriche e piano di revisione.",
+      "assessment": "Rubrica, scheda copiabile, quiz e cruciverba.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
+      "publisher": "theme/publish-final-two-courses.py",
+      "anchors": {
+        "sequence": [
+          "ft-readings"
+        ],
+        "case": [
+          "ft-lab"
+        ],
+        "practice": [
+          "ft-station-1",
+          "ft-station-2",
+          "ft-station-3"
+        ],
+        "closure": [
+          "ft-station-4",
+          "ft-rubric",
+          "ft-crossword",
+          "ft-quiz"
+        ],
+        "sources": [
+          "ft-tools"
+        ]
+      },
+      "limitations": "final-two-courses.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "augmented": {
+      "profile": "A",
+      "wave": "F6",
+      "goal": "Valutare contributo dell'IA e mantenere il giudizio umano.",
+      "scenario": "Palestra di co-intelligenza: errore plausibile, workslop, revisione.",
+      "method": "Sei letture, competenze per ruolo, nota di verifica umana.",
+      "artifact": "Nota di revisione, delega e decisione motivata.",
+      "assessment": "Rubrica, scheda copiabile, quiz e cruciverba.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
+      "publisher": "theme/publish-final-two-courses.py",
+      "anchors": {
+        "sequence": [
+          "ft-readings"
+        ],
+        "case": [
+          "ft-lab"
+        ],
+        "practice": [
+          "ft-station-1",
+          "ft-station-2",
+          "ft-station-3"
+        ],
+        "closure": [
+          "ft-station-4",
+          "ft-rubric",
+          "ft-crossword",
+          "ft-quiz"
+        ],
+        "sources": [
+          "ft-tools"
+        ]
+      },
+      "limitations": "final-two-courses.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "human-intelligence-lab": {
+      "profile": "A",
+      "wave": "F6",
+      "goal": "Distinguere prestazione assistita, apprendimento e autonomia.",
+      "scenario": "Budget evento 1.200 euro e biblioteca 40 posti/60 iscrizioni; prova di trasferimento differita.",
+      "method": "Sei letture, registro delega, prestazione autonoma/assistita e nuovo compito.",
+      "artifact": "Scheda delle prove e riflessione differita.",
+      "assessment": "Rubrica formativa, prova differita reale, quiz e cruciverba.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
+      "publisher": "theme/publish-human-intelligence-lab.py",
+      "anchors": {
+        "sequence": [
+          "ft-readings"
+        ],
+        "case": [
+          "ft-lab"
+        ],
+        "practice": [
+          "ft-lab"
+        ],
+        "closure": [
+          "ft-crossword",
+          "ft-quiz",
+          "hil-status"
+        ],
+        "sources": [
+          "ft-tools"
+        ]
+      },
+      "limitations": "human-intelligence-lab.js: export TXT; non localStorage; verifica differita; mantenuto export TXT, tappe e prova differita reale, nessuna bozza persistente per non modificare l'ordine del test",
+      "stage": "PA03_STRUCTURAL_PASS"
+    },
+    "teaching": {
+      "profile": "B",
+      "wave": "F7",
+      "goal": "Progettare una risorsa didattica con obiettivo e verifica.",
+      "scenario": "Mission Studio e cinque moduli, progettazione di materiali didattici.",
+      "method": "Percorso IT con letture, quiz, scenari, cruciverba, glossario e studio multimediale.",
+      "artifact": "Risorsa didattica utilizzabile e prove della qualità.",
+      "assessment": "Valutazioni e laboratori per modulo, output Studio; EN/ES solo letture e slide testuali.",
+      "gap": "Struttura nativa italiana implementata: hub e cinque moduli. Localizzazione completa EN/ES ancora da sviluppare; i companion restano parziali.",
+      "publisher": "theme/publish-ai-teaching-lab.py",
+      "anchors": {
+        "sequence": [
+          "experience",
+          "module-content"
+        ],
+        "case": [
+          "presentazione-corso"
+        ],
+        "practice": [
+          "studio-multimediale"
+        ],
+        "closure": [
+          "atl-final-glossary"
+        ]
+      },
+      "limitations": "20 ore progettate, non validate; revisione umana e rubrica proposta; EN/ES solo letture e slide testuali, nessuna parità integrale",
+      "stage": "PA03_STRUCTURAL_PASS",
+      "companions": {
+        "en": "en/learning/ai-teaching-lab-reading",
+        "es": "es/formacion/ai-teaching-lab-lecturas"
+      },
+      "localized_publisher": "theme/teaching_reading_companion.py",
+      "implementation": "theme/publish-pa03-teaching-pedagogy.py"
+    },
+    "document-literacy": {
+      "profile": "A",
+      "wave": "PILOT",
+      "goal": "Preparare sintesi verificabile con fonti, versioni e lacune.",
+      "scenario": "Elena: D1 approvato, D2 aggiornamento approvato, D3 proposta.",
+      "method": "Sei letture; output espliciti e confronto fonti.",
+      "artifact": "Dossier Markdown, sintesi, rubrica.",
+      "assessment": "Sei affermazioni con feedback; draft locale, export, reset, stampa.",
+      "gap": "Pilota PA01: preservare e rieseguire QA; nessun rifacimento.",
+      "publisher": "theme/publish-document-course.py",
+      "anchors": {
+        "sequence": [
+          "path",
+          "unit-1",
+          "unit-6"
+        ],
+        "case": [
+          "dossier",
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "practice": [
+          "assessment",
+          "dc-check"
+        ],
+        "closure": [
+          "dc-draft-status",
+          "dc-export",
+          "dc-reset",
+          "dc-print"
+        ],
+        "sources": [
+          "sources"
+        ]
+      },
+      "limitations": "45–90 min stima progettuale, localStorage verificato PA01",
+      "stage": "PA01_STRUCTURAL_PASS"
+    },
+    "enterprise-nervous-system": {
+      "profile": "B",
+      "wave": "PILOT",
+      "goal": "Integrare dati ERP, API e IA operativa con controlli verificabili.",
+      "scenario": "Ordine 40, consegna 36, fattura errata; caso fil rouge.",
+      "method": "Quattro unità, 6 letture ciascuna, 4 nuclei e 5 fasi.",
+      "artifact": "Quattro contributi e decisione professionale con piano a 30 giorni.",
+      "assessment": "Lab, quiz, cruciverba, tre domande critiche per unità, progetto e rubrica.",
+      "gap": "Pilota PA01: preservare quattro unità, progetto, noindex/release gate e contributi locali; non imporre upload JSON.",
+      "publisher": "theme/publish-enterprise-nervous-system.py",
+      "anchors": {
+        "sequence": [
+          "units"
+        ],
+        "case": [
+          "units"
+        ],
+        "practice": [
+          "capstone"
+        ],
+        "closure": [
+          "reflection-5",
+          "project-export",
+          "project-clear",
+          "project-print"
+        ]
+      },
+      "limitations": "20 ore stimate, 5 ore per unità; localStorage verificato PA01",
+      "stage": "PA01_STRUCTURAL_PASS"
+    }
+  }
+}

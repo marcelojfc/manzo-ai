@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install markdown==3.10 playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m pip install markdown==3.10 playwright==1.55.0
+      - run: python -m playwright install chromium
       - name: Verify all twelve manuscripts
         run: python theme/check-enterprise-manuscripts.py
       - name: Verify generated activity source parity

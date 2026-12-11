@@ -150,3 +150,19 @@ body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#f1f6fa
 body[data-ma-surface][data-document-course] .dc-hero .dc-flow figcaption{color:#13243f!important}
 body[data-ma-surface][data-document-course] .dc-hero .dc-flow li{color:#26476a!important}
 @media print{body[data-ma-surface][data-document-course] .dc-hero .dc-flow{background:#fff!important}}
+
+/* PA01 — shared pedagogical sequence; scoped to document laboratory. */
+body[data-document-course] [hidden]{display:none!important}
+body[data-document-course] .dc-section-nav{position:sticky;top:0;z-index:15}
+body[data-document-course] .dc-section-nav [aria-current="location"]{text-decoration:underline;text-underline-offset:.35em;color:#2859ca!important}
+body[data-document-course] .dc-section-nav [data-dc-consult]{flex-shrink:0;padding:7px 12px;font-size:.85rem}
+body[data-document-course] :is(#path,#dossier,#assessment,.dc-unit){scroll-margin-top:85px}
+body[data-document-course] .dc-matrix{max-width:100%;overflow-x:auto;margin:1rem 0}
+body[data-document-course] .dc-matrix table{border-collapse:collapse;width:100%;min-width:440px;text-align:start}
+body[data-document-course] .dc-matrix :is(th,td){padding:12px;border:1px solid #d5e4ef;vertical-align:top;text-align:start}
+body[data-document-course] .dc-matrix caption{font-weight:700;text-align:start;padding:8px 0}
+body[data-document-course] #dc-quick-dossier{box-sizing:border-box;width:min(760px,94vw);max-height:85dvh;border:1px solid #d5e4ef;border-radius:20px;padding:20px;color:#13243f;background:white;overflow:auto}
+body[data-document-course] #dc-quick-dossier::backdrop{background:#152b4666}
+body[data-document-course] #dc-quick-dossier details{padding:10px 0;border-bottom:1px solid #d5e4ef}
+body[data-document-course] .dc-print-value{display:none}
+@media print{body[data-document-course] .dc-print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere}body[data-document-course] :is(#dc-form select,#dc-form textarea,#dc-form button,.dc-section-nav,#dc-quick-dossier){display:none!important}}
