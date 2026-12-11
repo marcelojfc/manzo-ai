@@ -652,7 +652,7 @@
       "method": "Sei letture, semaforo dati, processo di sicurezza.",
       "artifact": "Procedura di controllo con prove e regole di arresto.",
       "assessment": "Classificazione, rubrica 0–2, quiz e cruciverba.",
-      "gap": "Esplicitare caso e prodotto finale, conservare divieti e rubriche; predisporre export della decisione e salvataggio se campi persistibili.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
       "publisher": "theme/publish-build-safely-course.py",
       "anchors": {
         "sequence": [
@@ -674,8 +674,8 @@
           "safe-quiz"
         ]
       },
-      "limitations": "build-safely-course.js: nessun localStorage o download rilevato",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "build-safely-course.js: nessun localStorage o download rilevato; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "autonomy": {
       "profile": "A",
@@ -685,7 +685,7 @@
       "method": "Sei letture, quattro mappe, matrice dei confini.",
       "artifact": "Matrice permessi/limiti/incidenti e decisione di rilascio.",
       "assessment": "Rubrica, decisione GO didattica, quiz e cruciverba.",
-      "gap": "Esplicitare caso e output per stazione, preservare regole STOP; standardizzare copia/export e bozza locale, mai trasformare GO didattico in approvazione reale.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
       "publisher": "theme/publish-govern-autonomy-course.py",
       "anchors": {
         "sequence": [
@@ -709,8 +709,8 @@
           "ga-crossword"
         ]
       },
-      "limitations": "govern-autonomy-course.js: clipboard, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "govern-autonomy-course.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "compliance": {
       "profile": "A",
@@ -720,7 +720,7 @@
       "method": "Sei letture, registro vivo e governance continua.",
       "artifact": "Registro AI, metriche e piano di revisione.",
       "assessment": "Rubrica, scheda copiabile, quiz e cruciverba.",
-      "gap": "Preservare avviso di attualità normativa e fonti datate; verifica legale distinta; standardizzare output per stazione ed export/bozza senza certificare conformità.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
       "publisher": "theme/publish-final-two-courses.py",
       "anchors": {
         "sequence": [
@@ -744,8 +744,8 @@
           "ft-tools"
         ]
       },
-      "limitations": "final-two-courses.js: clipboard, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "final-two-courses.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "augmented": {
       "profile": "A",
@@ -755,7 +755,7 @@
       "method": "Sei letture, competenze per ruolo, nota di verifica umana.",
       "artifact": "Nota di revisione, delega e decisione motivata.",
       "assessment": "Rubrica, scheda copiabile, quiz e cruciverba.",
-      "gap": "Caso prima delle letture; collegare stazioni a output, salvare/esportare scheda, distinguere giudizio umano e punteggio didattico.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
       "publisher": "theme/publish-final-two-courses.py",
       "anchors": {
         "sequence": [
@@ -779,8 +779,8 @@
           "ft-tools"
         ]
       },
-      "limitations": "final-two-courses.js: clipboard, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "final-two-courses.js: clipboard, non localStorage; bozza locale solo dei campi esplicitamente indicati, no certificazione o salvataggio del risultato di rilascio",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "human-intelligence-lab": {
       "profile": "A",
@@ -790,7 +790,7 @@
       "method": "Sei letture, registro delega, prestazione autonoma/assistita e nuovo compito.",
       "artifact": "Scheda delle prove e riflessione differita.",
       "assessment": "Rubrica formativa, prova differita reale, quiz e cruciverba.",
-      "gap": "Non ridurre a sessione da 45–90 minuti: follow-up almeno sette giorni dopo; preservare export TXT o adattarlo con scelta esplicita, evitare test psicometrici.",
+      "gap": "Implementazione F6: sei blocchi e output per sei letture, conservazione dei simulatori originali e autovalutazione; controllo finale richiesto.",
       "publisher": "theme/publish-human-intelligence-lab.py",
       "anchors": {
         "sequence": [
@@ -811,8 +811,8 @@
           "ft-tools"
         ]
       },
-      "limitations": "human-intelligence-lab.js: export TXT; non localStorage; verifica differita",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "human-intelligence-lab.js: export TXT; non localStorage; verifica differita; mantenuto export TXT, tappe e prova differita reale, nessuna bozza persistente per non modificare l'ordine del test",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "teaching": {
       "profile": "B",
