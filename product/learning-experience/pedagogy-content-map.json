@@ -36,7 +36,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata; fonti presenti",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "model": {
       "profile": "L",
@@ -71,7 +72,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "prompt": {
       "profile": "L",
@@ -106,7 +108,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "checking": {
       "profile": "L",
@@ -141,7 +144,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "workflow": {
       "profile": "L",
@@ -176,7 +180,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "society": {
       "profile": "L",
@@ -211,7 +216,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "prompt-primer": {
       "profile": "L",
@@ -239,7 +245,8 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "hallucinations": {
       "profile": "A",
@@ -472,7 +479,7 @@
       "artifact": "Prompt, schema e registro di test con esito.",
       "assessment": "Esercizio/autovalutazione e codice dei test.",
       "gap": "Organizzare 11 sezioni in sei blocchi, caso in apertura e output espliciti; preservare codice e test, distinguere istruzione da esecuzione effettiva.",
-      "publisher": "theme/publish-foundation-format.py",
+      "publisher": "site-v0.7.zip",
       "anchors": {
         "sequence": [
           "lab-section-1",
@@ -495,8 +502,9 @@
           "lab-section-7"
         ]
       },
-      "limitations": "Test descritti nel contenuto; non presumere un runner interattivo",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "Test descritti nel contenuto; non presumere un runner interattivo; pagina originaria nell'archivio, non convertita dal publisher delle lezioni base",
+      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "source_archive": "site-v0.7.zip"
     },
     "reliability": {
       "profile": "A",

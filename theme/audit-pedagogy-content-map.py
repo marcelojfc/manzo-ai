@@ -50,7 +50,7 @@ def validate():
     required={"goal","scenario","method","artifact","assessment","gap","publisher","anchors","limitations"}
     for id,r in RES.items():
         if not required<=r.keys() or not all(r[k] for k in required):raise ValueError("Incomplete map "+id)
-        for key in ("publisher","localized_publisher"):
+        for key in ("publisher","localized_publisher","source_archive"):
             if key in r and not (ROOT/r[key]).is_file():raise ValueError("Missing publisher "+r[key])
         if not {"case","sequence","practice","closure"}<=r["anchors"].keys():raise ValueError("Missing anchor roles "+id)
         if r["stage"] not in ("PA01_STRUCTURAL_PASS","PA02_MAPPED_NOT_STANDARDIZED"):raise ValueError("Invalid status "+id)
@@ -97,7 +97,7 @@ def audit(site,output):
     report={"baseline":MODEL["baseline"],"scope":MODEL["scope"],"profiles":dict(profiles),"catalogue_cards":target_records,"native_targets":list(unique.values()),"supporting_units":supporting,"partial_companions":companion_records,"resources":RES}
     output.mkdir(parents=True,exist_ok=True)
     (output/"pedagogy-content-map.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    fields=["id","title","format","profile","wave","stage","goal","scenario","method","artifact","assessment","gap","publisher","localized_publisher","limitations","it_route","en_route","es_route","native_editions","anchors_it","anchors_en","anchors_es"]
+    fields=["id","title","format","profile","wave","stage","goal","scenario","method","artifact","assessment","gap","publisher","localized_publisher","source_archive","limitations","it_route","en_route","es_route","native_editions","anchors_it","anchors_en","anchors_es"]
     with (output/"pedagogy-register.csv").open("w",encoding="utf-8-sig",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=fields,delimiter=";");writer.writeheader()
         for row in rows:
