@@ -11,4 +11,6 @@ assert(!matches(skill, {query:"skill missing"}));
 assert(matches({text:"Didáctica e IA",topic:"teaching"}, {query:"didactica"}));
 assert(matches(skill, {query:"",topic:"all",level:"all",format:"all"}));
 assert(!matches(skill, {query:'<script>alert(1)</script>'}));
+assert(matches({...skill,path:"development"}, {query:"skill",topic:"path:development",level:"base",format:"course"}));
+assert(!matches({...skill,path:"development"}, {topic:"path:verification"}));
 console.log("PASS catalogue: accents, word order, combined filters, reset and literal input");

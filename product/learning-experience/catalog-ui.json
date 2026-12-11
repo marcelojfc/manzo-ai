@@ -11,22 +11,54 @@
     "catalog": "Il catalogo completo",
     "search": "Cerca nel catalogo",
     "placeholder": "Cerca un titolo, un argomento o una competenza",
-    "topic": "Argomento",
+    "topic": "Percorso o argomento",
     "level": "Livello consigliato",
     "format": "Formato",
     "all": "Tutti",
-    "count": "risorse trovate",
+    "count": "di {total} risorse",
     "reset": "Azzera i filtri",
     "empty": "Nessuna risorsa corrisponde alla ricerca",
     "emptyHint": "Prova una parola più breve oppure azzera i filtri per vedere tutto il catalogo.",
-    "prerequisite": "Prima di iniziare",
+    "prerequisite": "Modulo consigliato",
     "outcome": "Saprai",
     "italianOnly": "Corso completo in italiano",
     "disclosure": "Accesso libero. I livelli sono indicazioni editoriali. Le attività aiutano a verificare ciò che sai fare; non rilasciano una certificazione accreditata.",
     "noJs": "Il catalogo completo e tutti i collegamenti sono disponibili anche senza JavaScript. Attivalo per usare ricerca e filtri.",
-    "topics": {"fundamentals": "Fondamenti", "prompt": "Prompt e skill", "verify": "Verifica e pensiero critico", "workflow": "Workflow e progetti", "coding": "Sviluppo", "governance": "Sicurezza e governance", "teaching": "Didattica"},
-    "levels": {"base": "Base", "intermediate": "Intermedio", "advanced": "Avanzato"},
-    "formats": {"lesson": "Lezione", "course": "Corso", "lab": "Laboratorio"}
+    "topics": {
+      "fundamentals": "Fondamenti",
+      "prompt": "Prompt e skill",
+      "verify": "Verifica e pensiero critico",
+      "workflow": "Workflow e progetti",
+      "coding": "Sviluppo",
+      "governance": "Sicurezza e governance",
+      "teaching": "Didattica"
+    },
+    "levels": {
+      "base": "Base",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzato"
+    },
+    "formats": {
+      "lesson": "Lezione",
+      "course": "Corso",
+      "lab": "Laboratorio"
+    },
+    "paths": {
+      "foundations": "Capire l’IA",
+      "verification": "Verificare le risposte",
+      "development": "IA e sviluppo"
+    },
+    "pathGroup": "Percorsi",
+    "topicGroup": "Argomenti",
+    "browse": "Vai al catalogo completo",
+    "skillsLabel": "Competenze consigliate",
+    "skills": {
+      "coding": "Lettura del codice, Git e test",
+      "technical-prompts": "JSON e basi di programmazione",
+      "enterprise-nervous-system": "Processi aziendali e dati",
+      "autonomy": "Workflow e gestione dei rischi",
+      "centroni": "Familiarità con progetti digitali"
+    }
   },
   "en": {
     "title": "Choose what you want to learn",
@@ -40,22 +72,54 @@
     "catalog": "The complete catalogue",
     "search": "Search the catalogue",
     "placeholder": "Search a title, topic or capability",
-    "topic": "Topic",
+    "topic": "Path or topic",
     "level": "Suggested level",
     "format": "Format",
     "all": "All",
-    "count": "resources found",
+    "count": "of {total} resources",
     "reset": "Clear filters",
     "empty": "No resources match your search",
     "emptyHint": "Try a shorter word or clear the filters to see the whole catalogue.",
-    "prerequisite": "Before you start",
+    "prerequisite": "Recommended module",
     "outcome": "You will be able to",
     "italianOnly": "Full course in Italian",
     "disclosure": "Open access. Levels are editorial recommendations. Activities help you assess what you can do; they do not award an accredited qualification.",
     "noJs": "The full catalogue and all links are available without JavaScript. Enable it to use search and filters.",
-    "topics": {"fundamentals": "Foundations", "prompt": "Prompts and skills", "verify": "Verification and critical thinking", "workflow": "Workflows and projects", "coding": "Development", "governance": "Safety and governance", "teaching": "Teaching"},
-    "levels": {"base": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced"},
-    "formats": {"lesson": "Lesson", "course": "Course", "lab": "Workshop"}
+    "topics": {
+      "fundamentals": "Foundations",
+      "prompt": "Prompts and skills",
+      "verify": "Verification and critical thinking",
+      "workflow": "Workflows and projects",
+      "coding": "Development",
+      "governance": "Safety and governance",
+      "teaching": "Teaching"
+    },
+    "levels": {
+      "base": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "formats": {
+      "lesson": "Lesson",
+      "course": "Course",
+      "lab": "Workshop"
+    },
+    "paths": {
+      "foundations": "Understand AI",
+      "verification": "Verify answers",
+      "development": "AI and development"
+    },
+    "pathGroup": "Paths",
+    "topicGroup": "Topics",
+    "browse": "Browse the full catalogue",
+    "skillsLabel": "Recommended skills",
+    "skills": {
+      "coding": "Code reading, Git and testing",
+      "technical-prompts": "JSON and programming basics",
+      "enterprise-nervous-system": "Business processes and data",
+      "autonomy": "Workflows and risk management",
+      "centroni": "Familiarity with digital projects"
+    }
   },
   "es": {
     "title": "Elige qué quieres aprender",
@@ -69,21 +133,53 @@
     "catalog": "El catálogo completo",
     "search": "Buscar en el catálogo",
     "placeholder": "Busca un título, un tema o una competencia",
-    "topic": "Tema",
+    "topic": "Itinerario o tema",
     "level": "Nivel recomendado",
     "format": "Formato",
     "all": "Todos",
-    "count": "recursos encontrados",
+    "count": "de {total} recursos",
     "reset": "Restablecer filtros",
     "empty": "Ningún recurso coincide con la búsqueda",
     "emptyHint": "Prueba una palabra más corta o restablece los filtros para ver todo el catálogo.",
-    "prerequisite": "Antes de empezar",
+    "prerequisite": "Módulo recomendado",
     "outcome": "Sabrás",
     "italianOnly": "Curso completo en italiano",
     "disclosure": "Acceso libre. Los niveles son recomendaciones editoriales. Las actividades ayudan a comprobar lo que sabes hacer; no otorgan una certificación acreditada.",
     "noJs": "El catálogo completo y todos los enlaces están disponibles sin JavaScript. Actívalo para usar la búsqueda y los filtros.",
-    "topics": {"fundamentals": "Fundamentos", "prompt": "Prompts y skills", "verify": "Verificación y pensamiento crítico", "workflow": "Flujos de trabajo y proyectos", "coding": "Desarrollo", "governance": "Seguridad y gobernanza", "teaching": "Didáctica"},
-    "levels": {"base": "Inicial", "intermediate": "Intermedio", "advanced": "Avanzado"},
-    "formats": {"lesson": "Lección", "course": "Curso", "lab": "Taller"}
+    "topics": {
+      "fundamentals": "Fundamentos",
+      "prompt": "Prompts y skills",
+      "verify": "Verificación y pensamiento crítico",
+      "workflow": "Flujos de trabajo y proyectos",
+      "coding": "Desarrollo",
+      "governance": "Seguridad y gobernanza",
+      "teaching": "Didáctica"
+    },
+    "levels": {
+      "base": "Inicial",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado"
+    },
+    "formats": {
+      "lesson": "Lección",
+      "course": "Curso",
+      "lab": "Taller"
+    },
+    "paths": {
+      "foundations": "Comprender la IA",
+      "verification": "Verificar respuestas",
+      "development": "IA y desarrollo"
+    },
+    "pathGroup": "Itinerarios",
+    "topicGroup": "Temas",
+    "browse": "Ir al catálogo completo",
+    "skillsLabel": "Competencias recomendadas",
+    "skills": {
+      "coding": "Lectura de código, Git y pruebas",
+      "technical-prompts": "JSON y fundamentos de programación",
+      "enterprise-nervous-system": "Procesos empresariales y datos",
+      "autonomy": "Flujos de trabajo y gestión de riesgos",
+      "centroni": "Familiaridad con proyectos digitales"
+    }
   }
 }

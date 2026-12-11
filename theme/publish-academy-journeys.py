@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import hashlib
-from academy_catalog import INTRO, OUTCOMES, outcome_for
+from academy_catalog import INTRO, OUTCOMES, outcome_for, FEATURED, GUIDED
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ("academy-journeys.css", "academy-journeys.js")
@@ -32,7 +32,7 @@ COPY = {
     ("Risposte affidabili","Per separare una risposta plausibile da una verificata e applicare la catena delle prove"),
     ("Coding con controllo","Per preparare richieste chiare, verificare gli output e valutare il rischio nel codice AI"),
   ],
-  "step":"Passaggio",
+  "step":"Passaggio", "steps":"tappe",
   "start":"Inizia da qui",
   "open":"Apri la lezione",
   "cta":"Apri la prima tappa",
@@ -49,7 +49,7 @@ COPY = {
     ("Trustworthy answers","Distinguish plausible claims from verified evidence and apply a verification workflow"),
     ("Responsible coding","Write clear requests, validate outputs and evaluate risks in AI-generated software"),
   ],
-  "step":"Step",
+  "step":"Step", "steps":"steps",
   "start":"Start here",
   "open":"Open lesson",
   "cta":"Open the first step",
@@ -66,7 +66,7 @@ COPY = {
     ("Respuestas fiables","Distingue afirmaciones plausibles de pruebas verificadas y aprende un método de contraste"),
     ("Código bajo control","Plantea instrucciones claras, comprueba resultados y evalúa riesgos en el software generado"),
   ],
-  "step":"Paso",
+  "step":"Paso", "steps":"etapas",
   "start":"Empieza aquí",
   "open":"Abrir lección",
   "cta":"Abrir la primera etapa",
@@ -159,7 +159,8 @@ def add_lesson_continuity(site,lang,cards,links,verify_only=False):
 # Three deliberately curated educational sequences. Indices refer exclusively to
 # the six featured cards plus M01 at index 6. The foundations route fulfils
 # each next lesson's prerequisite instead of starting at M02.
-SEQUENCES = ((6,2,3,4,5), (2,4,0), (3,4,1))
+CARD_IDS = FEATURED + ('intro',)
+SEQUENCES = tuple(tuple(CARD_IDS.index(key) for key in route) for route in GUIDED)
 CARD = re.compile(
  r'<article\b(?=[^>]*\bdata-ma-course-card=["\']1["\'])[^>]*>.*?</article\s*>',
  re.I | re.S)
@@ -245,7 +246,7 @@ def render(lang,cards):
    f'<div class="ma-journey-panel" id="ma-journey-panel-{lang}-{n}" data-ma-journey-panel="{n}">'
    '<div class="ma-journey-panel-copy">'
    f'<span class="ma-journey-panel-index">MANZO AI / 0{n+1}</span>'
-   f'<h3>{e(heading)}</h3><p>{e(subtitle)}</p>'
+   f'<h3>{e(heading)}</h3><p>{e(subtitle)}</p><p>{len(route)} {e(d["steps"])}</p>'
    f'<a class="ma-journey-start" href="{e(route_url(first,n))}">{e(d["cta"])}'
    '<span aria-hidden="true">↗</span></a>'
    '</div>'
@@ -298,6 +299,8 @@ def apply(site,verify_only=False):
    if not (main and catalog and journey and main.end()<=catalog.start()<journey.start() and
            (unified or feature and journey.start()<feature.start())):
     raise RuntimeError("Academy catalog must precede guided paths and specialist feature "+lang)
+   if unified and not (journey.start() < doc.index('id="ma-catalog-grid-heading"')):
+    raise RuntimeError("Guided paths must precede the full inventory: "+lang)
    for journey,route in enumerate(SEQUENCES):
     for index in route:
      if f'href="{e(route_url(cards[index][0],journey))}"' not in doc:

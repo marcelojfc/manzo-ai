@@ -4,7 +4,9 @@
   const normalise = value => String(value || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
   function matches(item, filters) {
     const words = normalise(filters.query).split(/\s+/).filter(Boolean);
-    return ["topic", "level", "format"].every(key => !filters[key] || filters[key] === "all" || item[key] === filters[key]) &&
+    const topic = filters.topic || "all";
+    const topicMatch = topic === "all" || (topic.startsWith("path:") ? item.path === topic.slice(5) : item.topic === topic);
+    return topicMatch && ["level", "format"].every(key => !filters[key] || filters[key] === "all" || item[key] === filters[key]) &&
       words.every(word => normalise(item.text).includes(word));
   }
   if (typeof module !== "undefined" && module.exports) module.exports = {normalise, matches};
@@ -21,12 +23,13 @@
     const filters = {query: query.value, ...Object.fromEntries(Object.entries(selects).map(([key, node]) => [key, node.value]))};
     let total = 0;
     cards.forEach(card => {
-      const visible = matches({text: card.dataset.maSearch, topic: card.dataset.maCategory, level: card.dataset.maLevel, format: card.dataset.maFormat}, filters);
+      const visible = matches({text: card.dataset.maSearch, topic: card.dataset.maCategory, path: card.dataset.maPath, level: card.dataset.maLevel, format: card.dataset.maFormat}, filters);
       card.hidden = !visible;
       if (visible) total++;
     });
     count.textContent = String(total);
     empty.hidden = total !== 0;
+    reset.hidden = !normalise(query.value) && Object.values(selects).every(node => node.value === "all");
   }
   query.addEventListener("input", update);
   Object.values(selects).forEach(select => select.addEventListener("change", update));

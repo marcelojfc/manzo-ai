@@ -105,27 +105,34 @@ def render_card(row, rows, t, *, presentation=None):
     markup = CARD_RENDERER(item, labels, 2)
     # One type badge; the shared renderer's second badge repeats it for non-featured cards.
     markup = re.sub(r'<span class="ma-course-series">.*?</span>', "", markup)
-    attributes = f' data-ma-resource-id="{e(row["id"])}" data-ma-level="{e(row["level"])}" data-ma-format="{e(row["kind_key"])}"'
+    attributes = f' data-ma-path="{e(row["path"])}" data-ma-resource-id="{e(row["id"])}" data-ma-level="{e(row["level"])}" data-ma-format="{e(row["kind_key"])}"'
     if row["id"] in FEATURED:
         attributes += f' data-ma-featured-order="{FEATURED.index(row["id"]) + 1}"'
     # Search includes the task, prerequisite, level and resource type in this language.
-    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"], row.get("keywords","")))
-    markup = re.sub(r'data-ma-search="[^"]*"', 'data-ma-search="' + e(search) + '"', markup)
+    search = " ".join((row["title"], row["description"], row["outcome"], required, level, item["kind"], row["id"], row.get("keywords",""), t["paths"][row["path"]], t["topics"][row["category"]]))
+    markup = re.sub(r'data-ma-search="[^"]*"', lambda _: 'data-ma-search="' + e(search) + '"', markup)
+    skills = t["skills"].get(row["id"])
+    if skills:
+        hint = f'<span class="ma-course-orientation"><strong>{e(t["skillsLabel"])}</strong> · {e(skills)}</span>'
+        markup = markup.replace('<div class="ma-course-facts">', hint + '<div class="ma-course-facts">', 1)
     if row["id"] == "enterprise-nervous-system":
         attributes += ' id="enterprise-nervous-system"'
     return markup.replace("<article", "<article" + attributes, 1)
 
 def render(locale, rows, t, journeys):
     options = lambda values: '<option value="all">' + e(t["all"]) + '</option>' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in values.items())
-    selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" aria-label="{e(t[key])}" data-ma-select="{key}">{options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
+    path_options = {f"path:{key}": f"{label} ({sum(row['path'] == key for row in rows)})" for key, label in t["paths"].items()}
+    topic_options = options({}) + f'<optgroup label="{e(t["pathGroup"])}">' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in path_options.items()) + '</optgroup>' + f'<optgroup label="{e(t["topicGroup"])}">' + "".join(f'<option value="{e(key)}">{e(label)}</option>' for key, label in t["topics"].items()) + '</optgroup>'
+    selectors = "".join(f'<label class="ma-catalog-select-label" for="ma-select-{key}">{e(t[key])}<select id="ma-select-{key}" aria-label="{e(t[key])}" data-ma-select="{key}">{topic_options if key == "topic" else options(t[plural])}</select></label>' for key, plural in (("topic", "topics"), ("level", "levels"), ("format", "formats")))
     cards = "".join(render_card(row, rows, t) for row in rows)
     return f'''<section class="ma-pathways ma-academy-catalog" data-ma-pathways="v1" {MARKER} data-ma-academy-locale="{locale}" aria-labelledby="ma-catalog-title">
 <header class="ma-catalog-hero"><p class="ma-catalog-kicker">MANZO AI / ACADEMY</p><h1 id="ma-catalog-title">{e(t["title"])}</h1><p class="ma-catalog-lead">{e(t["lead"])}</p></header>
-<div class="ma-catalog-body"><aside class="ma-catalog-first" aria-labelledby="ma-catalog-first-title"><div><p>{e(t["first"])}</p><h2 id="ma-catalog-first-title">{e(t["beginner"])}</h2><p>{e(t["beginnerLead"])}</p><small>{e(t["noPrerequisite"])}</small></div><div class="ma-catalog-first-actions"><a class="ma-journey-start" href="{e(foundational_route(locale))}">{e(t["begin"])}</a><a href="#ma-journey-title-{locale}">{e(t["seePlan"])}</a></div></aside>
-<div class="ma-catalog-heading"><h2>{e(t["catalog"])}</h2><p class="ma-catalog-count" role="status" aria-live="polite" aria-atomic="true"><strong data-ma-count>{len(rows)}</strong> {e(t["count"])}</p></div>
-<fieldset class="ma-unified-controls" disabled><legend class="ma-visually-hidden">{e(t["search"])}</legend><label class="ma-unified-search" for="ma-course-search">{e(t["search"])}<input id="ma-course-search" type="search" placeholder="{e(t["placeholder"])}" autocomplete="off"></label>{selectors}<button type="button" data-ma-clear>{e(t["reset"])}</button></fieldset>
+<div class="ma-catalog-body"><aside class="ma-catalog-first" aria-labelledby="ma-catalog-first-title"><div><p>{e(t["first"])}</p><h2 id="ma-catalog-first-title">{e(t["beginner"])}</h2><p>{e(t["beginnerLead"])}</p><small>{e(t["noPrerequisite"])}</small></div><div class="ma-catalog-first-actions"><a class="ma-journey-start" href="{e(foundational_route(locale))}">{e(t["begin"])}</a><a href="#ma-journey-title-{locale}">{e(t["seePlan"])}</a><a href="#ma-catalog-grid-heading">{e(t["browse"])}</a></div></aside>
+{journeys}
+<div class="ma-catalog-heading"><h2 id="ma-catalog-grid-heading">{e(t["catalog"])}</h2><p class="ma-catalog-count" role="status" aria-live="polite" aria-atomic="true"><strong data-ma-count>{len(rows)}</strong> {e(t["count"].format(total=len(rows)))}</p></div>
+<fieldset class="ma-unified-controls" disabled><legend class="ma-visually-hidden">{e(t["search"])}</legend><label class="ma-unified-search" for="ma-course-search">{e(t["search"])}<input id="ma-course-search" type="search" placeholder="{e(t["placeholder"])}" autocomplete="off"></label>{selectors}<button type="button" data-ma-clear hidden>{e(t["reset"])}</button></fieldset>
 <noscript><p>{e(t["noJs"])}</p></noscript><div class="ma-catalog-empty" data-ma-empty hidden><h3>{e(t["empty"])}</h3><p>{e(t["emptyHint"])}</p></div>
-<div class="ma-course-grid" data-ma-course-grid>{cards}</div><p class="ma-catalog-disclaimer">{e(t["disclosure"])}</p></div></section>{journeys}'''
+<div class="ma-course-grid" data-ma-course-grid>{cards}</div><p class="ma-catalog-disclaimer">{e(t["disclosure"])}</p></div></section>'''
 
 def featured_cards(doc):
     return {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card for card in CARD.findall(doc) if "data-ma-featured-order=" in card}
@@ -164,6 +171,8 @@ def verify(site):
             raise RuntimeError("Academy discovery metadata drift: " + locale)
         if doc.count(MARKER) != 1 or parsed.resources != [row["id"] for row in rows]:
             raise RuntimeError("Incomplete or duplicated public inventory: " + locale)
+        if doc.index('data-ma-journeys="v1"') >= doc.index('id="ma-catalog-grid-heading"'):
+            raise RuntimeError("Guided discovery must precede catalogue: " + locale)
         if parsed.h1 != 1 or len(parsed.ids) != len(set(parsed.ids)):
             raise RuntimeError("Invalid Academy document structure: " + locale)
         for row in rows:

@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from academy_catalog import LOCALES, FEATURED, FOUNDATIONS, inventory, foundational_route
+from academy_catalog import LOCALES, FEATURED, FOUNDATIONS, inventory, foundational_route, PATHS, GUIDED
 
 class CatalogTests(unittest.TestCase):
     def test_inventory_and_prerequisites(self):
@@ -30,6 +30,22 @@ class CatalogTests(unittest.TestCase):
                     seen.add(cursor['id'])
                     self.assertIn(cursor['prerequisite'], by_id)
                     cursor = by_id[cursor['prerequisite']]
+
+    def test_path_partition_and_guided_prerequisites(self):
+        for locale in LOCALES:
+            for enterprise in (False, True):
+                rows = inventory(locale, include_enterprise=enterprise)
+                by_id = {r["id"]: r for r in rows}
+                self.assertEqual(len(rows), 25 if enterprise else 24)
+                for path, ids in PATHS.items():
+                    expected = set(ids) & set(by_id)
+                    self.assertEqual({r["id"] for r in rows if r["path"] == path}, expected)
+                for seq in GUIDED:
+                    seen = set()
+                    for key in seq:
+                        self.assertTrue(by_id[key]["prerequisite"] is None or by_id[key]["prerequisite"] in seen)
+                        seen.add(key)
+                self.assertEqual(tuple(map(len, GUIDED)), (5, 5, 6))
 
     def test_enterprise_course_discovery(self):
         for locale in LOCALES:

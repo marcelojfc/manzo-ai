@@ -21,7 +21,7 @@ def test(page,loc,width):
     expect(cards).to_have_count(25)
     expect(catalog.locator("fieldset")).to_be_enabled()
     expect(catalog.locator("[data-ma-count]")).to_have_text("25")
-    rows=cards.evaluate_all("(els)=>els.map(e=>({id:e.dataset.maResourceId,topic:e.dataset.maCategory,level:e.dataset.maLevel,format:e.dataset.maFormat,text:e.dataset.maSearch}))")
+    rows=cards.evaluate_all("(els)=>els.map(e=>({id:e.dataset.maResourceId,topic:e.dataset.maCategory,path:e.dataset.maPath,level:e.dataset.maLevel,format:e.dataset.maFormat,text:e.dataset.maSearch}))")
     assert len({r["id"] for r in rows})==25
     assert catalog.locator("h1").count()==1
     assert all(c.locator("a.ma-course-link").count()==1 for c in cards.all())
@@ -60,6 +60,11 @@ def test(page,loc,width):
     check([r["id"] for r in rows if all(r[k]==rows[0][k] for k in ("topic","level","format"))])
     reset.click()
     check([r["id"] for r in rows])
+    expect(reset).to_be_hidden()
+    for path in ("foundations","verification","development"):
+        catalog.locator('[data-ma-select="topic"]').select_option("path:"+path)
+        check([r["id"] for r in rows if r["path"]==path])
+        reset.click()
     assert not errors,(loc,width,errors)
 def main():
     with sync_playwright() as p:

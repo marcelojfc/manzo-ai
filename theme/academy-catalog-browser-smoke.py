@@ -23,6 +23,15 @@ def main():
                 assert cards.count() == len(rows)
                 assert catalog.locator('[data-ma-count]').inner_text() == str(len(rows))
                 assert page.locator('h1').count() == 1
+                assert catalog.locator('[data-ma-journeys]').count() == 1
+                assert catalog.locator('[data-ma-clear]').is_hidden()
+                assert catalog.evaluate('(el)=>Boolean(el.querySelector("[data-ma-journeys]").compareDocumentPosition(el.querySelector("#ma-catalog-grid-heading")) & Node.DOCUMENT_POSITION_FOLLOWING)')
+                for path in ("foundations", "verification", "development"):
+                    catalog.locator('[data-ma-select="topic"]').select_option("path:" + path)
+                    assert catalog.locator('[data-ma-count]').inner_text() == str(sum(r["path"] == path for r in rows))
+                    assert all(c.get_attribute("data-ma-path") == path for c in cards.all() if c.is_visible())
+                    catalog.locator('[data-ma-clear]').click()
+                    assert catalog.locator('[data-ma-clear]').is_hidden()
                 query = catalog.locator('#ma-course-search')
                 if 'enterprise-nervous-system' in by_id:
                     entry=catalog.locator('#enterprise-nervous-system')
