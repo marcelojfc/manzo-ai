@@ -11,7 +11,7 @@
  const invalidate=()=>{const result=document.getElementById("mr-grade-result");if(result)result.textContent="";};
  const apply=values=>{restoring=true;try{fields.forEach((x,i)=>{const v=values[i];if(typeof v!=="string")return;if(x.tagName==="SELECT"&&!Array.from(x.options).some(o=>o.value===v))return;x.value=v.slice(0,12000);x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}));});invalidate();}finally{restoring=false;}};
  function save(){if(restoring)return;invalidate();try{const raw=JSON.stringify({version:1,values:fields.map(x=>x.value)});if(raw.length>250000)throw Error("limit");localStorage.setItem(key,raw);status.textContent=c.saved;}catch(_){status.textContent=c.error;}}
- try{const raw=localStorage.getItem(key);if(raw){const d=JSON.parse(raw);if(raw.length>250000||d.version!==1||!Array.isArray(d.values)||d.values.length!==fields.length)throw Error("schema");apply(d.values);status.textContent=c.restored;}}catch(_){status.textContent=c.error;}
+ try{const raw=localStorage.getItem(key);if(raw){const d=JSON.parse(raw);if(raw.length>250000||d.version!==1||!Array.isArray(d.values)||d.values.length!==fields.length||d.values.some(v=>typeof v!=="string"||v.length>12000))throw Error("schema");apply(d.values);status.textContent=c.restored;}}catch(_){status.textContent=c.error;}
  for(const x of fields){x.addEventListener("input",save);x.addEventListener("change",save);}
  reset.disabled=false;exp.disabled=false;
  reset.onclick=()=>{if(!confirm(c.confirm))return;let removed=true;try{localStorage.removeItem(key);}catch(_){removed=false;}apply(initials);status.textContent=removed?c.cleared:c.error;};

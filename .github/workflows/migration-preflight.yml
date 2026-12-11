@@ -9,7 +9,7 @@ permissions:
 jobs:
   future-url-build:
     runs-on: ubuntu-24.04 # Playwright 1.55 Chromium supported runner
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -690,7 +690,17 @@ jobs:
           python3 theme/pa03-legacy-browser-smoke.py
           python3 theme/pa03-governance-browser-smoke.py
           python3 theme/pa03-teaching-browser-smoke.py
+          python3 theme/pa04-storage-smoke.py
+          python3 theme/pa04-final-browser-audit.py --map /tmp/manzo-pedagogy-map/pedagogy-content-map.json --output /tmp/manzo-pa04
           MANZO_COMPANION_TEST_BASE=http://127.0.0.1:8765/manzo-ai/ python3 editorial/learning/ai-teaching-lab/tests/reading-companion-browser-smoke.py
+      - name: Upload PA04 final browser audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pa04-final-browser-audit
+          path: /tmp/manzo-pa04/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Upload candidate browser evidence
         if: always()
         uses: actions/upload-artifact@v4

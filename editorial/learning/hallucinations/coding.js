@@ -12,6 +12,10 @@ cases.forEach(card=>{
     answer.hidden=!answer.hidden;button.textContent=answer.hidden?labels.reveal:labels.hide;
   });
 });
+document.addEventListener('manzo:written-evidence-reset',event=>{
+ if(event.detail?.kind!=='coding')return;
+ for(const card of cases){card.querySelector('[data-hc-solution]').hidden=true;card.querySelector('[data-hc-review]').textContent=labels.reveal;}
+});
 const gateChecks=[...root.querySelectorAll('[data-hc-gate]')];
 const gateStatus=root.querySelector('[data-hc-gate-status]');
 function refreshGate(){const n=gateChecks.filter(c=>c.checked).length;gateStatus.textContent=n+' / '+gateChecks.length+' · '+labels.gateReminder}

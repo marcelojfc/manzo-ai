@@ -72,7 +72,7 @@ def audit(site,output):
                 if len(h1)!=1:raise RuntimeError("Missing or repeated H1 "+route)
                 if r["stage"] in ("PA01_STRUCTURAL_PASS","PA03_STRUCTURAL_PASS") and tuple(page.blocks)!=BLOCKS:
                     raise RuntimeError("Pilot standard regressed: "+route)
-                unique[route]={"id":id,"route":route,"native_locale":lang,"h1":h1[0],"sha256":hash_,"anchors":anchors,"pedagogy_blocks":page.blocks,"headings":page.headings,"controls":dict(page.controls),"external_http_links":len(set(a for a in page.links if a.startswith(("https://","http://")) and "github.io/manzo-ai/" not in a))}
+                unique[route]={"id":id,"route":route,"native_locale":lang,"h1":h1[0],"sha256":hash_,"anchors":anchors,"pedagogy_blocks":page.blocks,"headings":page.headings,"controls":dict(page.controls),"external_http_links":len(set(a for a in page.links if a.startswith(("https://","http://")) and "github.io/manzo-ai/" not in a)),"external_http_urls":sorted(set(a for a in page.links if a.startswith(("https://","http://")) and "github.io/manzo-ai/" not in a))}
             target_records.append({"id":id,"catalogue_locale":locale,"native_locale":lang,"route":route,"stage":r["stage"]})
     for lang,route in RES["teaching"]["companions"].items():
         page,hash_=read(site,route)
@@ -86,7 +86,7 @@ def audit(site,output):
                 route=row["route"]+f"/unita{n:02}"
                 page,hash_=read(site,route)
                 if page.lang!=row["native_locale"] or tuple(page.blocks)!=BLOCKS:raise RuntimeError("Unit pilot drift "+route)
-                supporting.append({"id":row["id"],"route":route,"native_locale":page.lang,"sha256":hash_,"scope":"PA01_UNIT","headings":page.headings})
+                supporting.append({"id":row["id"],"route":route,"native_locale":page.lang,"sha256":hash_,"scope":"PA01_UNIT","headings":page.headings,"pedagogy_blocks":page.blocks})
     teaching=next(x for x in target_records if x["id"]=="teaching" and x["catalogue_locale"]=="it")
     for n in range(1,6):
         route=teaching["route"]+f"/modulo-{n:02}"

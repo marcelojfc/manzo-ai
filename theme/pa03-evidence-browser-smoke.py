@@ -19,8 +19,15 @@ with sync_playwright() as pw:
             assert page.locator(selector).input_value()==text
             with page.expect_download() as downloaded:page.locator("[data-pa-evidence-export]").click()
             assert text in Path(downloaded.value.path()).read_text(encoding="utf-8")
+            reveal=page.locator(".hx-reveal" if kind=="core" else "[data-hc-review]").first
+            feedback=page.locator(".hx-case-feedback" if kind=="core" else "[data-hc-solution]").first
+            reveal.click();assert feedback.is_visible()
             page.once("dialog",lambda d:d.dismiss());page.locator("[data-pa-evidence-reset]").click();assert page.locator(selector).input_value()==text
+            assert feedback.is_visible()
             page.once("dialog",lambda d:d.accept());page.locator("[data-pa-evidence-reset]").click();assert page.locator(selector).input_value()==""
+            assert not feedback.is_visible()
+            assert reveal.is_disabled()
+            if kind=="core":assert page.locator("#hx-case-progress").inner_text()=="0 / 10"
             page.reload(wait_until="load");assert page.locator(selector).input_value()==""
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),(lang,kind)
             assert not errors,errors;page.close()
