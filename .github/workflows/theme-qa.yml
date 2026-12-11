@@ -30,6 +30,8 @@ on:
       - 'theme/site-integrity-audit.py'
       - 'theme/seo-final-polish.py'
       - 'theme/finalize-search-index.py'
+      - 'theme/search_intent.py'
+      - 'theme/tests/test_search_intent.py'
       - 'theme/tests/test_search_discovery.py'
       - 'theme/academy-journeys-browser-smoke.py'
       - 'theme/home-showcase-browser-smoke.py'
@@ -232,6 +234,13 @@ jobs:
           python3 theme/numbers-charts-browser-smoke.py
           python3 theme/foundation-format-browser-smoke.py
           python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
+          python3 -m unittest discover -s theme/tests -p 'test_search_intent.py' -v
+          python3 theme/publish-pa03-legacy-pedagogy.py --site _site
+          python3 theme/publish-pa03-legacy-pedagogy.py --site _site --verify-only
+          python3 theme/publish-pa03-governance-pedagogy.py --site _site
+          python3 theme/publish-pa03-governance-pedagogy.py --site _site --verify-only
+          python3 theme/publish-pa03-teaching-pedagogy.py --site _site
+          python3 theme/publish-pa03-teaching-pedagogy.py --site _site --verify-only
           python3 theme/rewrite-owner-urls.py --site _site --old-owner manzo8b --new-owner marcelojfc
           python3 theme/finalize-search-index.py --site _site
           python3 theme/finalize-search-index.py --site _site --verify-only

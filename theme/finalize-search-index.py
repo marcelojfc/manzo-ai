@@ -21,6 +21,7 @@ XHTML='http://www.w3.org/1999/xhtml'
 ET.register_namespace('',NS);ET.register_namespace('xhtml',XHTML)
 MAPS={'it':('mappa-del-sito','Mappa del sito'),'en':('site-map','Site map'),'es':('mapa-del-sitio','Mapa del sitio')}
 ABOUT={'it':'chi-siamo','en':'about','es':'quienes-somos'}
+DISCOVERY_HUBS={'it/','en/','es/','it/academy/','en/academy/','es/academia/'}
 
 class Page(HTMLParser):
     def __init__(self,html):
@@ -89,6 +90,27 @@ def schema_payloads(html):
         result.append(data)
     return result
 
+def synchronize_hub_schema(html,url):
+    """Align the six rebuilt public hubs with their final head metadata.
+    Preserve the Academy ItemList, learning outcomes, source dates and all body HTML.
+    Do not overwrite course-specific schema descriptions or author declarations.
+    """
+    if url[len(BASE):] not in DISCOVERY_HUBS or Page(html).noindex:return html
+    page=Page(html)
+    match=re.search(r'<title\b[^>]*>(.*?)</title\s*>',html,re.I|re.S)
+    desc=[m.get('content','') for m in page.metas if m.get('name')=='description']
+    if not match or len(desc)!=1 or not desc[0].strip():raise RuntimeError('Hub metadata missing: '+url)
+    title=unescape(match.group(1)).strip()
+    pattern=r'(<script\b(?=[^>]*\btype\s*=\s*["\']application/ld\+json["\'])[^>]*>)(.*?)(</script\s*>)'
+    def replace(m):
+        data=json.loads(m[2])
+        if data.get('@type')!='WebPage' or data.get('url')!=url:return m[0]
+        data.update(name=title,description=desc[0],publisher={'@id':BASE+'#organization'},isPartOf={'@id':BASE+'#website'})
+        crumb=data.get('breadcrumb',{}).get('itemListElement',[])
+        if crumb and crumb[-1].get('item')==url:crumb[-1]['name']=title
+        return m[1]+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+m[3]
+    return re.sub(pattern,replace,html,flags=re.I|re.S)
+
 def ensure_schema(html, url, locale):
     if schema_payloads(html):
         return html
@@ -127,6 +149,9 @@ def validate_schema(site,pages):
         for data in payloads:
             kind=data.get("@type","@graph");types.extend(kind if isinstance(kind,list) else [kind])
             if "url" in data and data["url"]!=url:raise RuntimeError("Schema URL differs from canonical: "+url)
+            if relative in DISCOVERY_HUBS and data.get("@type") in ("WebPage","CollectionPage"):
+                desc=next((m.get("content") for m in page.metas if m.get("name")=="description"),None)
+                if data.get("name")!=title or data.get("description")!=desc:raise RuntimeError("Stale public hub metadata: "+url)
             if isinstance(data.get("inLanguage"),str) and data["inLanguage"].split("-")[0].lower()!=lang:
                 raise RuntimeError("Schema language differs from page: "+url)
             if data.get("@type")=="CollectionPage" and isinstance(data.get("mainEntity"),dict) and data["mainEntity"].get("@type")=="ItemList" and relative in ("it/academy/","en/academy/","es/academia/"):
@@ -186,17 +211,25 @@ def sitemap_files(pages):
     return files
 
 def run(site,verify=False,report_path=None):
+    from search_intent import plan, apply as apply_intent, audit as audit_intents
+    intents=plan()
     for path in sorted(site.rglob('index.html')):
         original=path.read_text(encoding='utf8');updated=enhance(original,path.relative_to(site).as_posix())
         if not Page(updated).noindex:
             match=re.search(r'<html\b[^>]*\blang=["\']([^"\']+)["\']',updated,re.I)
             if not match:raise RuntimeError("Missing html language: "+str(path))
-            updated=ensure_schema(updated,canonical(path,site),match.group(1))
+            url=canonical(path,site)
+            updated=ensure_schema(updated,url,match.group(1))
+            updated=synchronize_hub_schema(updated,url)
+            route=url[len(BASE):].rstrip('/')
+            if route in intents:updated=apply_intent(updated,intents[route])
         if original!=updated:
             if verify:raise RuntimeError('Final search enhancement missing: '+str(path))
             path.write_text(updated,encoding='utf8')
     pages=inventory(site)
     report=validate_schema(site,pages)
+    report['semantic_intelligence']=audit_intents(site)
+    print(f"PASS SG02 semantic intelligence: {report['semantic_intelligence']['targets']} mapped targets; {report['semantic_intelligence']['answer_blocks']} source-linked answers; no measured ranking claims")
     robots=(site/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE}sitemap.xml" not in robots or re.search(r"(?mi)^\s*Disallow:\s*/\s*$",robots):
         raise RuntimeError("Project discovery policy invalid")

@@ -1,0 +1,34 @@
+name: MANZO AI — SG03 public discovery evidence
+on:
+  push:
+    branches:
+      - editorial/ea05-duration-estimates
+    paths:
+      - 'theme/sg03-public-audit.py'
+      - 'product/learning-experience/visibility-panel.json'
+      - '.github/workflows/sg03-public-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Observe existing public release (no submissions or deploy)
+        run: |
+          python3 -m py_compile theme/sg03-public-audit.py
+          python3 theme/sg03-public-audit.py --output /tmp/sg03/public-discovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sg03-public-discovery
+          path: |
+            /tmp/sg03/public-discovery.json
+            product/learning-experience/visibility-panel.json
+          if-no-files-found: error
+          retention-days: 30
