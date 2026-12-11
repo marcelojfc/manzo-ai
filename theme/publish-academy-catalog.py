@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import shutil
 
-from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route
+from academy_catalog import BASE, ROOT, LOCALES, HUBS, FEATURED, FOUNDATIONS, inventory, foundational_route, home_showcase_ids
 from teaching_reading_companion import ROUTES as READING_ROUTES
 
 SOURCE = ROOT / "product/learning-experience"
@@ -115,7 +115,7 @@ def render_card(row, rows, t, *, presentation=None):
                 description=t["outcome"] + " " + row["outcome"][0].lower() + row["outcome"][1:], pathHint=required)
     if presentation:
         item.update(presentation)
-    labels = dict(featured=level, orientationLabel=t["prerequisite"], open={"it": "Apri il percorso", "en": "Open learning path", "es": "Abrir el itinerario"}[t["locale"]])
+    labels = dict(featured=level, orientationLabel=t["prerequisite"], open=item.get("cta", {"it": {"lesson":"Inizia la lezione","course":"Inizia il corso","lab":"Apri il laboratorio"}, "en":{"lesson":"Start lesson","course":"Start course","lab":"Open the lab"}, "es":{"lesson":"Inicia la lección","course":"Inicia el curso","lab":"Abre el laboratorio"}}[t["locale"]][row["kind_key"]]))
     markup = CARD_RENDERER(item, labels, 2)
     if row["language"] != t["locale"]:
         markup = markup.replace('<a class="ma-course-link"', f'<a hreflang="{e(row["language"])}" class="ma-course-link"', 1)
@@ -158,6 +158,10 @@ def render(locale, rows, t, journeys):
 
 def featured_cards(doc):
     return {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card for card in CARD.findall(doc) if "data-ma-featured-order=" in card}
+
+def showcase_cards(doc, locale):
+    by_id={re.search(r'data-ma-resource-id="([^"]+)"', card).group(1):card for card in CARD.findall(doc)}
+    return {i:by_id[key] for i,key in enumerate(home_showcase_ids(inventory(locale)),1)}
 
 def synchronise_home(site, locale, cards):
     page = site / locale / "index.html"
@@ -219,7 +223,7 @@ def verify(site):
         if len(feature) != len(FEATURED): raise RuntimeError("Home featured selection lost")
         home = (site / locale / "index.html").read_text(encoding="utf-8")
         if 'data-ma-home-v2="preview"' in home:
-            for index, card in feature.items():
+            for index, card in showcase_cards(doc, locale).items():
                 if card.replace("<article", f'<article data-ma-v2-card="{index}"', 1) not in home:
                     raise RuntimeError("Home/Academy component drift")
             if e(foundational_route(locale)) not in home:
@@ -257,7 +261,7 @@ def publish(site):
         doc = inject_discovery(doc, locale, inventory(locale), t)
         # All existing lesson/course URLs and the Academy canonical identity remain stable.
         path.write_text(doc, encoding="utf-8")
-        synchronise_home(site, locale, featured_cards(doc))
+        synchronise_home(site, locale, showcase_cards(doc, locale))
     verify(site)
 
 if __name__ == "__main__":

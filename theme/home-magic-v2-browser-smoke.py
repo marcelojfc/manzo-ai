@@ -173,9 +173,9 @@ def test_page(page,loc,width):
  assert academy and academy.status==200
  unified=page.locator('[data-ma-unified-catalog="v1"]').count()==1
  if unified:
-  from academy_catalog import inventory
+  from academy_catalog import inventory, home_showcase_ids
   assert page.locator('[data-ma-resource-id]').count()==len(inventory(loc))
-  selected=[page.locator(f'[data-ma-featured-order="{i}"]') for i in range(1,7)]
+  selected=[page.locator(f'[data-ma-resource-id="{key}"]') for key in home_showcase_ids(inventory(loc))]
  else:
   assert page.locator('[data-ma-v2-academy="preview"] .ma-v2-extra-link').count()==7
   assert page.locator('[data-ma-course-card="1"]').count()==6

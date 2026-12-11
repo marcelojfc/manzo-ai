@@ -68,11 +68,10 @@ def inspect(site: Path) -> None:
         original = ACADEMY_CARD.findall(academy)
         unified = 'data-ma-unified-catalog="v1"' in academy
         if unified:
-            from academy_catalog import inventory
+            from academy_catalog import inventory, home_showcase_ids
             check(len(original) == len(inventory(locale)), "Unified inventory incomplete: " + locale)
-            selected = {int(re.search(r'data-ma-featured-order="(\d+)"', card).group(1)): card
-                        for card in original if 'data-ma-featured-order=' in card}
-            original = [selected[number] for number in range(1, 7)]
+            selected = {re.search(r'data-ma-resource-id="([^"]+)"', card).group(1):card for card in original}
+            original = [selected[key] for key in home_showcase_ids(inventory(locale))]
         featured = HOME_CARD.findall(home)
         check(len(original) == len(featured) == 6,
               "Exactly six native Academy cards expected: " + locale)

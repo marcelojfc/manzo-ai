@@ -14,6 +14,12 @@ HUBS = {"it": "it/academy", "en": "en/academy", "es": "es/academia"}
 FOUNDATIONS = ("intro", "model", "prompt", "checking", "workflow")
 FEATURED = ("hallucinations", "coding", "model", "prompt", "checking", "workflow")
 
+def home_showcase_ids(rows):
+    """Six specialist resources, distinct from the three Home entry points and foundations."""
+    keys={r['id'] for r in rows}
+    enterprise='enterprise-nervous-system' if 'enterprise-nervous-system' in keys else 'numbers-charts'
+    return ('hallucinations','coding',enterprise,'project-context','reliability','centroni')
+
 # Primary editorial classification, not a mandatory linear syllabus.
 PATHS = {
     "foundations": ("intro", "model", "prompt", "checking", "workflow", "society", "prompt-primer"),
