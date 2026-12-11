@@ -22,7 +22,9 @@ with sync_playwright() as pw:
         assert page.locator("#mappe svg").count()==4
         assert page.locator("#quiz fieldset").count()==10
         assert page.locator("#crossword input[data-letter]").count()>20
-        page.locator("[data-enx-open=reading-2]").click()
+        assert page.locator("[data-ma-pedagogy-nucleus]").count()==4
+        assert page.locator("[data-ma-mastery-question]").count()==3
+        page.locator(".enx-nuclei [data-enx-open=reading-2]").click()
         page.wait_for_function("document.querySelector(\x27#reading-2 details\x27).open")
         assert page.locator("#reading-2 details").get_attribute("open") is not None
         page.locator("#reading-2 .enx-read").check()
@@ -121,6 +123,9 @@ with sync_playwright() as pw:
         page.reload()
         assert page.locator("#reflection-1").input_value()=="QA reasoned decision"
         assert page.locator(".enx-criterion").first.is_checked()
+        with page.expect_download() as downloaded:page.locator("#project-export").click()
+        exported=Path(downloaded.value.path()).read_text(encoding="utf-8")
+        assert "QA reasoned decision" in exported and "- [x]" in exported
         page.evaluate("window.print=()=>window.printCalled=true")
         page.locator("#project-print").click()
         assert page.evaluate("window.printCalled")
