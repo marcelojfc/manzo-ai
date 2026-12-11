@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "minutes": [
+    15,
+    120,
+    120,
+    30,
+    15
+  ],
+  "readingGroups": [
+    [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4
+      ],
+      [
+        6
+      ]
+    ]
+  ],
+  "locales": {
+    "it": {
+      "ui": {
+        "scope": "Simulazione didattica aperta, senza certificazione accreditata. Le attività non inviano le risposte a server. Il salvataggio dei contributi è facoltativo, locale al browser e separato per lingua. Non inserire dati personali o riservati.",
+        "caseTitle": "Il caso fil rouge · ordine 40, consegna 36, fattura 40",
+        "caseLead": "Sei responsabile della trasformazione di un distributore per la ristorazione. Vendite, magazzino e amministrazione devono risolvere la discrepanza di quattro casse prima di autorizzare il processo. I dati dei laboratori sono simulati; le varianti non sono dati cumulabili.",
+        "caseRoles": "Attori: vendite, magazzino, amministrazione, responsabile della trasformazione. Materiali: ordine, DDT, fattura e risultati dei simulatori.",
+        "unit": "Unità",
+        "estimate": "Stima progettuale, non validata con rilevazioni dei tempi",
+        "advanced": "Livello avanzato professionale",
+        "project": "Progetto finale",
+        "opening": "Apertura e prerequisiti",
+        "concept": "Nuclei concettuali e operativi",
+        "lab": "Laboratorio sul caso",
+        "delivery": "Cosa porti nel Progetto Finale",
+        "mastery": "Verifica di padronanza e passaggio",
+        "goal": "Saprai",
+        "method": "Regola / metodo",
+        "apply": "Applicazione sul caso",
+        "output": "Output",
+        "reading": "Letture collegate",
+        "previous": "Riprendi il contributo precedente",
+        "first": "Non è richiesta un’unità precedente. Leggi il caso e individua i tre sistemi coinvolti.",
+        "next": "Unità successiva",
+        "review": "Riscontro ragionato",
+        "checkpoint": "Tre domande di controllo critico",
+        "noPass": "Non è un voto né un prerequisito bloccante. Rivedi le risposte e conserva le evidenze prima di proseguire.",
+        "planning": [
+          "15 min",
+          "120 min",
+          "120 min",
+          "30 min",
+          "15 min"
+        ],
+        "practical": "Completa il laboratorio simulato, confronta i risultati e annota le prove; non trasformare scenari alternativi in un’unica somma.",
+        "minutes": "5 ore stimate",
+        "closure": "Criteri di qualità e decisione",
+        "readingGroup": "Letture",
+        "start": "Esplora i nuclei",
+        "contribute": "Contributo",
+        "projectGo": "Vai al Progetto finale",
+        "export": "Esporta il tuo lavoro (.md)"
+      },
+      "units": [
+        {
+          "focus": "Riconciliare le fonti e impedire una fatturazione incoerente",
+          "artifact": "Mappa delle fonti autorevoli e regola di riconciliazione",
+          "groups": [
+            [
+              "Riconoscere i silos",
+              "Separare responsabilità e stati del processo",
+              "Individua dove vivono ordine, DDT e fattura",
+              "Mappa dei tre sistemi"
+            ],
+            [
+              "Identificare fonti autorevoli",
+              "Definire autorità per entità, non per un unico database",
+              "Decidi chi attesta quantità ordinata e consegnata",
+              "Matrice entità / fonte / responsabile"
+            ],
+            [
+              "Riconciliare i documenti",
+              "Confrontare ordine, consegna e fattura prima dell'approvazione",
+              "Calcola lo scarto 40–36 e segnala l'incoerenza",
+              "Regola di riconciliazione"
+            ],
+            [
+              "Gestire eccezioni",
+              "Separare correzione, escalation e autorizzazione",
+              "Blocca la fattura errata senza fermare le altre operazioni",
+              "Registro eccezione e responsabile"
+            ]
+          ],
+          "checks": [
+            [
+              "Quale fonte attesta la consegna effettiva?",
+              "Il DDT o la registrazione di ricezione verificata; l'ordine attesta la richiesta."
+            ],
+            [
+              "Qual è lo scarto e cosa non puoi autorizzare automaticamente?",
+              "Quattro casse; la fattura incoerente richiede riconciliazione e approvazione."
+            ],
+            [
+              "Perché un unico database non basta?",
+              "Servono responsabilità, qualità e regole di aggiornamento per ogni entità."
+            ]
+          ]
+        },
+        {
+          "focus": "Far propagare l'ammanco entro tempi utili, senza duplicati",
+          "artifact": "Flusso informativo, tempi massimi e due indicatori con soglia",
+          "groups": [
+            [
+              "Scegliere la frequenza utile",
+              "Confrontare batch, API ed eventi in base al rischio",
+              "Indica entro quando l'ammanco deve raggiungere l'amministrazione",
+              "Flusso con latenza massima"
+            ],
+            [
+              "Prevenire doppie elaborazioni",
+              "Identificare evento, versione e idempotenza",
+              "Simula una notifica di consegna ripetuta",
+              "Controllo duplicati e ritardi"
+            ],
+            [
+              "Misurare il servizio",
+              "Definire metrica, denominatore, soglia e responsabile",
+              "Proponi due indicatori per ritardi e fatture incoerenti",
+              "Due KPI con soglia e fonte"
+            ],
+            [
+              "Chiudere il circuito",
+              "Gestire anomalie, conferme e ripristino",
+              "Descrivi cosa accade se il messaggio non arriva",
+              "Circuito di feedback e fallback"
+            ]
+          ],
+          "checks": [
+            [
+              "Velocità significa sempre tempo reale?",
+              "No. La latenza accettabile dipende dal rischio e dal momento della decisione."
+            ],
+            [
+              "Come eviti una seconda fattura per lo stesso evento?",
+              "Chiave idempotente, controllo di versione e registrazione dell'esito."
+            ],
+            [
+              "Cosa deve accompagnare una soglia KPI?",
+              "Fonte, denominatore, periodo, proprietario e azione se superata."
+            ]
+          ]
+        },
+        {
+          "focus": "Governare l'assistente IA senza delegare autorizzazioni",
+          "artifact": "Perimetro di delega, astensione ed escalation umana",
+          "groups": [
+            [
+              "Delimitare il compito IA",
+              "Separare assistenza informativa da decisione operativa",
+              "Fai classificare l'anomalia, non autorizzare la fattura",
+              "Mappa delle azioni consentite"
+            ],
+            [
+              "Controllare fonti e permessi",
+              "Consultazione verificata e minimo privilegio",
+              "Limita la lettura a ordine e documenti ammessi",
+              "Matrice fonte / permesso"
+            ],
+            [
+              "Prevedere l'astensione",
+              "Fermare azioni su dati mancanti o istruzioni estranee",
+              "Definisci il comportamento se manca il DDT",
+              "Regole STOP e astensione"
+            ],
+            [
+              "Organizzare la revisione umana",
+              "Assegnare responsabilità e verificare esiti",
+              "Indica chi può sbloccare la fattura e con quale prova",
+              "Escalation e criteri di verifica"
+            ]
+          ],
+          "checks": [
+            [
+              "L'IA può approvare la fattura perché riconosce l'anomalia?",
+              "No. Classificare non equivale ad avere autorità di autorizzazione."
+            ],
+            [
+              "Cosa fare se manca una fonte indispensabile?",
+              "Astenersi, dichiarare la lacuna e inoltrare al responsabile."
+            ],
+            [
+              "Che cosa rende significativo il controllo umano?",
+              "Accesso alle prove, tempo, responsabilità e potere di fermare o correggere."
+            ]
+          ]
+        },
+        {
+          "focus": "Scegliere un intervento sostenibile e verificabile a 30 giorni",
+          "artifact": "Confronto di due alternative, decisione e tre azioni a 30 giorni",
+          "groups": [
+            [
+              "Confrontare alternative",
+              "Valutare intervento organizzativo, integrazione e IA",
+              "Confronta almeno due modi di risolvere l'ammanco",
+              "Tabella alternative e criteri"
+            ],
+            [
+              "Valutare costi e rischi",
+              "Distinguere costo iniziale, ricorrente e beneficio atteso",
+              "Stima ipotesi e costi di manutenzione senza sommare scenari",
+              "Registro ipotesi e costi"
+            ],
+            [
+              "Progettare continuità",
+              "Prevedere guasto, fallback e ripristino",
+              "Simula l'indisponibilità dell'integrazione o dell'IA",
+              "Piano di continuità"
+            ],
+            [
+              "Decidere il pilota",
+              "Definire evidenze, soglie e condizioni di stop",
+              "Scegli pilota, rivedi o ferma con prime tre azioni",
+              "Decisione professionale a 30 giorni"
+            ]
+          ],
+          "checks": [
+            [
+              "Quando una soluzione organizzativa basta?",
+              "Quando risolve il rischio con controlli verificabili e costo sostenibile, senza tecnologia superflua."
+            ],
+            [
+              "Cosa deve accadere se l'integrazione è indisponibile?",
+              "Passare a un fallback controllato, conservare evidenze e riconciliare prima del ripristino."
+            ],
+            [
+              "Cosa rende verificabile un pilota?",
+              "Baseline, metriche, proprietari, scadenze e soglie di revisione o stop."
+            ]
+          ]
+        }
+      ]
+    },
+    "en": {
+      "ui": {
+        "scope": "Open educational simulation, no accredited certification. Activities send no answers to a server. Optional contribution saving stays in the browser, separately for each language. Do not enter personal or confidential data.",
+        "caseTitle": "Continuing case · order 40, delivery 36, invoice 40",
+        "caseLead": "You lead transformation at a food-service distributor. Sales, warehouse and finance must resolve a four-case discrepancy before authorising the process. Laboratory data are simulated; alternative scenarios must not be added together.",
+        "caseRoles": "Actors: sales, warehouse, finance, transformation lead. Materials: order, delivery note, invoice and simulator results.",
+        "unit": "Unit",
+        "estimate": "Planning estimate, not validated by measured study times",
+        "advanced": "Advanced professional level",
+        "project": "Final project",
+        "opening": "Opening and prerequisites",
+        "concept": "Conceptual and operational modules",
+        "lab": "Case laboratory",
+        "delivery": "What you bring to the final project",
+        "mastery": "Mastery check and transition",
+        "goal": "You will be able to",
+        "method": "Rule / method",
+        "apply": "Apply to the case",
+        "output": "Output",
+        "reading": "Related readings",
+        "previous": "Review the previous contribution",
+        "first": "No preceding unit is required. Read the case and identify the three systems involved.",
+        "next": "Next unit",
+        "review": "Reasoned feedback",
+        "checkpoint": "Three critical control questions",
+        "noPass": "This is not a grade or a blocking prerequisite. Review your answers and keep evidence before continuing.",
+        "planning": [
+          "15 min",
+          "120 min",
+          "120 min",
+          "30 min",
+          "15 min"
+        ],
+        "practical": "Complete the simulated lab, compare results and record evidence; do not aggregate alternative scenarios.",
+        "minutes": "5 estimated hours",
+        "closure": "Quality criteria and decision",
+        "readingGroup": "Readings",
+        "start": "Explore the modules",
+        "contribute": "Contribution",
+        "projectGo": "Go to the final project",
+        "export": "Export your work (.md)"
+      },
+      "units": [
+        {
+          "focus": "Reconcile sources and prevent inconsistent invoicing",
+          "artifact": "Authoritative-source map and reconciliation rule",
+          "groups": [
+            [
+              "Recognise silos",
+              "Separate responsibilities and process states",
+              "Locate order, delivery note and invoice",
+              "Three-system map"
+            ],
+            [
+              "Identify authoritative sources",
+              "Define authority per entity, not a single database",
+              "Decide who attests ordered and delivered quantities",
+              "Entity / source / owner matrix"
+            ],
+            [
+              "Reconcile documents",
+              "Compare order, delivery and invoice before approval",
+              "Calculate the 40–36 difference and flag inconsistency",
+              "Reconciliation rule"
+            ],
+            [
+              "Manage exceptions",
+              "Separate correction, escalation and authorisation",
+              "Hold the wrong invoice without stopping other work",
+              "Exception record and owner"
+            ]
+          ],
+          "checks": [
+            [
+              "Which source attests actual delivery?",
+              "The verified delivery note or receipt record; the order attests the request."
+            ],
+            [
+              "What is the discrepancy and what cannot be automatically authorised?",
+              "Four cases; reconcile and approve the inconsistent invoice."
+            ],
+            [
+              "Why is a single database insufficient?",
+              "Each entity needs responsibility, data quality and update rules."
+            ]
+          ]
+        },
+        {
+          "focus": "Propagate the shortage in time without duplicates",
+          "artifact": "Information flow, maximum times and two threshold indicators",
+          "groups": [
+            [
+              "Choose useful frequency",
+              "Compare batch, API and events according to risk",
+              "Set when finance must learn about the shortage",
+              "Flow with maximum latency"
+            ],
+            [
+              "Prevent duplicate processing",
+              "Identify event, version and idempotency",
+              "Simulate repeated delivery notification",
+              "Duplicate and delay control"
+            ],
+            [
+              "Measure service",
+              "Define metric, denominator, threshold and owner",
+              "Propose two indicators for delays and inconsistent invoices",
+              "Two KPIs with threshold and source"
+            ],
+            [
+              "Close the feedback loop",
+              "Manage exceptions, acknowledgements and recovery",
+              "Describe what happens when a message fails",
+              "Feedback loop and fallback"
+            ]
+          ],
+          "checks": [
+            [
+              "Does speed always mean real time?",
+              "No. Acceptable latency depends on risk and the decision point."
+            ],
+            [
+              "How do you prevent a second invoice for one event?",
+              "Idempotency key, version control and outcome record."
+            ],
+            [
+              "What must accompany a KPI threshold?",
+              "Source, denominator, period, owner and action when exceeded."
+            ]
+          ]
+        },
+        {
+          "focus": "Govern AI assistance without delegating authorisation",
+          "artifact": "Delegation boundaries, abstention and human escalation",
+          "groups": [
+            [
+              "Bound the AI task",
+              "Separate information assistance from operational decisions",
+              "Classify the anomaly without authorising the invoice",
+              "Allowed-action map"
+            ],
+            [
+              "Control sources and permissions",
+              "Verified retrieval and least privilege",
+              "Restrict access to authorised order and documents",
+              "Source / permission matrix"
+            ],
+            [
+              "Require abstention",
+              "Stop actions on missing data or injected instructions",
+              "Define behaviour if the delivery note is absent",
+              "STOP and abstention rules"
+            ],
+            [
+              "Organise human review",
+              "Assign responsibility and verify outcomes",
+              "Identify who may release the invoice and on what evidence",
+              "Escalation and verification criteria"
+            ]
+          ],
+          "checks": [
+            [
+              "Can AI approve an invoice because it detects an anomaly?",
+              "No. Classification does not confer authority."
+            ],
+            [
+              "What if an essential source is missing?",
+              "Abstain, state the gap and escalate to the responsible person."
+            ],
+            [
+              "What makes human review meaningful?",
+              "Evidence access, time, responsibility and power to stop or correct."
+            ]
+          ]
+        },
+        {
+          "focus": "Choose a sustainable and testable 30-day intervention",
+          "artifact": "Two-alternative comparison, decision and three 30-day actions",
+          "groups": [
+            [
+              "Compare alternatives",
+              "Evaluate organisational fixes, integration and AI",
+              "Compare at least two ways to resolve the shortage",
+              "Alternative and criteria table"
+            ],
+            [
+              "Assess cost and risk",
+              "Separate initial cost, recurring cost and expected benefit",
+              "Record assumptions and maintenance costs without adding scenarios",
+              "Assumption and cost log"
+            ],
+            [
+              "Design continuity",
+              "Plan for failure, fallback and recovery",
+              "Simulate unavailable integration or AI",
+              "Continuity plan"
+            ],
+            [
+              "Decide on the pilot",
+              "Define evidence, thresholds and stop conditions",
+              "Choose pilot, revise or stop with three initial actions",
+              "30-day professional decision"
+            ]
+          ],
+          "checks": [
+            [
+              "When is an organisational fix sufficient?",
+              "When it resolves risk with verifiable controls and sustainable cost, without unnecessary technology."
+            ],
+            [
+              "What if integration is unavailable?",
+              "Use a controlled fallback, retain evidence and reconcile before recovery."
+            ],
+            [
+              "What makes a pilot testable?",
+              "Baseline, metrics, owners, deadlines and review or stop thresholds."
+            ]
+          ]
+        }
+      ]
+    },
+    "es": {
+      "ui": {
+        "scope": "Simulación educativa abierta, sin certificación acreditada. Las actividades no envían respuestas a servidores. El guardado de aportaciones es opcional, local al navegador y separado por idioma. No introduzcas datos personales o confidenciales.",
+        "caseTitle": "Caso transversal · pedido 40, entrega 36, factura 40",
+        "caseLead": "Diriges la transformación de un distribuidor de restauración. Ventas, almacén y administración deben resolver una discrepancia de cuatro cajas antes de autorizar el proceso. Los datos de los laboratorios son simulados; los escenarios alternativos no se suman.",
+        "caseRoles": "Actores: ventas, almacén, administración, responsable de transformación. Materiales: pedido, albarán, factura y resultados de los simuladores.",
+        "unit": "Unidad",
+        "estimate": "Estimación de diseño, no validada mediante mediciones de estudio",
+        "advanced": "Nivel profesional avanzado",
+        "project": "Proyecto final",
+        "opening": "Apertura y requisitos previos",
+        "concept": "Módulos conceptuales y operativos",
+        "lab": "Laboratorio del caso",
+        "delivery": "Qué aportas al proyecto final",
+        "mastery": "Comprobación de dominio y transición",
+        "goal": "Sabrás",
+        "method": "Regla / método",
+        "apply": "Aplicación al caso",
+        "output": "Producto",
+        "reading": "Lecturas relacionadas",
+        "previous": "Revisa la aportación anterior",
+        "first": "No se requiere una unidad anterior. Lee el caso e identifica los tres sistemas implicados.",
+        "next": "Unidad siguiente",
+        "review": "Comentario razonado",
+        "checkpoint": "Tres preguntas de control crítico",
+        "noPass": "No es una nota ni un requisito bloqueante. Revisa las respuestas y conserva las evidencias antes de continuar.",
+        "planning": [
+          "15 min",
+          "120 min",
+          "120 min",
+          "30 min",
+          "15 min"
+        ],
+        "practical": "Completa el laboratorio simulado, compara los resultados y anota evidencias; no sumes escenarios alternativos.",
+        "minutes": "5 horas estimadas",
+        "closure": "Criterios de calidad y decisión",
+        "readingGroup": "Lecturas",
+        "start": "Explorar los módulos",
+        "contribute": "Aportación",
+        "projectGo": "Ir al proyecto final",
+        "export": "Exportar tu trabajo (.md)"
+      },
+      "units": [
+        {
+          "focus": "Conciliar fuentes e impedir una facturación incoherente",
+          "artifact": "Mapa de fuentes autorizadas y regla de conciliación",
+          "groups": [
+            [
+              "Reconocer silos",
+              "Separar responsabilidades y estados del proceso",
+              "Localiza pedido, albarán y factura",
+              "Mapa de tres sistemas"
+            ],
+            [
+              "Identificar fuentes autorizadas",
+              "Definir autoridad por entidad, no por una única base de datos",
+              "Decide quién acredita las cantidades pedidas y entregadas",
+              "Matriz entidad / fuente / responsable"
+            ],
+            [
+              "Conciliar documentos",
+              "Comparar pedido, entrega y factura antes de aprobar",
+              "Calcula la diferencia 40–36 y señala la incoherencia",
+              "Regla de conciliación"
+            ],
+            [
+              "Gestionar excepciones",
+              "Separar corrección, escalado y autorización",
+              "Retén la factura errónea sin detener el resto",
+              "Registro de excepción y responsable"
+            ]
+          ],
+          "checks": [
+            [
+              "¿Qué fuente acredita la entrega efectiva?",
+              "El albarán o registro de recepción verificado; el pedido acredita la solicitud."
+            ],
+            [
+              "¿Cuál es la diferencia y qué no puedes autorizar automáticamente?",
+              "Cuatro cajas; la factura incoherente requiere conciliación y aprobación."
+            ],
+            [
+              "¿Por qué no basta una única base de datos?",
+              "Cada entidad necesita responsabilidades, calidad y reglas de actualización."
+            ]
+          ]
+        },
+        {
+          "focus": "Propagar a tiempo la falta de mercancía sin duplicados",
+          "artifact": "Flujo informativo, tiempos máximos y dos indicadores con umbral",
+          "groups": [
+            [
+              "Elegir frecuencia útil",
+              "Comparar lotes, API y eventos según el riesgo",
+              "Fija cuándo debe conocer administración la falta",
+              "Flujo con latencia máxima"
+            ],
+            [
+              "Prevenir duplicados",
+              "Identificar evento, versión e idempotencia",
+              "Simula una notificación de entrega repetida",
+              "Control de duplicados y retrasos"
+            ],
+            [
+              "Medir el servicio",
+              "Definir métrica, denominador, umbral y responsable",
+              "Propón dos indicadores de retrasos y facturas incoherentes",
+              "Dos KPI con umbral y fuente"
+            ],
+            [
+              "Cerrar el circuito",
+              "Gestionar excepciones, confirmaciones y recuperación",
+              "Describe qué sucede si falla el mensaje",
+              "Circuito de retorno y alternativa"
+            ]
+          ],
+          "checks": [
+            [
+              "¿Velocidad significa siempre tiempo real?",
+              "No. La latencia aceptable depende del riesgo y de la decisión."
+            ],
+            [
+              "¿Cómo evitas una segunda factura para un evento?",
+              "Clave idempotente, control de versión y registro del resultado."
+            ],
+            [
+              "¿Qué acompaña a un umbral de KPI?",
+              "Fuente, denominador, periodo, responsable y acción si se supera."
+            ]
+          ]
+        },
+        {
+          "focus": "Gobernar la asistencia IA sin delegar autorizaciones",
+          "artifact": "Límites de delegación, abstención y escalado humano",
+          "groups": [
+            [
+              "Delimitar la tarea de IA",
+              "Separar asistencia informativa de decisión operativa",
+              "Clasifica la anomalía sin autorizar la factura",
+              "Mapa de acciones permitidas"
+            ],
+            [
+              "Controlar fuentes y permisos",
+              "Consulta verificada y mínimo privilegio",
+              "Limita acceso al pedido y documentos autorizados",
+              "Matriz fuente / permiso"
+            ],
+            [
+              "Exigir abstención",
+              "Detener acciones ante datos ausentes o instrucciones inyectadas",
+              "Define qué sucede si falta el albarán",
+              "Reglas STOP y abstención"
+            ],
+            [
+              "Organizar revisión humana",
+              "Asignar responsabilidad y verificar resultados",
+              "Identifica quién puede liberar la factura y con qué evidencia",
+              "Escalado y criterios de verificación"
+            ]
+          ],
+          "checks": [
+            [
+              "¿Puede la IA aprobar la factura porque detecta la anomalía?",
+              "No. Clasificar no concede autoridad de aprobación."
+            ],
+            [
+              "¿Qué hacer si falta una fuente indispensable?",
+              "Abstenerse, declarar la carencia y escalar al responsable."
+            ],
+            [
+              "¿Qué hace significativo el control humano?",
+              "Acceso a pruebas, tiempo, responsabilidad y poder para detener o corregir."
+            ]
+          ]
+        },
+        {
+          "focus": "Elegir una intervención sostenible y verificable a 30 días",
+          "artifact": "Comparación de dos alternativas, decisión y tres acciones a 30 días",
+          "groups": [
+            [
+              "Comparar alternativas",
+              "Evaluar cambios organizativos, integración e IA",
+              "Compara al menos dos maneras de resolver la falta",
+              "Tabla de alternativas y criterios"
+            ],
+            [
+              "Evaluar coste y riesgo",
+              "Separar coste inicial, recurrente y beneficio esperado",
+              "Registra hipótesis y mantenimiento sin sumar escenarios",
+              "Registro de hipótesis y costes"
+            ],
+            [
+              "Diseñar continuidad",
+              "Prever fallo, alternativa y recuperación",
+              "Simula indisponibilidad de integración o IA",
+              "Plan de continuidad"
+            ],
+            [
+              "Decidir el piloto",
+              "Definir evidencias, umbrales y condiciones de parada",
+              "Elige pilotar, revisar o detener con tres acciones",
+              "Decisión profesional a 30 días"
+            ]
+          ],
+          "checks": [
+            [
+              "¿Cuándo basta un cambio organizativo?",
+              "Cuando resuelve el riesgo con controles verificables y coste sostenible sin tecnología innecesaria."
+            ],
+            [
+              "¿Qué pasa si la integración no está disponible?",
+              "Aplicar una alternativa controlada, conservar pruebas y conciliar antes de recuperar."
+            ],
+            [
+              "¿Qué hace verificable un piloto?",
+              "Línea base, métricas, responsables, plazos y umbrales de revisión o parada."
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

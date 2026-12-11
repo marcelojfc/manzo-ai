@@ -53,3 +53,15 @@
 .enx-project-card textarea,.enx-project textarea{resize:vertical;min-height:120px}
 @media(max-width:760px){.enx-project-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{body[data-enterprise-preview]:has(.enx-project) :is(header,footer,.ps-hero,#units,.ps-skip,.enx-project-actions,.enx-project-link,.enx-project textarea,.enx-project details,.enx-project #project-progress,.enx-project #project-status){display:none!important}.enx-project-grid{display:block}.enx-project-card{box-shadow:none;break-inside:avoid;margin:12px 0}.enx-project-print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.enx-project .panel{border:0}.enx-project{margin:0!important}}
+
+/* PA01 instructional adapter: preserve established cards and responsive layout. */
+.enx-pedagogy{margin-block:24px;padding-block:16px;scroll-margin-top:90px}
+.enx-pedagogy h2,.enx-pedagogy h3{overflow-wrap:anywhere}
+.enx-phase-plan{display:flex;flex-wrap:wrap;gap:12px;padding-inline-start:24px}
+.enx-phase-plan li{max-width:100%;overflow-wrap:anywhere}
+.enx-nuclei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-block:16px}
+.enx-nuclei article,.enx-delivery{border:1px solid #d5e4ef;border-radius:18px;padding:18px;background:#fff;color:#13243f;min-width:0;overflow-wrap:anywhere}
+.enx-nuclei dt{font-weight:700;margin-top:8px}.enx-nuclei dd{margin:3px 0 8px}
+.enx-pedagogy details{margin:10px 0;border:1px solid #d5e4ef;border-radius:12px;padding:12px}
+.enx-pedagogy a:focus-visible{outline:3px solid #2859ca;outline-offset:3px}
+.enx-project textarea{scroll-margin-top:100px}

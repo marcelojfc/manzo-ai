@@ -6,6 +6,8 @@ from pathlib import Path
 from html import escape
 import argparse, re, shutil
 import markdown
+import pedagogical_structure as pedagogy
+from enterprise_learning_journal import COPY as JOURNAL_COPY
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"editorial/learning/enterprise-nervous-system"
@@ -77,6 +79,7 @@ def activities(unit,lang="it"):
     return markup,js,int(cols[-1])
 def render(unit,assets,lang="it"):
     u=UI[lang]
+    t=pedagogy.config(lang)
     title,intro,readings,toolkit=source(unit,lang)
     interactive,js,cols=activities(unit,lang)
     nav=f'<a href="../index.html">{ {"it":"Indice","en":"Overview","es":"Índice"}[lang] }</a>'+"".join(f'<a href="{relative_link(unit,lang,n,lang)}"'+(' aria-current="page"' if n==unit else '')+f'>{u["unit"]} {n:02}</a>' for n in AVAILABLE[lang])
@@ -88,9 +91,10 @@ def render(unit,assets,lang="it"):
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e(title)} · MANZO AI · RC1</title>
 <link rel="stylesheet" href="{assets}/prompt-vs-skill.css"><link rel="stylesheet" href="{assets}/final-two-courses.css"><link rel="stylesheet" href="{assets}/enterprise-preview.css"></head>
 <body data-ma-prompt-skill="course-v1" data-enterprise-preview="{lang}"><a class="ps-skip" href="#main">{u["skip"]}</a><header class="ps-topbar"><div class="ps-shell ps-topbar-row"><span class="ps-brand">MANZO<span>AI</span></span><nav aria-label="{u["navigation"]}">{nav}</nav></div></header>
-<main id="main"><section class="ps-hero ft-hero"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">{u["course"]} · {u["unit"]} {unit}/4 · {u["hours"]}</p><h1>{e(title)}</h1><p class="ps-subtitle">{u["notice"]}</p><nav class="enx-languages" aria-label="{u["languages"]}">{langs}</nav><a class="ps-main-cta" href="#letture">{u["start"]} ↘</a></div></section>
-<section class="ps-shell ft-overview"><div class="ft-markdown">{md(intro)}</div></section><section id="letture" class="ps-shell ps-guide"><h2>{u["readings"]}</h2><div class="ps-toc">{toc}</div><p id="enx-progress" role="status" aria-live="polite">0 / 6</p></section><div class="ps-shell ps-readings">{panels}</div>
-<div class="ps-shell enx-activity" style="--enx-cross-cols:{cols}">{interactive}</div><section class="ps-shell ft-tools"><details><summary>{u["tools"]}</summary><div class="ft-markdown">{md(toolkit)}</div></details></section></main>
+<main id="main"><section class="ps-hero ft-hero" data-ma-pedagogy-block="orientation"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">{u["course"]} · {u["unit"]} {unit}/4 · {e(t["minutes"])} · {e(t["advanced"])}</p><h1>{e(title)}</h1><p class="ps-subtitle">{u["notice"]}</p><nav class="enx-languages" aria-label="{u["languages"]}">{langs}</nav><a class="ps-main-cta" href="#letture">{e(t["start"])} ↘</a> <a class="ps-back" href="#pa-delivery">{e(t["delivery"])}</a></div></section>
+{pedagogy.scope(lang)}{pedagogy.case(lang,unit)}{pedagogy.opening(lang,unit)}
+<section class="ps-shell ft-overview"><div class="ft-markdown">{md(intro)}</div></section><section id="letture" class="ps-shell ps-guide" data-ma-pedagogy-block="sequence"><h2>{u["readings"]}</h2>{pedagogy.concepts(lang,unit)}<div class="ps-toc">{toc}</div><p id="enx-progress" role="status" aria-live="polite">0 / 6</p></section><div class="ps-shell ps-readings">{panels}</div>
+{pedagogy.lab_intro(lang)}<div class="ps-shell enx-activity" style="--enx-cross-cols:{cols}">{interactive}</div><section class="ps-shell ft-tools"><details><summary>{u["tools"]}</summary><div class="ft-markdown">{md(toolkit)}</div></details></section>{pedagogy.mastery(lang,unit)}</main>
 <footer class="ps-footer"><div class="ps-shell">MANZO AI · RC1 · {u["footer"]}</div></footer><script>(()=>{{{js}}})();function openReading(id){{if(/^reading-[1-6]$/.test(id)){{const panel=document.getElementById(id);if(panel)panel.querySelector('details').open=true}}}}document.querySelectorAll('[data-enx-open]').forEach(a=>a.addEventListener('click',()=>openReading(a.dataset.enxOpen)));window.addEventListener('hashchange',()=>openReading(location.hash.slice(1)));openReading(location.hash.slice(1));document.querySelectorAll('.enx-read').forEach(x=>x.addEventListener('change',()=>{{document.getElementById('enx-progress').textContent=document.querySelectorAll('.enx-read:checked').length+' / 6';}}));</script></body></html>'''
 def run(out,assets_src):
     out=out.resolve()

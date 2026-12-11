@@ -3,6 +3,7 @@ from html import escape
 import json
 from posixpath import relpath
 from enterprise_learning_journal import project
+import pedagogical_structure as pedagogy
 
 COPY={
 "it":{"title":"Il sistema nervoso dell’impresa","lead":"Progetta dati affidabili, flussi interoperabili e IA operativa governata.","notice":"Anteprima RC1 non pubblicata · 20 ore · Livello avanzato professionale","unit":"Unità","open":"Apri l’unità","hours":"5 ore","cap":"Dossier trasversale","desc":"Riunisci i quattro file JSON esportati dai laboratori. Nessun caricamento in rete. Conserva soltanto dati sintetici o non riservati. Il raccoglitore verifica formato minimo e unità, non certifica le evidenze.","choose":"Seleziona uno o più dossier JSON (massimo 1 MB per file)","export":"Esporta dossier consolidato","reset":"Azzera","warning":"I dossier restano distinti; gli scenari alternativi non vengono sommati. Un nuovo file per un’unità richiede un azzeramento esplicito. L’esportazione non equivale a un esito GO.","missing":"mancante","received":"acquisita (contenuto da revisionare)","large":"dimensione eccessiva","invalid":"dossier non riconosciuto","duplicate":"unità già acquisita; azzera per sostituire","added":"acquisito","cleared":"Dossier azzerato","lang":"Lingue disponibili","nav":"Unità formative","skip":"Vai al contenuto","loading":"Lettura locale in corso","badFile":"File non valido"},
@@ -11,17 +12,19 @@ COPY={
 }
 def overview(lang,titles,*,native_routes=None,asset_prefix=None,published=False):
     d=dict(COPY[lang]);
+    t=pedagogy.config(lang)
     if published:d['notice']={'it':'20 ore · Livello avanzato professionale','en':'20 hours · Advanced professional level','es':'20 horas · Nivel profesional avanzado'}[lang]
     e=lambda k:escape(d[k],quote=True)
     names={"it":"Italiano","en":"English","es":"Español"}
     here=native_routes[lang] if native_routes else ("." if lang=="it" else lang)
     langs="".join(f'<a href="{relpath((native_routes[l] if native_routes else ("." if l=="it" else l))+"/index.html",here)}" hreflang="{l}" lang="{l}"'+(' aria-current="page"' if l==lang else '')+f'>{name}</a>' for l,name in names.items())
     assets=asset_prefix if asset_prefix is not None else ("assets" if lang=="it" else "../assets")
-    cards="".join(f'<a class="ps-toc-card" href="unita{i:02}/index.html"><span class="ps-toc-count">{e("unit")} {i} · {e("hours")}</span><strong>{escape(t)}</strong><small>{e("open")} ↗</small></a>' for i,t in enumerate(titles,1))
+    cards="".join(f'<a class="ps-toc-card" href="unita{i:02}/index.html"><span class="ps-toc-count">{e("unit")} {i} · {e("hours")}</span><strong>{escape(t)}</strong><small>{escape(pedagogy.unit_data(lang,i)["artifact"])} · {e("open")} ↗</small></a>' for i,t in enumerate(titles,1))
     project_html,project_script=project(lang,titles,d['unit'])
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{e("title")} · MANZO AI · RC1</title><link rel="stylesheet" href="{assets}/prompt-vs-skill.css"><link rel="stylesheet" href="{assets}/final-two-courses.css"><link rel="stylesheet" href="{assets}/enterprise-preview.css"></head>
 <body data-ma-prompt-skill="course-v1" data-enterprise-preview="{lang}"><a class="ps-skip" href="#main">{e("skip")}</a><header class="ps-topbar"><div class="ps-shell ps-topbar-row"><span class="ps-brand">MANZO<span>AI</span></span><nav aria-label="{e("lang")}">{langs}</nav></div></header>
-<main id="main"><section class="ps-hero ft-hero"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">{e("notice")}</p><h1>{e("title")}</h1><p class="ps-subtitle">{e("lead")}</p><a class="ps-main-cta" href="#units">{e("nav")} ↘</a></div></section>
-<section class="ps-shell ps-guide" id="units"><h2>{e("nav")}</h2><div class="ps-toc">{cards}</div></section>
+<main id="main"><section class="ps-hero ft-hero" data-ma-pedagogy-block="orientation"><div class="ps-shell"><p class="ps-eyebrow">MANZO AI / PROFESSIONAL SERIES</p><p class="ps-context">{e("notice")}</p><h1>{e("title")}</h1><p class="ps-subtitle">{e("lead")}</p><a class="ps-main-cta" href="#units">{e("nav")} ↘</a> <a class="ps-back" href="#capstone">{escape(t["projectGo"])} ↗</a><p>{escape(t["estimate"])}</p></div></section>
+{pedagogy.scope(lang)}{pedagogy.case(lang)}
+<section class="ps-shell ps-guide" id="units" data-ma-pedagogy-block="sequence"><h2>{e("nav")}</h2><div class="ps-toc">{cards}</div></section>
 {project_html}</main>
 <footer class="ps-footer"><div class="ps-shell">MANZO AI · RC1</div></footer>{project_script}</body></html>'''
