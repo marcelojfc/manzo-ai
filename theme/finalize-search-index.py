@@ -104,7 +104,7 @@ def synchronize_hub_schema(html,url):
     pattern=r'(<script\b(?=[^>]*\btype\s*=\s*["\']application/ld\+json["\'])[^>]*>)(.*?)(</script\s*>)'
     def replace(m):
         data=json.loads(m[2])
-        if data.get('@type') not in ('WebPage','CollectionPage') or data.get('url')!=url:return m[0]
+        if data.get('@type')!='WebPage' or data.get('url')!=url:return m[0]
         data.update(name=title,description=desc[0],publisher={'@id':BASE+'#organization'},isPartOf={'@id':BASE+'#website'})
         crumb=data.get('breadcrumb',{}).get('itemListElement',[])
         if crumb and crumb[-1].get('item')==url:crumb[-1]['name']=title

@@ -60,7 +60,7 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(payloads),2)
         self.assertTrue(all(x['name']=='New title' and x['description']=='25 resources' for x in payloads))
         self.assertEqual(payloads[0]['breadcrumb']['itemListElement'][0]['name'],'New title')
-        self.assertEqual(payloads[1]['mainEntity'],itemlist['mainEntity'])
+        self.assertEqual(payloads[1],itemlist)
         self.assertIn(body,updated)
         self.assertEqual(updated,search.synchronize_hub_schema(updated,url))
         self.assertEqual(html,search.synchronize_hub_schema(html,search.BASE+'it/course/'))
