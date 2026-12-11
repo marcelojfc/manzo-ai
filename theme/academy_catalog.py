@@ -159,7 +159,7 @@ def editorial_catalog():
             summary,minutes=entry["summary"],entry["minutes"]
             if not isinstance(summary,str) or not 130<=len(summary)<=155:
                 raise ValueError("Editorial summary length: "+key+"/"+loc)
-            if minutes is not None and (not isinstance(minutes,list) or len(minutes) not in (1,2) or any(type(n) is not int or n<=0 for n in minutes) or (len(minutes)==2 and minutes[0]>=minutes[1])):
+            if (not isinstance(minutes,list) or len(minutes) not in (1,2) or any(type(n) is not int or n<=0 for n in minutes) or (len(minutes)==2 and minutes[0]>=minutes[1])):
                 raise ValueError("Editorial duration invalid: "+key+"/"+loc)
     return rows
 
