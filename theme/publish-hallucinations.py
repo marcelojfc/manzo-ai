@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import pa03_evidence as pa
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'editorial' / 'learning' / 'hallucinations'
@@ -111,7 +112,7 @@ def build(locale, content):
     <link rel="canonical" href="{e(canonical)}">{alternates}
     <link rel="alternate" hreflang="x-default" href="https://marcelojfc.github.io{BASE}{ROUTES['it']}/">
     <link rel="stylesheet" href="{BASE}assets/learning/hallucinations/course.css">
-    <script src="{BASE}assets/learning/hallucinations/course.js" defer></script>
+    <script src="{BASE}assets/learning/hallucinations/course.js" defer></script><script defer src="{BASE}assets/pa03-evidence.js"></script>
     <script type="application/ld+json">{jscript(schema)}</script></head><body class="hx-page" data-hx-course="1">
     <a class="hx-skip" href="#hx-main">Skip to content / Vai al contenuto</a>
     <header class="hx-header"><div class="hx-wrap hx-head-inner">
@@ -123,25 +124,25 @@ def build(locale, content):
     <a class="hx-navlink" href="#hx-sources">{e(h['sources'])}</a>
     <span class="hx-langs">{langlinks}</span>
     </nav></div></header>
-    <main id="hx-main"><section class="hx-hero"><div class="hx-wrap hx-hero-layout">
+    <main id="hx-main"><section class="hx-hero" data-ma-pedagogy-block="orientation"><div class="hx-wrap hx-hero-layout">
     <div><p class="hx-kicker">{e(h['kicker'])}</p><h1>{e(h['title1'])}<span>{e(h['title2'])}</span></h1>
     <p class="hx-intro">{e(h['desc'])}</p>
     <p class="hx-ledger">{e(h['strap'])}</p>
     <div class="hx-actions"><a class="hx-btn hx-btn-primary" href="#hx-program">{e(h['start'])} ↗</a>
     <a class="hx-btn" href="#hx-lab">{e(h['try'])} ↗</a></div>
     <div class="hx-meta"><span class="hx-tag">{e(h['tag1'])}</span><span class="hx-tag">{e(h['tag2'])}</span>
-    <span class="hx-tag">{e(h['tag3'])}</span></div></div>{orbit()}</div></section>
+    <span class="hx-tag">{e(h['tag3'])}</span></div></div>{orbit()}</div></section>{pa.intro(locale,"core",content["cases"])}
     <div class="hx-band"><div class="hx-wrap hx-band-row">
     <div class="hx-fact"><strong>{e(h['metric1'])}</strong><small>{e(h['metric1b'])}</small></div>
     <div class="hx-fact"><strong>{e(h['metric2'])}</strong><small>{e(h['metric2b'])}</small></div>
     <div class="hx-fact"><strong>{e(h['metric3'])}</strong><small>{e(h['metric3b'])}</small></div>
     </div></div>
-    <section class="hx-section" id="hx-program"><div class="hx-wrap">
+    <section class="hx-section" id="hx-program" data-ma-pedagogy-block="sequence"><div class="hx-wrap">
     <div class="hx-headline"><p class="hx-kicker">{e(h['programK'])}</p><h2>{e(h['programH'])}</h2><p>{e(h['programD'])}</p></div>''']
     for i, module in enumerate(content['modules'],1):
         html.append(f'''<article class="hx-module"><div class="hx-module-aside"><span class="hx-num">{i:02d}</span>
         <span>{e(module['duration'])}</span></div><div class="hx-module-body">
-        <h3 class="hx-module-title">{e(module['title'])}</h3>''')
+        <h3 class="hx-module-title">{e(module['title'])}</h3>{pa.output(locale,"core",i,content["cases"])}''')
         html.extend(f'<p>{e(p)}</p>' for p in module['p'])
         html.append(f'<div class="hx-evidence">{e(module["evidence"])} <span class="hx-note">{source_marks(module["sources"])}</span></div></div></article>')
     html.append('''</div></section>''')
@@ -151,7 +152,7 @@ def build(locale, content):
     for no,name,copy in content['method']:
         html.append(f'<article class="hx-principle"><b>{e(no)}</b><h3>{e(name)}</h3><p>{e(copy)}</p></article>')
     html.append('</div></div></section>')
-    html.append(f'''<section class="hx-section hx-tint" id="hx-lab"><div class="hx-wrap">
+    html.append(f'''<section class="hx-section hx-tint" id="hx-lab" data-ma-pedagogy-block="practice"><div class="hx-wrap">
         <div class="hx-headline"><p class="hx-kicker">{e(h['practiceK'])}</p><h2>{e(h['practiceH'])}</h2>
         <p>{e(h['practiceD'])}</p><p class="hx-note">{e(h['exerciseProgress'])}: <strong id="hx-case-progress">0 / 10</strong></p></div>
         <div class="hx-cases">''')
@@ -165,6 +166,7 @@ def build(locale, content):
             <span class="hx-note hx-case-status" aria-live="polite">{e(h['exInput'])}</span></div>
             <div class="hx-case-feedback" hidden>{e(solution)}</div></article>''')
     html.append('</div></div></section>')
+    html.append(pa.closure(locale,"core",content["cases"],h["title1"]+" "+h["title2"]))
     html.append(f'''<section class="hx-section" id="hx-quiz"><div class="hx-wrap">
         <div class="hx-headline"><p class="hx-kicker">{e(h['quizK'])}</p><h2>{e(h['quizH'])}</h2>
         <p>{e(h['quizD'])}</p></div>
@@ -252,6 +254,7 @@ def publish(site, verify_only=False):
     count=crossword_check()
     assets=site / 'assets' / 'learning' / 'hallucinations'
     if not verify_only:
+        pa.publish_asset(site)
         assets.mkdir(parents=True,exist_ok=True)
         for name in ('course.css','course.js'):
             shutil.copyfile(SRC/name,assets/name)

@@ -278,7 +278,7 @@
         ]
       },
       "limitations": "guide.js non è un archivio degli elaborati",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "coding": {
       "profile": "A",
@@ -311,7 +311,7 @@
         ]
       },
       "limitations": "Nessuna durata misurata",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "numbers-charts": {
       "profile": "A",
