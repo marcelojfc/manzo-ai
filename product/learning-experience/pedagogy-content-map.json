@@ -514,7 +514,7 @@
       "method": "Sei letture, confronto controllato e griglia 0–2.",
       "artifact": "Scheda di valutazione manuale e motivazione dei controlli.",
       "assessment": "Quattro prove, 12 criteri e dieci quiz.",
-      "gap": "Normalizzare DOM IT e EN/ES senza perdere contenuti o route; caso prima della teoria, output ed export della scheda; fonti cliccabili IA04.",
+      "gap": "Implementazione F5: sei blocchi, output per sei letture, bozza per lingua ed export dell'elaborato; preserve native renderers.",
       "publisher": "theme/publish-reliability-course.py",
       "anchors": {
         "sequence": [
@@ -531,8 +531,8 @@
           "mr-verifica"
         ]
       },
-      "limitations": "Durata del laboratorio IT 70–90 min, non durata totale corso",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "limitations": "Durata del laboratorio IT 70–90 min, non durata totale corso; campi scritti e valutazioni con ID salvati localmente, quiz/progresso/checklist senza ID non salvati",
+      "stage": "PA03_STRUCTURAL_PASS",
       "locale_anchors": {
         "en": {
           "sequence": [
@@ -583,7 +583,7 @@
       "method": "Sei letture, input/processo/output, blueprint e checklist.",
       "artifact": "Blueprint operativo, prototipo e piano di controllo.",
       "assessment": "Checklist di rilascio e dieci quiz.",
-      "gap": "Normalizzare due renderer senza perdere differenze e interazioni; esplicitare caso, output e responsabilità, salvataggio/export del blueprint; fonti IA04.",
+      "gap": "Implementazione F5: sei blocchi, output per sei letture, bozza per lingua ed export dell'elaborato; preserve native renderers.",
       "publisher": "theme/publish-centroni-city-course.py",
       "anchors": {
         "sequence": [
@@ -602,8 +602,8 @@
           "cc-quiz"
         ]
       },
-      "limitations": "centroni-city-course.js: clipboard; EN/ES renderer differente",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "limitations": "centroni-city-course.js: clipboard; EN/ES renderer differente; campi scritti e valutazioni con ID salvati localmente, quiz/progresso/checklist senza ID non salvati",
+      "stage": "PA03_STRUCTURAL_PASS",
       "locale_anchors": {
         "en": {
           "sequence": [

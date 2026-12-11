@@ -29,6 +29,10 @@ on:
       - theme/legacy-learning-i18n.css
       - theme/legacy-learning-i18n.js
       - theme/publish-legacy-course-translations.py
+      - theme/publish-pa03-legacy-pedagogy.py
+      - theme/pa03-legacy.js
+      - theme/pa03-legacy.css
+      - theme/pa03-legacy-browser-smoke.py
       - theme/publish-legacy-course-home.py
       - editorial/learning/build-safely/**
       - editorial/learning/governare-autonomia/**
@@ -837,6 +841,8 @@ jobs:
       - name: Final search discovery and language sitemap gate
         run: |
           python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
+          python3 theme/publish-pa03-legacy-pedagogy.py --site _site
+          python3 theme/publish-pa03-legacy-pedagogy.py --site _site --verify-only
           python3 theme/finalize-search-index.py --site _site
           python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/check-pedagogical-structure.py --site _site --report /tmp/manzo-pedagogy.json
