@@ -211,6 +211,8 @@ def sitemap_files(pages):
     return files
 
 def run(site,verify=False,report_path=None):
+    from search_intent import plan, apply as apply_intent, audit as audit_intents
+    intents=plan()
     for path in sorted(site.rglob('index.html')):
         original=path.read_text(encoding='utf8');updated=enhance(original,path.relative_to(site).as_posix())
         if not Page(updated).noindex:
@@ -219,11 +221,15 @@ def run(site,verify=False,report_path=None):
             url=canonical(path,site)
             updated=ensure_schema(updated,url,match.group(1))
             updated=synchronize_hub_schema(updated,url)
+            route=url[len(BASE):].rstrip('/')
+            if route in intents:updated=apply_intent(updated,intents[route])
         if original!=updated:
             if verify:raise RuntimeError('Final search enhancement missing: '+str(path))
             path.write_text(updated,encoding='utf8')
     pages=inventory(site)
     report=validate_schema(site,pages)
+    report['semantic_intelligence']=audit_intents(site)
+    print(f"PASS SG02 semantic intelligence: {report['semantic_intelligence']['targets']} mapped targets; {report['semantic_intelligence']['answer_blocks']} source-linked answers; no measured ranking claims")
     robots=(site/"robots.txt").read_text(encoding="utf-8")
     if f"Sitemap: {BASE}sitemap.xml" not in robots or re.search(r"(?mi)^\s*Disallow:\s*/\s*$",robots):
         raise RuntimeError("Project discovery policy invalid")
