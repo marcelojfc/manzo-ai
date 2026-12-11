@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import pa03_prompt as pa_prompt
 try:
     import markdown
 except ImportError as ex:
@@ -178,7 +179,8 @@ def local_card(site,locale,t):
         if not target.is_file():raise RuntimeError(locale+": missing catalog "+str(target))
         html=target.read_text(encoding="utf-8")
         if marker in html:raise RuntimeError(locale+": duplicate translated card")
-        if "</main>" not in html:raise RuntimeError(locale+": catalog main missing")
+        if "{pa_prompt.prompt_closure(locale)}
+</main>" not in html:raise RuntimeError(locale+": catalog main missing")
         url=BASE+ROUTES[locale]+"/"
         card=f'''<section class="ps-academy-discovery" {marker} aria-labelledby="ps-translation-{locale}-{dest}">
 <div class="ps-discovery-top"><span>MANZO AI · {e(t["catalogTag"])}</span><span>{e(t["catalogBadge"])}</span></div>
@@ -223,20 +225,22 @@ def make_page(site,locale):
 <header class="ps-topbar"><div class="ps-shell ps-topbar-row"><a class="ps-brand" href="{BASE}{locale}/">MANZO<span>AI</span></a>
 <nav aria-label="{e(t["navLabel"])}"><a href="{BASE}{ACADEMY[locale]}/">{e(t["academy"])}</a><a href="#indice-letture">{e(t["navReadings"])}</a><a href="#laboratorio">{e(t["navLab"])}</a><a href="#verifica">{e(t["navQuiz"])}</a></nav></div></header>
 <main id="ps-main">
-<section class="ps-hero"><div class="ps-shell">
+<section class="ps-hero" data-ma-pedagogy-block="orientation"><div class="ps-shell">
 {nav}<span class="ps-eyebrow">{e(t["eyebrow"])}</span><p class="ps-context">{e(t["context"])}</p>
 <h1>Prompt <span class="ps-vs">vs</span> Skill</h1><p class="ps-subtitle">{e(t["lead"])}</p>
 <div class="ps-hero-bottom">{"".join("<span>"+e(p)+"</span>" for p in t["pills"])}</div>
 <a class="ps-main-cta" href="#indice-letture">{e(t["begin"])} <span aria-hidden="true">↘</span></a></div></section>
+{pa_prompt.prompt_intro(locale)}
 <section class="ps-shell ps-intro"><div><p class="ps-overline">{e(t["academy"])}</p><h2>{e(t["introTitle"])}</h2></div><div><p>{e(t["introText"])}</p><p>{e(t["introNote"])}</p></div></section>
-<section class="ps-shell ps-guide" id="indice-letture"><div class="ps-section-heading"><div><p class="ps-overline">{e(t["academy"])}</p><h2>{e(t["readings"])}</h2></div><p>{e(t["readingsDesc"])}</p></div>
+<section class="ps-shell ps-guide" id="indice-letture" data-ma-pedagogy-block="sequence"><div class="ps-section-heading"><div><p class="ps-overline">{e(t["academy"])}</p><h2>{e(t["readings"])}</h2></div><p>{e(t["readingsDesc"])}</p></div>
 <div class="ps-toc">{"".join(toc)}</div><nav class="ps-viz-jumps" aria-label="{e(t["maps"])}"><strong>{e(t["maps"])}</strong>{map_nav}</nav>
 <p class="ps-counter" id="ps-progress" aria-live="polite">0 / 6</p></section>
 <div class="ps-shell ps-readings">{"".join(blocks)}</div>
 {visual_family(t)}
-<section class="ps-shell ps-lab" id="laboratorio"><p class="ps-overline">{e(t["navLab"])}</p><h2>{e(t["labTitle"])}</h2>
+<section class="ps-shell ps-lab" id="laboratorio" data-ma-pedagogy-block="practice"><p class="ps-overline">{e(t["navLab"])}</p><h2>{e(t["labTitle"])}</h2>
 <p>{e(t["labLead"])}</p><div class="ps-step-grid">{step_cards}</div>
 <details class="ps-practice"><summary>{e(t["practice"])} <span>+</span></summary><div><p>{e(t["practiceBody"])}</p></div></details></section>
+{pa_prompt.decision(locale)}
 <section class="ps-shell ps-cross" id="cruciverba"><div class="ps-section-heading"><div><p class="ps-overline">{e(t["crossClues"])}</p><h2>{e(t["crossTitle"])}</h2></div><p>{e(t["crossLead"])}</p></div>
 <div class="ps-cross-layout"><div>{board}<div class="ps-cross-actions"><button id="ps-check-cross" type="button">{e(t["crossCheck"])}</button>
 <button id="ps-clear-cross" type="button" class="ps-outline">{e(t["crossReset"])}</button></div>
@@ -247,7 +251,7 @@ def make_page(site,locale):
 <a href="#lettura-6" data-open-reading="lettura-6">{e(t["outroLink"])} <span aria-hidden="true">↗</span></a></section>
 </main><footer class="ps-footer"><div class="ps-shell"><p><strong>MANZO AI</strong> · {e(t["course"])}</p><p>{e(t["footer"])}</p>
 <a href="{BASE}{ACADEMY[locale]}/">{e(t["academy"])}</a></div></footer>
-<script src="{BASE}assets/{ASSET}" defer></script></body></html>'''
+<script src="{BASE}assets/{ASSET}" defer></script><script src="{BASE}assets/pa03-evidence.js" defer></script></body></html>'''
     dest=site/ROUTES[locale]/"index.html"
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(html,encoding="utf-8")

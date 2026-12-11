@@ -23,7 +23,7 @@ COPY={
 }
 def e(s):return escape(str(s),quote=True)
 def text(s):return unescape(re.sub('<[^>]+>','',s)).strip()
-def targets(lang):return [r for r in inventory(lang) if r['level']=='base' and r['kind_key']=='lesson']
+def targets(lang):return [r for r in inventory(lang) if (r['level']=='base' and r['kind_key']=='lesson') or r['id']=='technical-prompts']
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def tone(title):
  value=unicodedata.normalize('NFKD',title).encode('ascii','ignore').decode().lower()
@@ -46,6 +46,7 @@ GROUPS={
  "intro":((6,),(7,),(1,2,3,4,5),(8,),(9,10,11,12,13)),
  "intro-localized":((6,),(7,),(1,2,3,4,5),(8,),(9,10,11,12)),
  "prompt-primer":((),(3,),(1,2),(4,),(5,6)),
+ "technical-prompts":((5,),(3,),(1,2,4,8),(6,9),(10,11,7)),
  "default":((7,),(3,),(1,2),(4,),(5,6,8,9)),
 }
 PED_COPY={
@@ -60,6 +61,7 @@ ARTIFACTS={
  "checking":("Nota di verifica: affermazione, fonte e incertezza.","Verification note: claim, source and uncertainty.","Nota de verificación: afirmación, fuente e incertidumbre."),
  "workflow":("Schema del flusso con checkpoint, responsabilità e prove.","Workflow outline with checkpoints, responsibilities and evidence.","Esquema de flujo con controles, responsabilidades y pruebas."),
  "society":("Nota ragionata su un compito, beneficio, rischio e misura.","Reasoned note on a task, benefit, risk and measure.","Nota razonada sobre una tarea, beneficio, riesgo y medida."),
+ "technical-prompts":("Prompt e contratto JSON Schema; registro dei quattro test con input, esito effettivo e correzione. Esegui i test nel tuo ambiente, non in questa pagina.","Prompt and JSON Schema contract; record the four tests with input, actual result and correction. Run the tests in your own environment, not on this page.","Prompt y contrato JSON Schema; registro de cuatro pruebas con entrada, resultado real y corrección. Ejecuta las pruebas en tu entorno, no en esta página."),
  "prompt-primer":("Prompt rivisto; controlla i cinque elementi prima di usarlo.","Revised prompt; check the five elements before using it.","Prompt revisado; comprueba los cinco elementos antes de usarlo."),
 }
 def convert(doc,lang,row):
@@ -90,7 +92,12 @@ def convert(doc,lang,row):
  readings='<!--fd-prefix-start-->'+prefix+'<!--fd-prefix-end-->'
  for role_index,(role,numbers) in enumerate(zip(('transparency','case','sequence','practice','closure'),plan)):
   readings+=f'<section class="fd-pedagogy-group" data-ma-pedagogy-block="{role}"><h2 class="fd-phase-title">{role_index+1:02} · {e(c["labels"][role_index])}</h2>'
-  if role=='transparency':readings+=f'<p class="dc-note">{e(c["scope"])}</p>{editorial}'
+  if role=='transparency':
+   scope=c["scope"] if row["id"]!="technical-prompts" else {
+    "it":"Laboratorio tecnico aperto, caso simulato, senza certificazione accreditata. Usa dati fittizi o non riservati. I test sono istruzioni da eseguire nel tuo ambiente; la pagina non certifica esecuzioni e non salva il lavoro.",
+    "en":"Open technical laboratory, simulated case, no accredited certification. Use fictional or non-confidential data. The tests are instructions to run in your own environment; this page neither certifies execution nor stores your work.",
+    "es":"Laboratorio técnico abierto, caso simulado, sin certificación acreditada. Usa datos ficticios o no confidenciales. Las pruebas son instrucciones para tu entorno; la página no certifica ejecuciones ni guarda tu trabajo."}[lang]
+   readings+=f'<p class="dc-note">{e(scope)}</p>{editorial}'
   if role=='practice':readings+=f'<p class="dc-note"><strong>{e(c["artifact"])}:</strong> {e(ARTIFACTS[row["id"]][("it","en","es").index(lang)])}</p>'
   if role=='closure':readings+=f'<p>{e(c["check"])}</p>'
   for n in numbers:
@@ -133,7 +140,7 @@ def verify(site):
    assert re.findall(r'data-ma-pedagogy-block="([^"]+)"',doc)==['orientation','transparency','case','sequence','practice','closure']
    total+=1
  for name in ASSETS:assert (site/'assets'/name).read_bytes()==(ROOT/name).read_bytes()
- print(f'PASS foundation format: {total} lessons, verbatim content digests, original anchors, common Academy components and native navigation')
+ print(f'PASS foundation format: {total} lessons/labs, verbatim content digests, original anchors, common Academy components and native navigation')
 def publish(site):
  for name in ASSETS:shutil.copyfile(ROOT/name,site/'assets'/name)
  for lang in COPY:

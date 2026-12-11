@@ -418,7 +418,7 @@
       "method": "Sei letture; procedura riutilizzabile e casi di test.",
       "artifact": "Decisione motivata e schema di metodo, con passaggio al workshop.",
       "assessment": "Cruciverba e quiz spiegato; pratica guidata e collegamento al laboratorio skill.",
-      "gap": "Esplicitare output e criteri del confronto; mantenere separata la produzione di SKILL.md nel workshop; nessuna duplicazione del laboratorio.",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
       "publisher": "theme/publish-prompt-skill-course.py",
       "anchors": {
         "sequence": [
@@ -435,8 +435,8 @@
           "verifica"
         ]
       },
-      "limitations": "Controllo anche del publisher EN/ES separato",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "limitations": "Bozza locale della decisione scritta per lingua, non dei quiz/cruciverba.",
+      "stage": "PA03_STRUCTURAL_PASS",
       "localized_publisher": "theme/publish-prompt-skill-translations.py"
     },
     "skill-workshop": {
@@ -447,7 +447,7 @@
       "method": "Estrarre metodo, anatomia SKILL.md, collaudo del comportamento.",
       "artifact": "SKILL.md e casi di test.",
       "assessment": "Validazione del file e test di accettazione; export/copia.",
-      "gap": "Consolidare orientamento/caso e rubrica sul comportamento, salvare solo i campi del form con chiave dedicata, preservare reset dell'esempio distinguendolo da cancellazione bozza.",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
       "publisher": "theme/publish-skill-workshop.py",
       "anchors": {
         "sequence": [
@@ -467,8 +467,8 @@
           "download-skill"
         ]
       },
-      "limitations": "skill-workshop.js: download/clipboard, non localStorage",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED"
+      "limitations": "Bozza campi della skill locale per lingua; validazione formale non dimostra l'esecuzione dei test.",
+      "stage": "PA03_STRUCTURAL_PASS"
     },
     "technical-prompts": {
       "profile": "A",
@@ -478,8 +478,8 @@
       "method": "Contratto input/output, procedura, quattro test senza API, few-shot.",
       "artifact": "Prompt, schema e registro di test con esito.",
       "assessment": "Esercizio/autovalutazione e codice dei test.",
-      "gap": "Organizzare 11 sezioni in sei blocchi, caso in apertura e output espliciti; preservare codice e test, distinguere istruzione da esecuzione effettiva.",
-      "publisher": "site-v0.7.zip",
+      "gap": "Implementazione F4: sei blocchi e artefatto esplicito; verifica tecnica nel build, revisione pedagogica umana separata.",
+      "publisher": "theme/publish-foundation-format.py",
       "anchors": {
         "sequence": [
           "lab-section-1",
@@ -502,8 +502,8 @@
           "lab-section-7"
         ]
       },
-      "limitations": "Test descritti nel contenuto; non presumere un runner interattivo; pagina originaria nell'archivio, non convertita dal publisher delle lezioni base",
-      "stage": "PA02_MAPPED_NOT_STANDARDIZED",
+      "limitations": "Archivio originale site-v0.7.zip, 90 minuti indicativi già dichiarati nell'originale; quattro test da eseguire nel proprio ambiente, nessuna esecuzione certificata o bozza automatica.",
+      "stage": "PA03_STRUCTURAL_PASS",
       "source_archive": "site-v0.7.zip"
     },
     "reliability": {

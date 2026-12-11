@@ -77,6 +77,8 @@ on:
       - theme/reliability-course.js
       - theme/publish-prompt-skill-course.py
       - theme/publish-skill-workshop.py
+      - theme/pa03_prompt.py
+      - theme/pa03-prompt-browser-smoke.py
       - theme/prompt_skill_visuals.py
       - tools/ai-teaching-image-studio/**
       - tools/ai-teaching-voice-studio/**

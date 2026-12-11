@@ -39,5 +39,5 @@ def main():
    page=browser.new_page(java_script_enabled=False);row=next(r for r in fmt.targets(lang) if r['id']=='model');page.goto(BASE+row['route']+'/')
    unit=page.locator('.fd-unit').last;unit.locator(':scope > summary').click();expect(unit.locator('.fd-reading')).to_be_visible();page.close()
   browser.close()
- print('PASS foundation format: 21 lessons × desktop/mobile, outline, keyboard, nested quiz answers, deep anchors, guided path, mobile menu and no-JS readings')
+ print('PASS foundation format: 21 lessons + 3 technical lab editions × desktop/mobile, outline, keyboard, nested quiz answers, deep anchors, guided path, mobile menu and no-JS readings')
 if __name__=='__main__':main()
