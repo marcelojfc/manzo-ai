@@ -650,5 +650,31 @@ jobs:
         run: |
           python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
           python3 theme/finalize-search-index.py --site _site
-          python3 theme/finalize-search-index.py --site _site --verify-only
+          python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/site-integrity-audit.py --site _site
+
+      - name: Upload canonical discovery evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ia05-search-discovery
+          path: /tmp/manzo-search-discovery.json
+          retention-days: 7
+      - name: Candidate Academy browser regression (no deploy)
+        run: |
+          python3 -m pip install playwright==1.55.0
+          python3 -m playwright install chromium
+          mkdir -p _ia05_webroot
+          ln -s ../_site _ia05_webroot/manzo-ai
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory _ia05_webroot >/tmp/ia05-http.log 2>&1 &
+          sleep 1
+          python3 theme/academy-catalog-browser-smoke.py
+          python3 theme/academy-journeys-browser-smoke.py
+          MANZO_COMPANION_TEST_BASE=http://127.0.0.1:8765/manzo-ai/ python3 editorial/learning/ai-teaching-lab/tests/reading-companion-browser-smoke.py
+      - name: Upload candidate browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ia05-browser-evidence
+          path: design-review-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

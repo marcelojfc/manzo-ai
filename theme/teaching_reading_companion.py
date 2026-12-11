@@ -50,7 +50,11 @@ def source_material(locale):
         body_lines = lines[1:]
         body_lines.remove(title_line)
         # No toc extension: do not generate colliding heading IDs across modules.
-        html = markdown("\n".join(body_lines), extensions=["tables", "fenced_code", "sane_lists"])
+        source = "\n".join(body_lines)
+        # Existing bibliography URLs at the end of list entries become native links.
+        source = re.sub(r"(?m)^(\s*(?:\d+\.|-)\s+[^\n]*?)(?<![<(])(https?://[^\s<>]+)\s*$",
+                        lambda m:m[1]+"<"+m[2]+">", source)
+        html = markdown(source, extensions=["tables", "fenced_code", "sane_lists"])
         html = re.sub(r"<(/?)h([2-5])\b", lambda m: "<" + m[1] + "h" + str(int(m[2])+1), html)
         readings.append((title_line[3:], html, hashlib.sha256(raw.encode("utf-8")).hexdigest()))
     slides = json.loads((SOURCE / locale / "presentation.json").read_text(encoding="utf-8"))
@@ -76,11 +80,11 @@ def render(locale):
     return f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t["title"])} | MANZO AI</title><meta name="description" content="{e(t["description"])}"><meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">{links}<script type="application/ld+json">{ld}</script>
-<link rel="stylesheet" href="{BASE}{ITALIAN}assets.css"><link rel="stylesheet" href="{BASE}{ITALIAN}lesson.css"></head>
+<link rel="stylesheet" href="{BASE}{ITALIAN}assets.css"><link rel="stylesheet" href="{BASE}{ITALIAN}lesson.css"><style>html:has(body[data-ma-reading-companion]){{scroll-behavior:auto!important}}body[data-ma-reading-companion] .atl-side-index{{position:static!important}}body[data-ma-reading-companion] a{{scroll-margin-top:1rem}}</style></head>
 <body class="atl-lesson" data-ma-reading-companion="{locale}"><a class="skip-link" href="#readings">{e(t["skip"])}</a>
 <header class="site-head"><div class="wrap head-inner"><a class="brand" href="{BASE}{locale}/">MANZO AI</a><a href="{BASE}{hub}">{e(t["back"])}</a></div></header>
-<main id="readings" class="wrap atl-lesson-wrap"><div class="atl-lesson-hero"><span class="eyebrow">AI TEACHING LAB</span><h1>{e(t["title"])}</h1><p>{e(t["description"])}</p></div>
-<div class="atl-learn-shell"><aside class="atl-side-index"><strong>{e(t["index"])}</strong><nav aria-label="{e(t["index"])}">{index}<a href="#slides">{e(t["slides"])}</a><a href="{BASE}{ROUTES[other]}" hreflang="{other}">{e(t["other"])}</a><a href="{BASE}{ITALIAN}" hreflang="it">{e(t["it"])}</a></nav></aside>
+<main id="readings" class="wrap atl-lesson-wrap"><div class="atl-lesson-hero"><span class="eyebrow">AI TEACHING LAB</span><h1>{e(t["title"])}</h1><p>{e(t["description"])}</p><div class="atl-bottom-nav" data-ma-companion-language="1"><a href="{BASE}{ROUTES[other]}" hreflang="{other}">{e(t["other"])}</a><a href="{BASE}{ITALIAN}" hreflang="it">{e(t["it"])}</a></div></div>
+<div class="atl-learn-shell"><aside class="atl-side-index"><strong>{e(t["index"])}</strong><nav aria-label="{e(t["index"])}">{index}<a href="#slides">{e(t["slides"])}</a></nav></aside>
 <article class="atl-reading"><p class="atl-alert">{e(t["notice"])}</p><p>{e(t["safety"])}</p>{sections}<section id="slides"><h2>{e(t["slides"])}</h2><p><strong>{e(t["source"])}</strong> · {e(deck["source"])}. {e(deck["editorial_policy"])}</p>{slide_html}</section></article></div></main>
 <footer class="site-footer footer"><div class="wrap"><a href="{BASE}{hub}">{e(t["back"])}</a> · MANZO AI</div></footer></body></html>'''
 

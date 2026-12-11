@@ -61,11 +61,16 @@ def discovery_data(locale, rows, t):
             "url": PUBLIC_ORIGIN.rstrip("/") + BASE + row["route"] + "/",
             "name": content_row["title"],
             "description": content_row["outcome"],
+            "teaches": content_row["outcome"],
+            "provider": {"@type": "Organization", "@id": PUBLIC_ORIGIN.rstrip("/") + BASE + "#organization", "name": "MANZO AI"},
             "educationalLevel": content_row["level"],
             "learningResourceType": content_row["kind_key"],
             "inLanguage": row["language"],
             "isAccessibleForFree": True,
         }
+        if row["prerequisite"]:
+            prerequisite = next(r for r in (inventory(row["language"]) if row["language"] != locale else rows) if r["id"] == row["prerequisite"])
+            item["competencyRequired"] = prerequisite["outcome"]
         if row["id"] == "enterprise-nervous-system" and row.get("facts"):
             item["timeRequired"] = "PT20H"
         items.append({"@type": "ListItem", "position": position, "item": item})

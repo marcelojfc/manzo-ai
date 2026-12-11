@@ -1,6 +1,7 @@
 """Exercise native reading companions without JavaScript, desktop and mobile."""
+import os
 from playwright.sync_api import sync_playwright, expect
-BASE = "http://127.0.0.1:8767/manzo-ai/"
+BASE = os.environ.get("MANZO_COMPANION_TEST_BASE", "http://127.0.0.1:8767/manzo-ai/")
 ROUTES = {"en": "en/learning/ai-teaching-lab-reading/", "es": "es/formacion/ai-teaching-lab-lecturas/"}
 
 def main():

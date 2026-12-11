@@ -836,7 +836,7 @@ jobs:
         run: |
           python3 -m unittest discover -s theme/tests -p 'test_search_discovery.py' -v
           python3 theme/finalize-search-index.py --site _site
-          python3 theme/finalize-search-index.py --site _site --verify-only
+          python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/site-integrity-audit.py --site _site
       - name: Configure Pages
         uses: actions/configure-pages@v5

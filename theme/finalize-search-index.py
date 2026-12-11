@@ -24,11 +24,13 @@ ABOUT={'it':'chi-siamo','en':'about','es':'quienes-somos'}
 
 class Page(HTMLParser):
     def __init__(self,html):
-        super().__init__();self.links=[];self.anchors=[];self.metas=[];self.feed(html)
+        super().__init__();self.links=[];self.anchors=[];self.metas=[];self.card_links=[];self.feed(html)
     def handle_starttag(self,tag,attributes):
         attrs=dict(attributes)
         if tag=='link':self.links.append(attrs)
-        elif tag=='a' and attrs.get('href'):self.anchors.append(attrs['href'])
+        elif tag=='a' and attrs.get('href'):
+            self.anchors.append(attrs['href'])
+            if 'ma-course-link' in attrs.get('class','').split():self.card_links.append(attrs)
         elif tag=='meta':self.metas.append(attrs)
     @property
     def noindex(self):
@@ -73,6 +75,77 @@ def enhance(html,rel):
             if not Page(html).alternates:html=html.replace('</head>',tags+'</head>',1)
     return html
 
+def schema_payloads(html):
+    """Parse JSON-LD script blocks only; never execute scripts or fetch remote contexts."""
+    pattern = r'<script\b(?=[^>]*\btype\s*=\s*["\']application/ld\+json["\'])[^>]*>(.*?)</script\s*>'
+    result = []
+    for block in re.findall(pattern, html, re.I | re.S):
+        try:
+            data = json.loads(block)
+        except ValueError as ex:
+            raise RuntimeError("Invalid JSON-LD") from ex
+        if not isinstance(data, dict) or data.get("@context") != "https://schema.org" or not (data.get("@type") or isinstance(data.get("@graph"), list)):
+            raise RuntimeError("Invalid Schema.org context/type")
+        result.append(data)
+    return result
+
+def ensure_schema(html, url, locale):
+    if schema_payloads(html):
+        return html
+    page=Page(html)
+    title_match=re.search(r'<title\b[^>]*>(.*?)</title\s*>',html,re.I|re.S)
+    desc=[m.get("content","") for m in page.metas if m.get("name")=="description"]
+    if not title_match or len(desc)!=1 or not desc[0].strip():
+        raise RuntimeError("Missing source metadata for schema: "+url)
+    title=unescape(re.sub(r"<[^>]+>","",title_match.group(1))).strip()
+    if not title:raise RuntimeError("Empty title: "+url)
+    rel=url[len(BASE):]
+    if re.search(r"/unita0[1-4]/$",rel):kind="LearningResource"
+    elif rel in {lang+"/"+route+"/" for lang,route in ABOUT.items()}:kind="AboutPage"
+    elif rel in {lang+"/"+route+"/" for lang,(route,_) in MAPS.items()}:kind="CollectionPage"
+    else:kind="WebPage"
+    data={"@context":"https://schema.org","@type":kind,"@id":url+"#content","url":url,"name":title,"description":desc[0],"inLanguage":locale,
+          "publisher":{"@id":BASE+"#organization"},"isPartOf":{"@id":BASE+"#website"}}
+    return html.replace("</head>",'<script type="application/ld+json" data-ma-schema-baseline="1">'+json.dumps(data,ensure_ascii=False).replace("<","\\u003c")+'</script></head>',1)
+
+def validate_schema(site,pages):
+    report=[];titles=set();academy_items=0
+    for url,page in pages.items():
+        relative=url[len(BASE):]
+        html=(site/relative/"index.html").read_text(encoding="utf-8")
+        lang_match=re.search(r'<html\b[^>]*\blang=["\']([^"\']+)["\']',html,re.I)
+        title_match=re.search(r'<title\b[^>]*>(.*?)</title\s*>',html,re.I|re.S)
+        if not lang_match or not title_match:raise RuntimeError("Missing language/title: "+url)
+        lang=lang_match.group(1).split("-")[0].lower()
+        title=unescape(title_match.group(1)).strip()
+        key=(lang,title)
+        if not title or key in titles:raise RuntimeError("Missing or repeated title: "+url)
+        titles.add(key)
+        payloads=schema_payloads(html)
+        if not payloads:raise RuntimeError("Missing structured metadata: "+url)
+        types=[]
+        for data in payloads:
+            kind=data.get("@type","@graph");types.extend(kind if isinstance(kind,list) else [kind])
+            if "url" in data and data["url"]!=url:raise RuntimeError("Schema URL differs from canonical: "+url)
+            if isinstance(data.get("inLanguage"),str) and data["inLanguage"].split("-")[0].lower()!=lang:
+                raise RuntimeError("Schema language differs from page: "+url)
+            if data.get("@type")=="CollectionPage" and isinstance(data.get("mainEntity"),dict) and data["mainEntity"].get("@type")=="ItemList" and relative in ("it/academy/","en/academy/","es/academia/"):
+                entity=data["mainEntity"];entries=entity["itemListElement"]
+                card_links=[urljoin(url,a["href"]) for a in page.card_links]
+                if entity["numberOfItems"]!=len(entries) or len(entries)!=len(card_links) or len(set(card_links))!=len(card_links):
+                    raise RuntimeError("Academy schema cardinality mismatch: "+url)
+                if [x["position"] for x in entries]!=list(range(1,len(entries)+1)) or [x["item"]["url"] for x in entries]!=card_links:
+                    raise RuntimeError("Academy schema order differs from rendered cards: "+url)
+                for entry in entries:
+                    item=entry["item"];target=item["url"]
+                    if target not in pages or item.get("inLanguage")!=target[len(BASE):].split("/")[0] or not item.get("teaches"):
+                        raise RuntimeError("Invalid Academy resource schema: "+target)
+                academy_items+=len(entries)
+        report.append({"url":url,"language":lang,"title":title,"schema_types":types,"schema_blocks":len(payloads),"alternate_count":len(page.alternates)})
+    if academy_items==0:raise RuntimeError("Academy schema missing")
+    return {"public_pages":len(report),"public_pages_with_jsonld":len(report),"schema_blocks":sum(x["schema_blocks"] for x in report),"academy_list_items":academy_items,"pages":report,
+            "scope":"Local structural validation, not an external Schema.org validator, Google indexing report or rich-result eligibility test"}
+
 def xml_bytes(root):
     ET.indent(root,space='  ')
     return ET.tostring(root,encoding='utf-8',xml_declaration=True)+b'\n'
@@ -106,13 +179,21 @@ def sitemap_files(pages):
     files['sitemap-index.xml']=xml_bytes(index)
     return files
 
-def run(site,verify=False):
+def run(site,verify=False,report_path=None):
     for path in sorted(site.rglob('index.html')):
         original=path.read_text(encoding='utf8');updated=enhance(original,path.relative_to(site).as_posix())
+        if not Page(updated).noindex:
+            match=re.search(r'<html\b[^>]*\blang=["\']([^"\']+)["\']',updated,re.I)
+            if not match:raise RuntimeError("Missing html language: "+str(path))
+            updated=ensure_schema(updated,canonical(path,site),match.group(1))
         if original!=updated:
             if verify:raise RuntimeError('Final search enhancement missing: '+str(path))
             path.write_text(updated,encoding='utf8')
     pages=inventory(site)
+    report=validate_schema(site,pages)
+    robots=(site/"robots.txt").read_text(encoding="utf-8")
+    if f"Sitemap: {BASE}sitemap.xml" not in robots or re.search(r"(?mi)^\s*Disallow:\s*/\s*$",robots):
+        raise RuntimeError("Project discovery policy invalid")
     descriptions=Counter(m.get('content','') for page in pages.values() for m in page.metas if m.get('name')=='description')
     if sum(descriptions.values())!=len(pages) or '' in descriptions or any(count>1 for count in descriptions.values()):raise RuntimeError('Missing or duplicated public search description')
     expected=[e.text for e in ET.parse(site/'sitemap.xml').findall('.//{'+NS+'}loc')]
@@ -129,8 +210,12 @@ def run(site,verify=False):
         if verify:
             if not path.is_file() or path.read_bytes()!=data:raise RuntimeError('Missing/stale language sitemap: '+name)
         else:path.write_bytes(data)
+    if report_path:
+        report_path.parent.mkdir(parents=True,exist_ok=True)
+        report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"PASS IA05 structured discovery: {report['public_pages_with_jsonld']} public pages with JSON-LD; {report['schema_blocks']} blocks; {report['academy_list_items']} Academy entries; local structure/URL/language checks")
     print(f'PASS final search discovery: {len(pages)} canonical/indexable/reachable pages; 4 language sitemaps; reciprocal real translations; no private URLs or invented dates; verify={verify}')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--site',type=Path,required=True);parser.add_argument('--verify-only',action='store_true')
-    args=parser.parse_args();run(args.site,args.verify_only)
+    parser=argparse.ArgumentParser();parser.add_argument('--site',type=Path,required=True);parser.add_argument('--verify-only',action='store_true');parser.add_argument('--report',type=Path)
+    args=parser.parse_args();run(args.site,args.verify_only,args.report)
