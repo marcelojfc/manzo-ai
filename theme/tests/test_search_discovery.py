@@ -48,6 +48,23 @@ class SearchDiscoveryTests(unittest.TestCase):
         self.assertEqual(schema['name'],'Real title')
         self.assertNotIn('timeRequired',schema)
         self.assertEqual(result,search.ensure_schema(result,url,'en'))
+    def test_hub_schema_sync_preserves_itemlist_body_and_is_idempotent(self):
+        import json
+        url=search.BASE+'it/academy/'
+        old={"@context":"https://schema.org","@type":"WebPage","url":url,"name":"Old title","description":"Six modules","breadcrumb":{"itemListElement":[{"item":url,"name":"Old title"}]}}
+        itemlist={"@context":"https://schema.org","@type":"CollectionPage","url":url,"name":"New title","description":"25 resources","mainEntity":{"@type":"ItemList","itemListElement":[{"item":{"name":"Real course"}}]}}
+        body='<main><svg>Original image</svg></main>'
+        html='<html><head><title>New title</title><meta name="description" content="25 resources">'+''.join('<script type="application/ld+json">'+json.dumps(x)+'</script>' for x in (old,itemlist))+'</head><body>'+body+'</body></html>'
+        updated=search.synchronize_hub_schema(html,url)
+        payloads=search.schema_payloads(updated)
+        self.assertEqual(len(payloads),2)
+        self.assertTrue(all(x['name']=='New title' and x['description']=='25 resources' for x in payloads))
+        self.assertEqual(payloads[0]['breadcrumb']['itemListElement'][0]['name'],'New title')
+        self.assertEqual(payloads[1],itemlist)
+        self.assertIn(body,updated)
+        self.assertEqual(updated,search.synchronize_hub_schema(updated,url))
+        self.assertEqual(html,search.synchronize_hub_schema(html,search.BASE+'it/course/'))
+
     def test_schema_parser_rejects_bad_json(self):
         with self.assertRaisesRegex(RuntimeError,'Invalid JSON-LD'):
             search.schema_payloads('<script type="application/ld+json">{bad}</script>')

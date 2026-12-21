@@ -130,15 +130,21 @@
     "prompt-primer": {
       "it": {
         "summary": "Trasforma una domanda generica in una richiesta precisa. Applica i cinque elementi del prompt, confronta gli esempi e rivedi la tua istruzione.",
-        "minutes": null
+        "minutes": [
+          20
+        ]
       },
       "en": {
         "summary": "Turn a vague question into a precise request. Apply the five elements of a prompt, compare examples and revise your instruction using the exercise.",
-        "minutes": null
+        "minutes": [
+          20
+        ]
       },
       "es": {
         "summary": "Convierte una pregunta genérica en una petición precisa. Aplica los cinco elementos del prompt, compara ejemplos y revisa tu propia instrucción.",
-        "minutes": null
+        "minutes": [
+          20
+        ]
       }
     },
     "hallucinations": {
@@ -184,43 +190,61 @@
     "numbers-charts": {
       "it": {
         "summary": "Controlla percentuali, medie, dati mancanti e grafici. Ricalcola i risultati, individua le conclusioni non sostenute e documenta i limiti dei dati.",
-        "minutes": null
+        "minutes": [
+          75
+        ]
       },
       "en": {
         "summary": "Check percentages, averages, missing data and charts. Recalculate results, identify unsupported conclusions and document the limits of the data.",
-        "minutes": null
+        "minutes": [
+          75
+        ]
       },
       "es": {
         "summary": "Comprueba porcentajes, medias, datos ausentes y gráficos. Recalcula resultados, detecta conclusiones sin respaldo y documenta los límites de los datos.",
-        "minutes": null
+        "minutes": [
+          75
+        ]
       }
     },
     "credits-formats": {
       "it": {
         "summary": "Confronta crediti, formati e precisione di due tentativi. Compila un registro A/B e valuta consumi e qualità solo quando i risultati sono comparabili.",
-        "minutes": null
+        "minutes": [
+          60
+        ]
       },
       "en": {
         "summary": "Compare credits, formats and precision across two attempts. Complete an A/B log and assess usage and quality only when the results are comparable.",
-        "minutes": null
+        "minutes": [
+          60
+        ]
       },
       "es": {
         "summary": "Compara créditos, formatos y precisión de dos intentos. Completa un registro A/B y evalúa consumo y calidad solo cuando los resultados sean comparables.",
-        "minutes": null
+        "minutes": [
+          60
+        ]
       }
     },
     "project-context": {
       "it": {
         "summary": "Gestisci finestra di contesto, memoria e continuità del progetto. Prepara un dossier di handover con stato, fonti, vincoli e controlli di completezza.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       },
       "en": {
         "summary": "Manage context windows, memory and project continuity. Prepare a handover dossier with project status, sources, constraints and completeness checks.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       },
       "es": {
         "summary": "Gestiona la ventana de contexto, la memoria y la continuidad del proyecto. Prepara un dosier de traspaso con estado, fuentes, límites y comprobaciones.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       }
     },
     "document-literacy": {
@@ -249,29 +273,41 @@
     "prompt-skill": {
       "it": {
         "summary": "Distingui prompt, template e skill riutilizzabili. Scegli il metodo proporzionato a un caso, motiva la decisione e prepara i criteri per il collaudo.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "en": {
         "summary": "Distinguish prompts, templates and reusable skills. Choose a proportionate method for a case, justify the decision and prepare acceptance criteria.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "es": {
         "summary": "Distingue prompts, plantillas y skills reutilizables. Elige un método proporcionado al caso, justifica la decisión y prepara criterios de aceptación.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       }
     },
     "skill-workshop": {
       "it": {
         "summary": "Costruisci un file SKILL.md con input, procedura, output e verifiche. Definisci i test di accettazione e distingui validità formale da esiti osservati.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       },
       "en": {
         "summary": "Build a SKILL.md file with inputs, procedure, outputs and checks. Define acceptance tests and distinguish structural validity from observed results.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       },
       "es": {
         "summary": "Construye SKILL.md con entradas, procedimiento, salidas y controles. Define pruebas de aceptación y distingue la validez formal de los resultados.",
-        "minutes": null
+        "minutes": [
+          90
+        ]
       }
     },
     "technical-prompts": {
@@ -297,7 +333,10 @@
     "reliability": {
       "it": {
         "summary": "Confronta quattro varianti di un caso con modelli mentali e griglia 0–2. Individua gli errori critici e documenta le prove prima di decidere.",
-        "minutes": null
+        "minutes": [
+          150,
+          180
+        ]
       },
       "en": {
         "summary": "Compare four variations of a case using mental models and a 0–2 rubric. Identify critical errors and document evidence before making a decision.",
@@ -317,43 +356,61 @@
     "centroni": {
       "it": {
         "summary": "Trasforma un bisogno civico in un prototipo con Centroni City. Definisci il blueprint, identifica i rischi e prepara criteri per verificarne l’utilità.",
-        "minutes": null
+        "minutes": [
+          180
+        ]
       },
       "en": {
         "summary": "Turn a civic need into a prototype with Centroni City. Define a blueprint, identify risks and prepare criteria for testing the usefulness of the design.",
-        "minutes": null
+        "minutes": [
+          180
+        ]
       },
       "es": {
         "summary": "Convierte una necesidad cívica en un prototipo con Centroni City. Define el blueprint, identifica riesgos y prepara criterios para evaluar su utilidad.",
-        "minutes": null
+        "minutes": [
+          180
+        ]
       }
     },
     "build-safely": {
       "it": {
         "summary": "Classifica dati e fornitori, riconosci istruzioni estranee e definisci regole di arresto. Prepara una procedura di sicurezza con supervisione umana.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "en": {
         "summary": "Classify data and providers, recognise injected instructions and define stop conditions. Prepare a safety procedure with evidence and human oversight.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "es": {
         "summary": "Clasifica datos y proveedores, reconoce instrucciones inyectadas y define condiciones de parada. Prepara un procedimiento con supervisión humana.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       }
     },
     "autonomy": {
       "it": {
         "summary": "Definisci privilegi, limiti e condizioni di arresto di un agente IA. Costruisci una matrice dei confini e motiva la decisione di rilascio didattica.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "en": {
         "summary": "Define privileges, limits and stop conditions for an AI agent. Build a boundary matrix and justify a simulated release decision with clear evidence.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       },
       "es": {
         "summary": "Define privilegios, límites y condiciones de parada de un agente IA. Construye una matriz de límites y justifica una decisión de entrega simulada.",
-        "minutes": null
+        "minutes": [
+          150
+        ]
       }
     },
     "compliance": {

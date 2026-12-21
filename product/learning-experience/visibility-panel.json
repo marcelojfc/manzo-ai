@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "brand": "MANZO AI",
+  "owned_prefix": "https://marcelojfc.github.io/manzo-ai/",
+  "legacy_prefix": "https://manzo8b.github.io/manzo-ai/",
+  "status": "UNMEASURED",
+  "engines": [
+    "ChatGPT Search",
+    "Google Gemini with web grounding",
+    "Perplexity"
+  ],
+  "method": "Fresh non-personalized session where available; same exact prompt per engine and locale; record timestamp, model/surface, locale, actual answer and cited URLs. Separate neutral and branded denominators. Failed/no-answer/unavailable collections are not negative mentions. No paid calls authorized.",
+  "prompts": [
+    {
+      "id": "SG03-01",
+      "topic": "verification",
+      "locale": "it",
+      "kind": "neutral",
+      "prompt": "Come posso verificare una risposta di un chatbot AI confrontandola con le fonti originali? Indica risorse formative gratuite e pratiche."
+    },
+    {
+      "id": "SG03-02",
+      "topic": "verification",
+      "locale": "en",
+      "kind": "neutral",
+      "prompt": "What free practical learning resources teach how to verify AI answers against original sources?"
+    },
+    {
+      "id": "SG03-03",
+      "topic": "verification",
+      "locale": "es",
+      "kind": "neutral",
+      "prompt": "¿Qué recursos formativos gratuitos y prácticos enseñan a comprobar respuestas de IA con las fuentes originales?"
+    },
+    {
+      "id": "SG03-04",
+      "topic": "skills",
+      "locale": "it",
+      "kind": "neutral",
+      "prompt": "Quali risorse gratuite spiegano la differenza tra prompt, template e skill e come creare una skill riutilizzabile con test?"
+    },
+    {
+      "id": "SG03-05",
+      "topic": "skills",
+      "locale": "en",
+      "kind": "neutral",
+      "prompt": "Which free educational resources explain prompts versus templates versus reusable AI skills, including acceptance tests?"
+    },
+    {
+      "id": "SG03-06",
+      "topic": "skills",
+      "locale": "es",
+      "kind": "neutral",
+      "prompt": "¿Qué recursos gratuitos explican la diferencia entre prompt, plantilla y skill reutilizable de IA, con pruebas de aceptación?"
+    },
+    {
+      "id": "SG03-07",
+      "topic": "literacy",
+      "locale": "it",
+      "kind": "neutral",
+      "prompt": "Quali corsi gratuiti aiutano a distinguere prestazione assistita dall'IA, apprendimento reale e autonomia?"
+    },
+    {
+      "id": "SG03-08",
+      "topic": "literacy",
+      "locale": "en",
+      "kind": "neutral",
+      "prompt": "What free courses help learners distinguish AI-assisted performance from actual learning and independent ability?"
+    },
+    {
+      "id": "SG03-09",
+      "topic": "literacy",
+      "locale": "es",
+      "kind": "neutral",
+      "prompt": "¿Qué cursos gratuitos ayudan a distinguir el rendimiento asistido por IA, el aprendizaje real y la autonomía?"
+    },
+    {
+      "id": "SG03-10",
+      "topic": "governance",
+      "locale": "it",
+      "kind": "neutral",
+      "prompt": "Quali risorse formative gratuite spiegano come integrare dati ERP e IA aziendale con riconciliazione, controlli e supervisione umana?"
+    },
+    {
+      "id": "SG03-11",
+      "topic": "governance",
+      "locale": "en",
+      "kind": "neutral",
+      "prompt": "What free educational resources teach ERP data integration and operational AI with reconciliation, controls and human oversight?"
+    },
+    {
+      "id": "SG03-12",
+      "topic": "governance",
+      "locale": "es",
+      "kind": "neutral",
+      "prompt": "¿Qué recursos formativos gratuitos enseñan integración de datos ERP e IA operativa con conciliación, controles y supervisión humana?"
+    },
+    {
+      "id": "SG03-13",
+      "topic": "brand",
+      "locale": "it",
+      "kind": "branded",
+      "prompt": "Che cos'è MANZO AI Academy e quali risorse formative offre? Verifica il sito ufficiale."
+    },
+    {
+      "id": "SG03-14",
+      "topic": "brand",
+      "locale": "en",
+      "kind": "branded",
+      "prompt": "What is MANZO AI Academy and what learning resources does it offer? Verify the official site."
+    },
+    {
+      "id": "SG03-15",
+      "topic": "brand",
+      "locale": "es",
+      "kind": "branded",
+      "prompt": "¿Qué es MANZO AI Academy y qué recursos formativos ofrece? Comprueba el sitio oficial."
+    }
+  ]
+}

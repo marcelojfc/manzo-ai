@@ -15,13 +15,22 @@ class CatalogTests(unittest.TestCase):
             for row in rows:
                 self.assertTrue(130<=len(row["summary"])<=155)
                 self.assertLessEqual(len(row["title"].rstrip(". ")),60)
+                self.assertTrue(row["duration_minutes"],row["id"])
             by_id={r["id"]:r for r in rows}
             self.assertEqual(by_id["intro"]["duration_minutes"],[20])
             self.assertEqual(by_id["document-literacy"]["duration_minutes"],[45,90])
             self.assertEqual(by_id["enterprise-nervous-system"]["duration_minutes"],[1200])
-            self.assertIsNone(by_id["skill-workshop"]["duration_minutes"])
+            self.assertEqual(by_id["skill-workshop"]["duration_minutes"],[90])
             self.assertEqual(by_id["workflow"]["duration_minutes"],[25,30] if locale=="en" else [45])
-            self.assertEqual(by_id["reliability"]["duration_minutes"],None if locale=="it" else [150,180])
+            self.assertEqual(by_id["reliability"]["duration_minutes"],[150,180])
+            self.assertEqual(by_id["prompt-primer"]["duration_minutes"],[20])
+            self.assertEqual(by_id["numbers-charts"]["duration_minutes"],[75])
+            self.assertEqual(by_id["credits-formats"]["duration_minutes"],[60])
+            self.assertEqual(by_id["project-context"]["duration_minutes"],[90])
+            self.assertEqual(by_id["prompt-skill"]["duration_minutes"],[150])
+            self.assertEqual(by_id["centroni"]["duration_minutes"],[180])
+            self.assertEqual(by_id["build-safely"]["duration_minutes"],[150])
+            self.assertEqual(by_id["autonomy"]["duration_minutes"],[150])
 
     def test_inventory_and_prerequisites(self):
         for locale in LOCALES:

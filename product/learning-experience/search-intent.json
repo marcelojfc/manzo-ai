@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "baseline": "ade75df200149aaa2188e0768b9fbfa8723a2828",
+  "status": "editorial_search_hypotheses_not_measured",
+  "resources": {
+    "intro": {
+      "it": {
+        "title": "Intelligenza artificiale: concetti di base | MANZO AI",
+        "query": "che cos'è l'intelligenza artificiale"
+      },
+      "en": {
+        "title": "What is artificial intelligence? Basics | MANZO AI",
+        "query": "what is artificial intelligence for beginners"
+      },
+      "es": {
+        "title": "Qué es la inteligencia artificial: fundamentos | MANZO AI",
+        "query": "qué es la inteligencia artificial desde cero"
+      }
+    },
+    "model": {
+      "it": {
+        "title": "Come funziona un modello linguistico (LLM) | MANZO AI",
+        "query": "come funziona un LLM token contesto"
+      },
+      "en": {
+        "title": "How large language models (LLMs) work | MANZO AI",
+        "query": "how language models generate text tokens context"
+      },
+      "es": {
+        "title": "Cómo funciona un modelo de lenguaje (LLM) | MANZO AI",
+        "query": "cómo funcionan los LLM tokens y contexto"
+      }
+    },
+    "prompt": {
+      "it": {
+        "title": "Come scrivere un prompt efficace | MANZO AI",
+        "query": "scrivere prompt efficaci con criteri di verifica"
+      },
+      "en": {
+        "title": "How to write an effective AI prompt | MANZO AI",
+        "query": "write effective AI prompts with acceptance criteria"
+      },
+      "es": {
+        "title": "Cómo escribir un prompt eficaz | MANZO AI",
+        "query": "escribir prompts eficaces con criterios de verificación"
+      }
+    },
+    "checking": {
+      "it": {
+        "title": "Come verificare le risposte dell’IA | MANZO AI",
+        "query": "come verificare una risposta AI con le fonti",
+        "answer": {
+          "question": "Come si verifica una risposta dell’IA?",
+          "text": "Scomponi la risposta in affermazioni verificabili. Cerca una fonte pertinente per ciascuna e controlla che sostenga davvero la conclusione. Se manca la prova, registra l’incertezza anziché dichiarare la frase falsa. Nell’esercizio del 10% sulle rinnovabili, indicatore e denominatore devono essere verificati separatamente dal presunto effetto sulle bollette.",
+          "anchor": "section-2"
+        }
+      },
+      "en": {
+        "title": "How to verify AI responses and sources | MANZO AI",
+        "query": "how to fact-check AI responses with sources",
+        "answer": {
+          "question": "How do you verify an AI answer?",
+          "text": "Break the answer into verifiable claims. Find a relevant source for each and check whether it actually supports the conclusion. If evidence is missing, record uncertainty rather than labelling the claim false. In the simulated 10% renewable-energy example, verify the indicator and denominator separately from the alleged effect on bills.",
+          "anchor": "section-2"
+        }
+      },
+      "es": {
+        "title": "Cómo verificar las respuestas de la IA | MANZO AI",
+        "query": "cómo verificar respuestas de IA con fuentes",
+        "answer": {
+          "question": "¿Cómo se verifica una respuesta de la IA?",
+          "text": "Descompón la respuesta en afirmaciones verificables. Busca una fuente pertinente para cada una y comprueba si respalda realmente la conclusión. Si faltan pruebas, registra la incertidumbre en vez de declarar falsa la afirmación. En el ejemplo simulado del 10% de renovables, verifica el indicador y el denominador por separado del supuesto efecto en las facturas.",
+          "anchor": "section-2"
+        }
+      }
+    },
+    "workflow": {
+      "it": {
+        "title": "Progettare un workflow IA verificabile | MANZO AI",
+        "query": "come progettare un workflow AI con controlli"
+      },
+      "en": {
+        "title": "Design a verifiable AI workflow | MANZO AI",
+        "query": "design an AI workflow with checkpoints"
+      },
+      "es": {
+        "title": "Diseñar un flujo de trabajo con IA verificable | MANZO AI",
+        "query": "diseñar un flujo de trabajo IA con controles"
+      }
+    },
+    "society": {
+      "it": {
+        "title": "IA, storia del lavoro e società | MANZO AI",
+        "query": "impatto dell'intelligenza artificiale sul lavoro"
+      },
+      "en": {
+        "title": "AI, work and society: historical context | MANZO AI",
+        "query": "AI history work tasks and responsibilities"
+      },
+      "es": {
+        "title": "IA, historia del trabajo y sociedad | MANZO AI",
+        "query": "impacto de la inteligencia artificial en el trabajo"
+      }
+    },
+    "prompt-primer": {
+      "it": {
+        "title": "Che cos’è un prompt? Esempi per iniziare | MANZO AI",
+        "query": "che cos'è un prompt esempi semplici"
+      },
+      "en": {
+        "title": "What is a prompt? Examples for beginners | MANZO AI",
+        "query": "what is a prompt simple examples"
+      },
+      "es": {
+        "title": "Qué es un prompt: ejemplos para empezar | MANZO AI",
+        "query": "qué es un prompt ejemplos sencillos"
+      }
+    },
+    "hallucinations": {
+      "it": {
+        "title": "Allucinazioni AI: riconoscerle e verificarle | MANZO AI",
+        "query": "corso allucinazioni AI e verifica delle evidenze",
+        "answer": {
+          "question": "Che cosa distingue un’allucinazione AI da un altro errore?",
+          "text": "Un’allucinazione è un contenuto falso o non fedele al contesto, spesso plausibile. Un calcolo sbagliato, un’informazione obsoleta e una conclusione non supportata richiedono controlli diversi. Nei dieci dossier simulati di MANZO VERIFY, la decisione di procedere, rivedere o fermare dipende dalle prove, non dal tono sicuro della risposta.",
+          "anchor": "hx-program"
+        }
+      },
+      "en": {
+        "title": "AI hallucinations: detection and verification | MANZO AI",
+        "query": "AI hallucinations course evidence verification",
+        "answer": {
+          "question": "How does an AI hallucination differ from other errors?",
+          "text": "A hallucination is false or context-inconsistent content that can sound plausible. A calculation error, outdated information and an unsupported conclusion require different checks. In MANZO VERIFY's ten simulated dossiers, the decision to proceed, revise or stop depends on evidence, not the confidence of an answer.",
+          "anchor": "hx-program"
+        }
+      },
+      "es": {
+        "title": "Alucinaciones de IA: detección y verificación | MANZO AI",
+        "query": "curso alucinaciones IA verificación de pruebas",
+        "answer": {
+          "question": "¿Qué distingue una alucinación de IA de otro error?",
+          "text": "Una alucinación es contenido falso o incoherente con el contexto que puede parecer plausible. Un error de cálculo, información obsoleta y una conclusión sin respaldo requieren controles distintos. En los diez dosieres simulados de MANZO VERIFY, la decisión de continuar, revisar o detenerse depende de las pruebas, no del tono seguro de la respuesta.",
+          "anchor": "hx-program"
+        }
+      }
+    },
+    "coding": {
+      "it": {
+        "title": "Verificare il codice AI: Engineering Assurance | MANZO AI",
+        "query": "verificare codice generato da AI quality gate"
+      },
+      "en": {
+        "title": "Verify AI-generated code: engineering assurance | MANZO AI",
+        "query": "verify AI-generated code quality gates"
+      },
+      "es": {
+        "title": "Verificar código de IA: Engineering Assurance | MANZO AI",
+        "query": "verificar código generado por IA controles de calidad"
+      }
+    },
+    "numbers-charts": {
+      "it": {
+        "title": "Verificare numeri e grafici generati dall’IA | MANZO AI",
+        "query": "verificare calcoli e grafici AI percentuali"
+      },
+      "en": {
+        "title": "Verify AI-generated numbers and charts | MANZO AI",
+        "query": "check AI-generated calculations and charts"
+      },
+      "es": {
+        "title": "Verificar números y gráficos generados por IA | MANZO AI",
+        "query": "comprobar cálculos y gráficos de IA"
+      }
+    },
+    "credits-formats": {
+      "it": {
+        "title": "Crediti AI: confrontare costi e qualità | MANZO AI",
+        "query": "confrontare crediti AI formati qualità tentativi"
+      },
+      "en": {
+        "title": "Compare AI credit usage and output quality | MANZO AI",
+        "query": "compare AI credits formats and output quality"
+      },
+      "es": {
+        "title": "Comparar créditos y calidad de resultados IA | MANZO AI",
+        "query": "comparar créditos formatos y calidad de IA"
+      }
+    },
+    "project-context": {
+      "it": {
+        "title": "Contesto, memoria e continuità dei progetti IA | MANZO AI",
+        "query": "gestire contesto memoria progetto AI handover"
+      },
+      "en": {
+        "title": "AI projects: context, memory and handover | MANZO AI",
+        "query": "AI project context memory handover dossier"
+      },
+      "es": {
+        "title": "Proyectos IA: contexto, memoria y traspaso | MANZO AI",
+        "query": "gestionar contexto memoria y traspaso de proyectos IA"
+      }
+    },
+    "document-literacy": {
+      "it": {
+        "title": "Leggere e verificare documenti con l’IA | MANZO AI",
+        "query": "come verificare una sintesi di documenti con AI",
+        "answer": {
+          "question": "Come verificare una sintesi di documenti prodotta dall’IA?",
+          "text": "Definisci prima la decisione da sostenere, poi confronta versioni e stato di approvazione. Collega ogni affermazione a un passaggio preciso; segnala conflitti e dati mancanti. Nel dossier simulato D1–D3, una bozza più recente non sostituisce automaticamente una nota approvata. La sintesi finale distingue fatti supportati, contraddetti e non confermati.",
+          "anchor": "path"
+        }
+      },
+      "en": {
+        "title": "Read and verify documents with AI | MANZO AI",
+        "query": "verify AI document summaries source versions",
+        "answer": {
+          "question": "How do you verify an AI-generated document summary?",
+          "text": "Define the decision first, then compare document versions and approval status. Link each claim to a specific passage and identify conflicts and missing information. In the simulated D1–D3 dossier, a more recent draft does not automatically override an approved note. The final summary distinguishes supported, contradicted and unconfirmed claims.",
+          "anchor": "path"
+        }
+      },
+      "es": {
+        "title": "Leer y verificar documentos con IA | MANZO AI",
+        "query": "verificar resúmenes de documentos con IA",
+        "answer": {
+          "question": "¿Cómo verificar un resumen de documentos generado por IA?",
+          "text": "Define primero la decisión que debes sostener y después compara versiones y estado de aprobación. Vincula cada afirmación a un pasaje concreto e identifica conflictos y lagunas. En el dosier simulado D1–D3, un borrador más reciente no sustituye automáticamente una nota aprobada. El resumen distingue afirmaciones respaldadas, contradichas y no confirmadas.",
+          "anchor": "path"
+        }
+      }
+    },
+    "prompt-skill": {
+      "it": {
+        "title": "Prompt vs Skill: quando usare ciascun metodo | MANZO AI",
+        "query": "differenza tra prompt template e skill AI",
+        "answer": {
+          "question": "Qual è la differenza tra prompt, template e skill?",
+          "text": "Un prompt strutturato guida un singolo incarico. Un template mantiene istruzioni stabili e sostituisce i dati variabili. Una skill documenta anche attivazione, input, procedura, eccezioni e controlli riutilizzabili. Nel caso del ripasso settimanale di Giulia, confronta le tre soluzioni e scegli quella proporzionata al compito, non quella più complessa.",
+          "anchor": "laboratorio"
+        }
+      },
+      "en": {
+        "title": "Prompt vs skill: when to use each method | MANZO AI",
+        "query": "difference between AI prompts templates and skills",
+        "answer": {
+          "question": "What is the difference between a prompt, template and skill?",
+          "text": "A structured prompt guides one task. A template keeps stable instructions and replaces variable inputs. A skill also documents activation, inputs, a repeatable procedure, exceptions and checks. In Giulia's weekly revision case, compare all three solutions and choose the one proportionate to the task, not the most complex one.",
+          "anchor": "laboratorio"
+        }
+      },
+      "es": {
+        "title": "Prompt vs skill: cuándo usar cada método | MANZO AI",
+        "query": "diferencia entre prompt plantilla y skill IA",
+        "answer": {
+          "question": "¿Cuál es la diferencia entre prompt, plantilla y skill?",
+          "text": "Un prompt estructurado guía una tarea concreta. Una plantilla conserva instrucciones estables y sustituye los datos variables. Una skill documenta además activación, entradas, procedimiento reutilizable, excepciones y controles. En el repaso semanal de Giulia, compara las tres soluciones y elige la proporcionada a la tarea, no la más compleja.",
+          "anchor": "laboratorio"
+        }
+      }
+    },
+    "skill-workshop": {
+      "it": {
+        "title": "Creare una AI Skill: laboratorio SKILL.md | MANZO AI",
+        "query": "come creare SKILL.md con test di accettazione",
+        "answer": {
+          "question": "Come si costruisce una prima skill in SKILL.md?",
+          "text": "Parti da un compito ripetibile, separa input variabili e istruzioni stabili, descrivi quando attivare la skill e scrivi procedura, output ed eccezioni. Prepara casi di accettazione. Il laboratorio assembla SKILL.md localmente: la validità formale del file non dimostra che la skill funzioni nel tuo agente, dove i test devono essere realmente eseguiti.",
+          "anchor": "method"
+        }
+      },
+      "en": {
+        "title": "Build an AI skill: SKILL.md workshop | MANZO AI",
+        "query": "how to create SKILL.md with acceptance tests",
+        "answer": {
+          "question": "How do you build your first skill in SKILL.md?",
+          "text": "Start with a repeatable task, separate variable inputs from stable instructions, describe when to activate the skill and write its procedure, outputs and exceptions. Prepare acceptance cases. The workshop assembles SKILL.md locally: formal file validity does not prove that the skill works in your agent, where tests must actually be run.",
+          "anchor": "method"
+        }
+      },
+      "es": {
+        "title": "Crear una skill de IA: taller SKILL.md | MANZO AI",
+        "query": "cómo crear SKILL.md con pruebas de aceptación",
+        "answer": {
+          "question": "¿Cómo se construye una primera skill en SKILL.md?",
+          "text": "Parte de una tarea repetible, separa entradas variables e instrucciones estables, describe cuándo activar la skill y redacta procedimiento, salidas y excepciones. Prepara casos de aceptación. El taller ensambla SKILL.md localmente: la validez formal del archivo no demuestra que la skill funcione en tu agente, donde debes ejecutar realmente las pruebas.",
+          "anchor": "method"
+        }
+      }
+    },
+    "technical-prompts": {
+      "it": {
+        "title": "Prompt engineering: JSON Schema e test | MANZO AI",
+        "query": "prompt output JSON Schema test validazione"
+      },
+      "en": {
+        "title": "Prompt engineering: JSON Schema and tests | MANZO AI",
+        "query": "prompt structured output JSON Schema testing"
+      },
+      "es": {
+        "title": "Prompt engineering: JSON Schema y pruebas | MANZO AI",
+        "query": "prompt salidas JSON Schema pruebas de validación"
+      }
+    },
+    "reliability": {
+      "it": {
+        "title": "Modelli mentali e affidabilità dell’IA | MANZO AI",
+        "query": "valutare affidabilità AI con rubrica e modelli mentali"
+      },
+      "en": {
+        "title": "Mental models for assessing AI reliability | MANZO AI",
+        "query": "assess AI reliability with mental models and rubric"
+      },
+      "es": {
+        "title": "Modelos mentales y fiabilidad de la IA | MANZO AI",
+        "query": "evaluar fiabilidad IA con modelos mentales y rúbrica"
+      }
+    },
+    "centroni": {
+      "it": {
+        "title": "Centroni City: progettare un prodotto con l’IA | MANZO AI",
+        "query": "prototipo prodotto digitale AI caso civico blueprint"
+      },
+      "en": {
+        "title": "Centroni City: design a product with AI | MANZO AI",
+        "query": "AI product design civic prototype blueprint"
+      },
+      "es": {
+        "title": "Centroni City: diseñar un producto con IA | MANZO AI",
+        "query": "diseñar producto digital IA prototipo cívico"
+      }
+    },
+    "build-safely": {
+      "it": {
+        "title": "Sicurezza IA: dati, strumenti e supervisione | MANZO AI",
+        "query": "sicurezza IA dati prompt injection supervisione"
+      },
+      "en": {
+        "title": "AI safety: data, tools and human oversight | MANZO AI",
+        "query": "AI safety data prompt injection human oversight"
+      },
+      "es": {
+        "title": "Seguridad IA: datos, herramientas y supervisión | MANZO AI",
+        "query": "seguridad IA datos inyección de instrucciones supervisión"
+      }
+    },
+    "autonomy": {
+      "it": {
+        "title": "Governare gli agenti IA: permessi e limiti | MANZO AI",
+        "query": "governance agenti AI permessi stop escalation"
+      },
+      "en": {
+        "title": "AI agent governance: permissions and limits | MANZO AI",
+        "query": "AI agent governance permissions stop conditions"
+      },
+      "es": {
+        "title": "Gobernar agentes IA: permisos y límites | MANZO AI",
+        "query": "gobernanza agentes IA permisos condiciones de parada"
+      }
+    },
+    "compliance": {
+      "it": {
+        "title": "Compliance IA: registro e governance continua | MANZO AI",
+        "query": "registro AI compliance governance monitoraggio"
+      },
+      "en": {
+        "title": "AI compliance: register and ongoing governance | MANZO AI",
+        "query": "AI compliance register continuous governance review"
+      },
+      "es": {
+        "title": "Compliance IA: registro y gobernanza continua | MANZO AI",
+        "query": "registro IA cumplimiento gobernanza continua"
+      }
+    },
+    "augmented": {
+      "it": {
+        "title": "Intelligenza aumentata e giudizio umano | MANZO AI",
+        "query": "IA intelligenza aumentata collaborazione giudizio umano"
+      },
+      "en": {
+        "title": "Augmented intelligence and human judgement | MANZO AI",
+        "query": "augmented intelligence human judgement delegation"
+      },
+      "es": {
+        "title": "Inteligencia aumentada y criterio humano | MANZO AI",
+        "query": "inteligencia aumentada colaboración criterio humano"
+      }
+    },
+    "human-intelligence-lab": {
+      "it": {
+        "title": "Human Intelligence Lab: imparare senza IA | MANZO AI",
+        "query": "come valutare apprendimento e autonomia senza AI",
+        "answer": {
+          "question": "Come distinguere prestazione assistita e apprendimento?",
+          "text": "Risolvere bene un compito con l’IA non dimostra automaticamente che saprai risolverlo da solo. Human Intelligence Lab propone una prova autonoma iniziale, una revisione con guida predefinita e un nuovo problema senza IA. Programma una verifica reale dopo sette giorni: il confronto è formativo, non una diagnosi automatica delle capacità.",
+          "anchor": "ft-lab"
+        }
+      },
+      "en": {
+        "title": "Human Intelligence Lab: learning without AI | MANZO AI",
+        "query": "assess learning and cognitive autonomy without AI",
+        "answer": {
+          "question": "How can you distinguish assisted performance from learning?",
+          "text": "Completing a task well with AI does not automatically show that you can solve it alone. Human Intelligence Lab uses an initial independent task, revision with predefined guidance and a new problem without AI. Schedule a real check after seven days: the comparison is formative, not an automated diagnosis of ability.",
+          "anchor": "ft-lab"
+        }
+      },
+      "es": {
+        "title": "Human Intelligence Lab: aprender sin IA | MANZO AI",
+        "query": "evaluar aprendizaje y autonomía sin IA",
+        "answer": {
+          "question": "¿Cómo distinguir rendimiento asistido y aprendizaje?",
+          "text": "Resolver bien una tarea con IA no demuestra automáticamente que puedas resolverla solo. Human Intelligence Lab propone una prueba autónoma inicial, una revisión con guía predefinida y un problema nuevo sin IA. Programa una comprobación real siete días después: la comparación es formativa, no un diagnóstico automático de capacidades.",
+          "anchor": "ft-lab"
+        }
+      }
+    },
+    "teaching": {
+      "it": {
+        "title": "AI Teaching Lab: IA per docenti e formatori | MANZO AI",
+        "query": "corso gratuito IA didattica docenti laboratori"
+      },
+      "en": {
+        "title": "AI Teaching Lab: readings and slides | MANZO AI",
+        "query": "AI teaching lab readings and slides in English",
+        "scope": "reading_companion",
+        "description": "Read five localized AI Teaching Lab modules and 15 textual slide adaptations. The full interactive course is available only in Italian."
+      },
+      "es": {
+        "title": "AI Teaching Lab: lecturas y diapositivas | MANZO AI",
+        "query": "material de estudio IA didáctica lecturas en español",
+        "scope": "reading_companion",
+        "description": "Lee cinco módulos adaptados de AI Teaching Lab y 15 diapositivas en texto. El curso interactivo completo solo está disponible en italiano."
+      }
+    },
+    "enterprise-nervous-system": {
+      "it": {
+        "title": "ERP, dati e IA: il sistema nervoso d’impresa | MANZO AI",
+        "query": "corso ERP integrazione dati AI governance",
+        "answer": {
+          "question": "Come integrare ERP, dati e IA operativa in modo controllato?",
+          "text": "Identifica le fonti autorevoli prima di collegare i sistemi. Riconcilia le discrepanze, misura ritardi e duplicati e definisci soglie, permessi ed escalation umana. Nel caso simulato ordine 40, consegna 36, fattura 40, il processo deve risolvere la differenza prima di autorizzare la decisione. Quattro unità portano a un piano a 30 giorni.",
+          "anchor": "units"
+        }
+      },
+      "en": {
+        "title": "ERP, data and AI: enterprise nervous system | MANZO AI",
+        "query": "ERP data integration AI governance course",
+        "answer": {
+          "question": "How do you integrate ERP, data and operational AI with controls?",
+          "text": "Identify authoritative data sources before connecting systems. Reconcile discrepancies, measure delays and duplicates, and define thresholds, permissions and human escalation. In the simulated case of order 40, delivery 36, invoice 40, resolve the discrepancy before authorising a decision. Four units lead to a 30-day plan.",
+          "anchor": "units"
+        }
+      },
+      "es": {
+        "title": "ERP, datos e IA: sistema nervioso empresarial | MANZO AI",
+        "query": "curso ERP integración de datos IA gobernanza",
+        "answer": {
+          "question": "¿Cómo integrar ERP, datos e IA operativa con controles?",
+          "text": "Identifica las fuentes de datos autorizadas antes de conectar sistemas. Concilia discrepancias, mide retrasos y duplicados y define umbrales, permisos y escalado humano. En el caso simulado pedido 40, entrega 36, factura 40, resuelve la diferencia antes de autorizar una decisión. Cuatro unidades conducen a un plan a 30 días.",
+          "anchor": "units"
+        }
+      }
+    }
+  }
+}
