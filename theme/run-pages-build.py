@@ -32,7 +32,9 @@ for step in job["steps"]:
     env.update(line.split("=", 1) for line in exports.read_text().splitlines() if "=" in line)
     # macOS ships bash 3.2, which needs "(it)" for a case pattern inside $( ).
     command = re.sub(r"(\bin|;;) (\w\w)\)", r"\1 (\2)", step["run"])
-    result = subprocess.run(["bash", "-c", command], cwd=ROOT, capture_output=True, text=True,
+    # Same strictness as GitHub Actions: stop at the first failing command.
+    strict = ["-eo", "pipefail"] if step.get("shell") == "bash" else ["-e"]
+    result = subprocess.run(["bash", *strict, "-c", command], cwd=ROOT, capture_output=True, text=True,
                             env={**env, **{k: str(v) for k, v in (step.get("env") or {}).items()}})
     print("PASS" if result.returncode == 0 else "FAIL", step["name"], flush=True)
     if result.returncode:
