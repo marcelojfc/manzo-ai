@@ -230,7 +230,7 @@ def publish(site: Path) -> None:
         path.write_text(html, encoding="utf-8")
 
 
-def verify(site: Path) -> None:
+def verify(site: Path, final: bool) -> None:
     for rel in ("index.html", *(f"{loc}/index.html" for loc in LOCALES)):
         html = (site / rel).read_text(encoding="utf-8")
 
@@ -241,7 +241,9 @@ def verify(site: Path) -> None:
         need(html.count(MARKER) == 1, "Home 2027 missing or published twice")
         need(re.findall(r'<link\b[^>]*rel="stylesheet"[^>]*>', html).__len__() == 1, "more than one stylesheet")
         need(html.count("<h1") == 1 and html.count("<main") == 1, "one h1 and one main expected")
-        need('application/ld+json' in html and 'rel="canonical"' in html, "metadata lost")
+        need('rel="canonical"' in html, "canonical lost")
+        # The entrance receives its JSON-LD from finalize-search-index.py, which runs next.
+        need(not final or "application/ld+json" in html, "structured data missing")
         need(html.count('data-manzo-signature="1"') == 1, "one signature expected")
         for title in re.findall(r"<h[1-3]\b[^>]*>(.*?)</h[1-3]>", html, re.S):
             need(not re.sub(r"<[^>]+>", "", title).strip().endswith("."), "heading ends with a full stop")
@@ -263,5 +265,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not args.verify_only:
         publish(args.site)
-    verify(args.site)
+    verify(args.site, final=args.verify_only)
     print("PASS Home 2027: entrance and three language Homes")
