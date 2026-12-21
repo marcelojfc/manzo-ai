@@ -32,6 +32,10 @@ def rewrite(site: Path, old_owner: str, new_owner: str) -> tuple[int, int]:
         (f"http://github.com/{old_owner}", f"https://github.com/{new_owner}"),
     ]
     replacements += [
+        # The portfolio was once named marcelus-v-v01. Handle it before the shorter
+        # "marcelus" prefix, which would otherwise yield a nonexistent portfolio-v-v01.
+        (f"https://{new_owner}.github.io/marcelus-v-v01/", f"https://{new_owner}.github.io/portfolio/"),
+        (f"https://github.com/{new_owner}/marcelus-v-v01", f"https://github.com/{new_owner}/portfolio"),
         (f"https://{new_owner}.github.io/marcelus/", f"https://{new_owner}.github.io/portfolio/"),
         (f"https://github.com/{new_owner}/marcelus", f"https://github.com/{new_owner}/portfolio"),
     ]
