@@ -16,9 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "theme"))
 from importlib.machinery import SourceFileLoader
 
-i18n = SourceFileLoader(
+from importlib.util import module_from_spec, spec_from_loader
+
+_loader = SourceFileLoader(
     "academy_i18n_audit", str(ROOT / "theme/audit-academy-i18n.py")
-).load_module()
+)
+i18n = module_from_spec(spec_from_loader(_loader.name, _loader))
+_loader.exec_module(i18n)
 
 LABELS = {
     "it": "Corsi e lezioni aperti",

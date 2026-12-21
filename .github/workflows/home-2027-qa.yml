@@ -1,0 +1,41 @@
+name: MANZO AI Home 2027 — full build and browser QA
+on:
+  pull_request:
+    paths:
+      - 'theme/**'
+      - 'editorial/**'
+      - 'product/**'
+      - '.github/workflows/deploy-pages.yml'
+      - '.github/workflows/home-2027-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-browse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install build and browser tools
+        run: |
+          python3 -m venv /tmp/qa
+          /tmp/qa/bin/pip install --quiet markdown==3.10 pyyaml==6.0.3 playwright==1.57.0
+          /tmp/qa/bin/playwright install --with-deps chromium
+          echo /tmp/qa/bin >> "$GITHUB_PATH"
+      - name: Build the site with the production steps, without publishing
+        run: python3 theme/run-pages-build.py
+      - name: Try the entrance and the Homes in a real browser
+        run: python3 theme/home-2027-browser-smoke.py
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-2027
+          path: home-2027-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
