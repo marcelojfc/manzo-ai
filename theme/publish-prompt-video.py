@@ -132,7 +132,7 @@ Il browser non supporta la riproduzione video. Puoi scaricare il file MP4 dal co
 </section>
 <section><h2>Prometeus Marcelus e la Biblioteca</h2>
 <p>Per passare dalle tecniche introduttive a un metodo operativo, puoi esplorare Prometeus Marcelus: un percorso che parte dalla comprensione del problema, organizza la richiesta e introduce criteri di verifica. La Biblioteca raccoglie esempi storici da studiare e adattare criticamente; la loro presenza non equivale a una validazione automatica.</p>
-<div class="actions"><a class="btn btn-alt" href="https://marcelojfc.github.io/portfolio-v-v01/it/library/" target="_blank" rel="noopener noreferrer">Esplora la Biblioteca Prometeus Marcelus ↗</a></div>
+<div class="actions"><a class="btn btn-alt" href="https://marcelojfc.github.io/portfolio/it/library/" target="_blank" rel="noopener noreferrer">Esplora la Biblioteca Prometeus Marcelus ↗</a></div>
 </section>
 <section><h2>Produzione, fonti e trasparenza</h2>
 <p>Video generato attraverso Google NotebookLM a partire da materiali didattici preparati per MANZO AI. Le spiegazioni hanno finalità formative; esempi e risposte di AI devono essere verificati rispetto al contesto e alle fonti appropriate.</p>

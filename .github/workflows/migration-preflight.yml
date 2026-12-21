@@ -346,6 +346,7 @@ jobs:
             grep -q 'data-learning-console' "_site/$learning_page/index.html"
           done
           # Once the account is renamed, update built HTML/SEO URLs without changing the source ZIP.
+          python3 -m unittest discover -s theme/tests -p 'test_rewrite_owner_urls.py' -v
           python3 theme/rewrite-owner-urls.py --site _site --old-owner manzo8b --new-owner "marcelojfc"
           # Independent creator/methodology pages must be indexed by the real sitemap.
           python3 -m py_compile theme/publish-about.py
