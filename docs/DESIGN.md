@@ -126,3 +126,12 @@ Queste regole derivano dal feedback diretto di approvazione e correzione dell'id
 Il test \`theme/design-browser-smoke.py\` verifica i valori CSS applicati dal browser alle prime tre card, la presenza delle ombre, l'elevazione hover e la larghezza mobile; la QA salva screenshot reali desktop e mobile.
 
 **La PR resta in attesa di approvazione visiva.** Nessuna modifica in questa iterazione dà per attivati login, corso commerciale, pagamenti o progressi persistenti.
+
+## Home 2027 (December 2026)
+
+The entrance (`/`) and the three language Homes are written by `theme/publish-home-2027.py`, the last page publisher before the final search gate. They load only `home-2027.css` and `home-2027.js`.
+
+- **Idea:** the first thing on the page is the method itself. The visitor finds the part of an AI answer that the source does not contain.
+- **Colour has meaning:** teal is what the source proves, coral is what the AI made up, blue is where you act.
+- **The entrance** keeps the language choice and gives each language its promise, not only its name.
+- Course titles, routes and levels come from the Academy inventory; the exercise, teaching and author texts from the approved Home V2 copy. The earlier Home publishers stay in the build because the Academy depends on them.

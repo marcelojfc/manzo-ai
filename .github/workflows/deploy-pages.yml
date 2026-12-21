@@ -133,6 +133,9 @@ on:
       - theme/publish-home-conversational.py
       - theme/publish-home-curation.py
       - theme/publish-home-magic-v2.py
+      - theme/publish-home-2027.py
+      - theme/home-2027.css
+      - theme/home-2027.js
       - theme/home-magic-v2.css
       - theme/home-magic-v2.js
       - theme/home-magic-v2-browser-smoke.py
@@ -849,10 +852,15 @@ jobs:
           python3 theme/publish-pa03-governance-pedagogy.py --site _site --verify-only
           python3 theme/publish-pa03-teaching-pedagogy.py --site _site
           python3 theme/publish-pa03-teaching-pedagogy.py --site _site --verify-only
+          # Entrance and language Homes, published last so the gates below check the real pages.
+          python3 -m unittest discover -s theme/tests -p 'test_home_2027.py' -v
+          node --check theme/home-2027.js
+          python3 theme/publish-home-2027.py --site _site
           python3 theme/finalize-search-index.py --site _site
           python3 theme/finalize-search-index.py --site _site --verify-only --report /tmp/manzo-search-discovery.json
           python3 theme/check-pedagogical-structure.py --site _site --report /tmp/manzo-pedagogy.json
           python3 theme/audit-pedagogy-content-map.py --site _site --output /tmp/manzo-pedagogy-map
+          python3 theme/publish-home-2027.py --site _site --verify-only
           python3 theme/site-integrity-audit.py --site _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
