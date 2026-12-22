@@ -135,3 +135,14 @@ The entrance (`/`) and the three language Homes are written by `theme/publish-ho
 - **Colour has meaning:** teal is what the source proves, coral is what the AI made up, blue is where you act.
 - **The entrance** keeps the language choice and gives each language its promise, not only its name.
 - Course titles, routes and levels come from the Academy inventory; the exercise, teaching and author texts from the approved Home V2 copy. The earlier Home publishers stay in the build because the Academy depends on them.
+
+## Ingresso: assemblaggio del toro (dicembre 2026)
+
+La pagina delle lingue riprende l'assemblaggio del logo di novembre 2026 in una versione meccanica.
+- I cinque pezzi del toro arrivano in 3D al centro dello schermo, con un progetto tecnico tratteggiato e scintille nei tre colori delle lingue; poi il toro vola al suo posto nell'intestazione.
+- Le lettere di MANZO AI ruotano in posizione e le tre porte si aprono a ventaglio, con un riflesso di luce.
+- Al passaggio del mouse, o con la tastiera, il volto del toro si accende del colore della lingua. Con il mouse, il toro segue leggermente il puntatore.
+- Il pulsante ↻ ripete il montaggio. I link funzionano da subito, senza attendere l'animazione.
+- Con «riduci movimento» non c'è animazione; senza JavaScript resta il logo statico.
+- Tutto è in `theme/home-2027.js` e `theme/home-2027.css`, senza file, rete o dati aggiuntivi.
+

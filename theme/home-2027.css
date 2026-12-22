@@ -160,3 +160,33 @@ h3{font-size:1rem;font-weight:600;letter-spacing:0}
 @media(max-width:360px){.bar-langs a{min-width:36px}.brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(prefers-contrast:more){:root{--soft:var(--ink)}.button.quiet,.skills li a{box-shadow:inset 0 0 0 2px var(--ink)}}
+
+/* Entrance: the emblem assembles like a machine (built by home-2027.js; static without JavaScript or with reduced motion) */
+.gate{position:relative;overflow-x:clip}
+.gate-top{position:relative;z-index:2;display:flex;align-items:center;gap:16px}
+.is-mech .gate-top h1{perspective:900px}
+.is-mech .gate-top h1>img{display:none}
+.mech{position:relative;display:block;flex:none;width:1.05em;aspect-ratio:1024/969;color:var(--ink);transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .5s var(--ease)}
+.mech-plate,.mech-blueprint{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.mech-plate svg,.mech-blueprint svg{display:block;width:100%;height:100%;overflow:visible}
+.mech-plate path{fill:currentColor}
+.mech-core{opacity:0;transition:opacity .35s var(--ease)}
+.mech-core path{fill:var(--mech-light,var(--invented));filter:drop-shadow(0 0 18px var(--mech-light,var(--invented)))}
+.gate[data-lit=it]{--mech-light:#4aa3ff}.gate[data-lit=es]{--mech-light:#2fd3b8}.gate[data-lit=en]{--mech-light:var(--invented)}
+.gate[data-lit=it] .mech-core,.gate[data-lit=es] .mech-core,.gate[data-lit=en] .mech-core{opacity:.92}
+.mech-blueprint{opacity:0;pointer-events:none}
+.mech-blueprint circle,.mech-blueprint path{fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.mech-word{position:relative;display:inline-flex;perspective:600px}
+.mech-letter{display:inline-block;transform-origin:50% 100%;backface-visibility:hidden}
+.mech-word::after{content:"";position:absolute;inset:-8% -4%;background:linear-gradient(100deg,transparent 40%,#ffffffd9 50%,transparent 60%) 260% 0/60% 100% no-repeat;mix-blend-mode:soft-light;pointer-events:none}
+.mech-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mech-spark{position:absolute;z-index:5;width:9px;height:9px;border-radius:2px;pointer-events:none;box-shadow:0 0 10px currentColor}
+.mech-replay{margin-left:auto;display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;transition:transform .4s var(--ease),background .2s}
+.mech-replay:hover{transform:rotate(-180deg);background:var(--soft-blue)}
+.mech-replay:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.is-mech .doors{perspective:1600px}
+.is-mech .door{position:relative;transform-origin:0 50%;isolation:isolate}
+.is-mech .door::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,#ffffff40 50%,transparent 65%) 230% 0/55% 100% no-repeat;pointer-events:none}
+.is-assembling .door{pointer-events:auto}
+@media(max-width:760px){.is-mech .door{transform-origin:50% 0}.mech-replay{width:44px;height:44px;font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.mech-replay,.mech-spark,.mech-blueprint{display:none}.mech{transform:none;transition:none}.mech-core{transition:none}}

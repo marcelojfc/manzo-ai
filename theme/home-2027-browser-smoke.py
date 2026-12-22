@@ -55,8 +55,24 @@ with sync_playwright() as p:
                 assert page.locator(".bar-menu[open]").count() == 0, "Menu stays open " + where
         assert not errors, errors
         context.close()
+    for width in (390, 1440):
+        moving = browser.new_context(viewport={"width": width, "height": 900}).new_page()
+        moved = []
+        moving.on("pageerror", lambda error: moved.append(str(error)))
+        moving.goto(base)
+        assert moving.locator(".mech .mech-plate").count() == 5, "Emblem plates missing"
+        assert moving.locator(".mech-replay").is_visible(), "Replay button missing"
+        moving.evaluate("document.getAnimations().forEach(a=>a.finish())")
+        assert moving.evaluate("document.documentElement.scrollWidth<=innerWidth"), f"Overflow while assembling {width}"
+        assert moving.locator(".door").first.is_visible(), "Doors hidden after the assembly"
+        assert moving.get_by_role("heading", level=1).inner_text().count("MANZO AI") >= 1
+        moving.locator(".mech-replay").click()
+        assert moving.evaluate("document.getAnimations().length") > 0, "Replay does nothing"
+        moving.screenshot(path=str(SHOTS / f"entrance-assembling-{width}.png"))
+        assert not moved, moved
+        moving.context.close()
     plain = browser.new_context(java_script_enabled=False).new_page()
     plain.goto(base + "it/")
     assert plain.locator("[data-solution]").is_visible(), "Answer must be readable without JavaScript"
     browser.close()
-print("PASS Home 2027 browser: 4 pages, 5 widths, keyboard, phone menu and no-JavaScript reading")
+print("PASS Home 2027 browser: 4 pages, 5 widths, keyboard, phone menu, entrance assembly and no-JavaScript reading")
