@@ -149,13 +149,12 @@
     letters.querySelectorAll('.mech-letter').forEach((l, i) => {
       play(l, [{ opacity: 0, transform: 'translateY(.35em) rotateX(-100deg)', filter: 'blur(4px)' }, { opacity: 1, transform: 'translateY(-.04em) rotateX(12deg)', filter: 'blur(0)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 560, delay: LAND + 380 + i * 55, easing: ease });
     });
-    play(letters, [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 900, delay: LAND + 900, easing: 'ease-in-out', fill: 'none', pseudoElement: '::after' });
     const stacked = matchMedia('(max-width: 760px)').matches;
     gate.querySelectorAll('.door').forEach((door, i) => {
       const fold = stacked ? 'rotateX(-82deg)' : 'rotateY(-86deg)', at = LAND + 150 + i * 150;
       play(door, [{ opacity: 0, transform: `perspective(1400px) ${fold}` }, { opacity: 1, transform: `perspective(1400px) ${stacked ? 'rotateX(5deg)' : 'rotateY(5deg)'}`, offset: .72 }, { opacity: 1, transform: 'perspective(1400px)' }], { duration: 900, delay: at, easing: ease });
       [...door.children].forEach((child, j) => play(child, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: at + 380 + j * 70, easing: ease }));
-      play(door, [{ backgroundPosition: '-130% 0' }, { backgroundPosition: '230% 0' }], { duration: 1100, delay: at + 640, easing: 'ease-in-out', fill: 'none', pseudoElement: '::after' });
+      play(door, [{ opacity: 1, transform: 'translateX(-120%) skewX(-16deg)' }, { opacity: 1, transform: 'translateX(720%) skewX(-16deg)' }], { duration: 1000, delay: at + 640, easing: 'ease-in-out', fill: 'none', pseudoElement: '::after' });
     });
     Promise.allSettled(running.map(a => a.finished)).then(() => gate.classList.remove('is-assembling'));
   }
