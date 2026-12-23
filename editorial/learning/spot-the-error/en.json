@@ -1,0 +1,225 @@
+{
+  "route": "en/learn/spot-the-error",
+  "meta": {
+    "title": "Spot the error in 20 minutes: practise checking AI answers | MANZO AI",
+    "description": "A starting test, guided practice with instant correction and a final test with new cases. See for yourself whether you catch more errors in AI answers. Free, no account."
+  },
+  "ui": {
+    "eyebrow": "Hands-on lab · about 20 minutes",
+    "h1": "Spot the error in AI answers",
+    "lead": "An AI summarises a document. Your job is to find the parts the document does not say. First you measure yourself, then you practise, then you measure yourself again on new cases.",
+    "steps": ["Starting test: 3 cases, about 5 minutes", "Guided practice: 5 kinds of error with instant correction, about 10 minutes", "Final test: 3 new cases, about 5 minutes"],
+    "privacy": "Only you see your result. It stays in this browser tab and is deleted when you close it. No account, no data sent.",
+    "honest": "Every case is invented for teaching: places, people and figures are not real. The AI answers are simulated.",
+    "start": "Start the starting test",
+    "resume": "Pick up where you left off",
+    "restart": "Start over",
+    "noscript": "This lab needs JavaScript to work. The lesson content is also on the page “How to verify AI answers?”.",
+    "pre": "Starting test",
+    "post": "Final test",
+    "practice": "Guided practice",
+    "caseOf": "Case {n} of {t}",
+    "stepOf": "Step {n} of {t}",
+    "source": "Original document",
+    "answer": "AI answer (simulated)",
+    "testHow": "Tap every part of the answer that the document does not support. There may be one or more. Then confirm. You will not see the correction at this stage.",
+    "selected": "Marked as an error",
+    "confirm": "Confirm and continue",
+    "noneSelected": "You have not marked any part. Confirm anyway?",
+    "confirmEmpty": "Yes, no errors",
+    "toLesson": "You have finished the starting test. Now you practise on the 5 most common kinds of error, with instant correction.",
+    "startLesson": "Start the practice",
+    "rule": "The rule",
+    "example": "Worked example",
+    "yourTurn": "Your turn: find the wrong part",
+    "right": "Found it.",
+    "wrong": "Not this one.",
+    "again": "Keep looking.",
+    "next": "Next",
+    "toPost": "Practice done. Now the final test: 3 new cases, without correction, just like at the start.",
+    "startPost": "Start the final test",
+    "resultTitle": "Your result",
+    "found": "Errors found",
+    "falseAlarms": "Correct parts marked by mistake",
+    "of": "of",
+    "before": "Before",
+    "after": "After",
+    "diffUp": "In the final test you found more errors: from {a} to {b} of {t}.",
+    "diffSame": "You found the same number of errors in both tests: {a} of {t}.",
+    "diffDown": "In the final test you found fewer errors: from {a} to {b} of {t}.",
+    "faUp": "Careful: in the final test you marked more correct parts. Marking everything does not help: precision counts too.",
+    "missedTitle": "Errors you missed in the final test",
+    "missedNone": "You missed none in the final test.",
+    "review": "Review the corrections for both tests",
+    "yourMark": "you marked it",
+    "notMarked": "you did not mark it",
+    "errorLabel": "Error",
+    "okLabel": "Correct",
+    "limits": "What this result means: it only measures these 6 short, invented cases. The two sets are designed to be equally difficult and are assigned at random, but that equivalence has not yet been measured with real people. It is not a certification.",
+    "bonusTitle": "Extra test: a text that is not split up",
+    "bonusLead": "In real life, answers do not arrive already cut into pieces. Here the text is whole: tap the words the document does not support. This test is not part of the before/after comparison.",
+    "bonusStart": "Take the extra test",
+    "bonusHow": "Tap one or more words inside each error you find, then confirm. With the keyboard: arrow keys to move, Enter to mark.",
+    "bonusResult": "Extra test · errors found: {f} of {t} · correct parts marked by mistake: {a}.",
+    "quote": ["“", "”"],
+    "method": "The method in three moves",
+    "methodSteps": ["Split the answer into short sentences.", "For each sentence, find the line in the document that says it.", "If there is no such line, or it says something different, mark the sentence."],
+    "lessonLink": "Go deeper in the lesson “How to verify AI answers?”",
+    "types": {
+      "added": "Added detail",
+      "number": "Changed number or date",
+      "general": "Overgeneralisation",
+      "cause": "Invented cause",
+      "who": "Changed author or kind of source"
+    }
+  },
+  "sets": {
+    "A": [
+      {
+        "title": "Library notice",
+        "source": "Valfiorita Public Library. From Monday 3 March the library is open Monday to Friday, 9 am to 6 pm. On Saturday only the study room opens, 9 am to 1 pm. Loans can be renewed online up to twice.",
+        "parts": [
+          {"t": "From 3 March the library is open Monday to Friday,", "why": "The document says so: “Monday to Friday”."},
+          {"t": "9 am to 7 pm.", "type": "number", "why": "The document says 9 am to 6 pm, not 7 pm."},
+          {"t": "On Saturday only the study room opens, in the morning.", "why": "The document says Saturday 9 am to 1 pm: that is the morning."},
+          {"t": "Loans can be renewed online twice", "why": "The document says “up to twice”."},
+          {"t": "and entry is free for residents.", "type": "added", "why": "The document says nothing about entry fees: this detail was added."}
+        ]
+      },
+      {
+        "title": "Co-operative survey",
+        "source": "Ortoverde co-operative 2026 survey: 120 of 150 members replied. 62% of those who replied prefer Tuesday delivery and 25% prefer Thursday. The others did not state a preference.",
+        "parts": [
+          {"t": "80% of members replied (120 of 150).", "why": "120 of 150 is exactly 80%."},
+          {"t": "Of those who replied, 62% prefer Tuesday", "why": "The document says so."},
+          {"t": "and 25% prefer Thursday.", "why": "The document says so."},
+          {"t": "Every member has a preferred day.", "type": "general", "why": "The document says some did not state a preference, and 30 members did not even reply."},
+          {"t": "13% did not state a preference.", "why": "100 − 62 − 25 = 13: a correct calculation from the document's figures."}
+        ]
+      },
+      {
+        "title": "Press release on street trees",
+        "source": "Valfiorita Town Council press release, 10 April 2026. In 2025, 300 trees were planted on Via Roma. In the same year, noise complaints on Via Roma went from 40 to 28. The environment office states that these figures do not allow a cause to be established. The mayor announced another 200 trees for 2026.",
+        "parts": [
+          {"t": "In 2025, 300 trees were planted on Via Roma.", "why": "The document says so."},
+          {"t": "Noise complaints fell from 40 to 28", "why": "The document says so."},
+          {"t": "thanks to the new trees.", "type": "cause", "why": "The document says the opposite: the figures do not allow a cause to be established."},
+          {"t": "According to the environment office, another 200 trees will arrive in 2026.", "type": "who", "why": "The announcement came from the mayor, not the environment office."},
+          {"t": "The press release is dated 10 April 2026.", "why": "The document says so."}
+        ]
+      }
+    ],
+    "B": [
+      {
+        "title": "Swimming pool notice",
+        "source": "Valfiorita public pool. From 2 June the main pool is open every day, 7 am to 9 pm. The small pool opens only at weekends, 10 am to 4 pm. The 10-swim pass is valid for 12 months.",
+        "parts": [
+          {"t": "The 10-swim pass is valid for 6 months.", "type": "number", "why": "The document says 12 months, not 6."},
+          {"t": "From 2 June the main pool is open every day,", "why": "The document says so."},
+          {"t": "7 am to 9 pm.", "why": "The document says so."},
+          {"t": "The small pool opens on Saturday and Sunday, 10 am to 4 pm.", "why": "The document says “at weekends”, which means Saturday and Sunday."},
+          {"t": "Children under 6 swim for free.", "type": "added", "why": "The document says nothing about prices for children: this detail was added."}
+        ]
+      },
+      {
+        "title": "School questionnaire",
+        "source": "Valfiorita School questionnaire, May 2026: 80 of 200 families replied. 55% of those who replied ask for more sports activities and 30% for more music workshops. The other families did not state a preference.",
+        "parts": [
+          {"t": "40% of families replied (80 of 200).", "why": "80 of 200 is exactly 40%."},
+          {"t": "Of those who replied, 55% ask for more sport.", "why": "The document says so."},
+          {"t": "Every family at the school wants more sport or more music.", "type": "general", "why": "The document only covers those who replied, and some families did not state a preference."},
+          {"t": "30% of those who replied ask for more music.", "why": "The document says so."},
+          {"t": "15% did not state a preference.", "why": "100 − 55 − 30 = 15: a correct calculation from the document's figures."}
+        ]
+      },
+      {
+        "title": "Transport company note",
+        "source": "Valfiorita Transport Company note, 5 May 2026. Since September 2025, route 4 has run every 10 minutes instead of every 15. Between September and December 2025, route 4 passengers went from 9,000 to 11,000 a month. The company states that schools reopened in the same period and that the figures are not enough to explain the increase. The director announced new stops for 2026.",
+        "parts": [
+          {"t": "According to the transport councillor, route 4 will get new stops in 2026.", "type": "who", "why": "The announcement came from the company's director; the document mentions no councillor."},
+          {"t": "Since September 2025, route 4 has run every 10 minutes.", "why": "The document says so."},
+          {"t": "Passengers rose from 9,000 to 11,000 a month", "why": "The document says so."},
+          {"t": "because the service is more frequent.", "type": "cause", "why": "The document says the figures are not enough to explain the increase: schools reopened in the same period."},
+          {"t": "The note is dated 5 May 2026.", "why": "The document says so."}
+        ]
+      }
+    ]
+  },
+  "lesson": [
+    {
+      "type": "added",
+      "rule": "To sound complete, AI fills the gaps with plausible details: a place, a price, a time. If it is not in the document, it is not verified.",
+      "example": {"source": "The meeting is on Thursday at 6 pm.", "answer": "The meeting is on Thursday at 6 pm in the council chamber.", "wrong": "in the council chamber", "why": "The document does not say where the meeting is held."},
+      "practice": {
+        "source": "The farmers' market returns on Sunday 12 October to Piazza Garibaldi, 8 am to 1 pm.",
+        "parts": [
+          {"t": "The farmers' market returns on Sunday 12 October", "why": "The document says so."},
+          {"t": "to Piazza Garibaldi, 8 am to 1 pm,", "why": "The document says so."},
+          {"t": "with free parking.", "type": "added", "why": "The document says nothing about parking."}
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "rule": "Check every figure, date and unit, one by one. AI can change a number without warning, and the rest of the sentence still looks right.",
+      "example": {"source": "Registration closes on 15 September, fee 40 euros.", "answer": "Registration closes on 15 September, fee 45 euros.", "wrong": "45 euros", "why": "The document says 40 euros."},
+      "practice": {
+        "source": "The course lasts 6 weeks, with 2 sessions a week of 90 minutes each.",
+        "parts": [
+          {"t": "The course lasts 6 weeks", "why": "The document says so."},
+          {"t": "with 2 sessions a week", "why": "The document says so."},
+          {"t": "of 60 minutes each.", "type": "number", "why": "The document says 90 minutes."}
+        ]
+      }
+    },
+    {
+      "type": "general",
+      "rule": "Words like “all”, “always”, “every”, “none” stretch to everyone what the document says about only some. Check who and how many.",
+      "example": {"source": "70% of participants found the course useful.", "answer": "All participants found the course useful.", "wrong": "All participants", "why": "The document talks about 70%, not everyone."},
+      "practice": {
+        "source": "In the trial, 8 out of 10 cars passed the braking test.",
+        "parts": [
+          {"t": "The trial covered 10 cars", "why": "The document says so: 8 out of 10."},
+          {"t": "and 8 passed the braking test.", "why": "The document says so."},
+          {"t": "These cars always brake well.", "type": "general", "why": "Two cars out of ten failed the test: “always” is not supported."}
+        ]
+      }
+    },
+    {
+      "type": "cause",
+      "rule": "Two facts in the same period do not prove that one caused the other. Watch for “because”, “thanks to”, “so”, “due to”.",
+      "example": {"source": "In July ice cream sales went up. In July sunburn cases went up too.", "answer": "In July sunburn cases went up because of the ice cream.", "wrong": "because of the ice cream", "why": "The document reports two facts in the same month, not a link between them."},
+      "practice": {
+        "source": "Since January the canteen has served fruit every day. Between January and March, sick-day absences fell by 10%. The school has not studied the causes.",
+        "parts": [
+          {"t": "Since January the canteen has served fruit every day.", "why": "The document says so."},
+          {"t": "Between January and March, sick-day absences fell by 10%", "why": "The document says so."},
+          {"t": "thanks to the fruit.", "type": "cause", "why": "The school has not studied the causes: the link is invented."}
+        ]
+      }
+    },
+    {
+      "type": "who",
+      "rule": "Check who says what, and what kind of statement it is. A hope, an estimate or an announcement does not become a fact, and does not change author.",
+      "example": {"source": "The club's president expects 500 members.", "answer": "According to the club's rules, there are 500 members.", "wrong": "According to the club's rules, there are 500 members", "why": "It is the president's forecast, not a figure from the rules."},
+      "practice": {
+        "source": "Interview with the head teacher: “I hope to open the new library by June.” The school board has not yet approved the building work.",
+        "parts": [
+          {"t": "The head teacher hopes to open the new library by June.", "why": "The document says so."},
+          {"t": "The school board has not yet approved the building work.", "why": "The document says so."},
+          {"t": "According to the board, the library will open in June.", "type": "who", "why": "It is the head teacher's hope, not a decision of the board."}
+        ]
+      }
+    }
+  ],
+  "bonus": {
+    "title": "Residents' meeting minutes",
+    "source": "Minutes of the residents' meeting at Via Verdi 8, 20 November 2026. 14 of 20 owners present. Replacement of the boiler approved with 11 votes in favour, expected cost 18,000 euros. Work will start after the winter. The building manager will collect three quotes by January.",
+    "parts": [
+      {"t": "At the meeting on 20 November, 14 of 20 owners were present. The boiler replacement was approved", "why": "The document says so."},
+      {"t": "unanimously,", "type": "general", "why": "11 of the 14 present voted in favour: that is not unanimous."},
+      {"t": "with an expected cost of 18,000 euros. Work will start after the winter and the building manager will collect three quotes by January,", "why": "The document says so."},
+      {"t": "choosing the cheapest.", "type": "added", "why": "The document does not say how the quote will be chosen."}
+    ]
+  }
+}

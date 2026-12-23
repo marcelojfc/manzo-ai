@@ -31,6 +31,7 @@ MARKER = 'data-ma-home-2027="1"'
 MAIL = "marcelo2020.it@gmail.com"
 LOCALES = ("it", "es", "en")
 LESSONS = ("intro", "model", "prompt", "checking", "workflow")
+SPOT = {"it": "it/impara/trova-l-errore", "es": "es/aprende/encuentra-el-error", "en": "en/learn/spot-the-error"}
 SKILLS = ("document-literacy", "skill-workshop", "numbers-charts", "project-context", "coding", "enterprise-nervous-system")
 
 T = {
@@ -43,7 +44,7 @@ T = {
         "menu": "Menu", "main_nav": "Navigazione principale", "langs": "Lingua", "skip": "Vai al contenuto",
         "quiz": "Una parte di questa risposta è inventata. Quale?",
         "before": "Il laboratorio si terrà", "parts": ["sabato", "alle 10,", "nella sala A"],
-        "again": "Questo è scritto nell’avviso. Cerca ancora", "found": "Trovata", "learn": "Impara a verificare",
+        "again": "Questo è scritto nell’avviso. Cerca ancora", "found": "Trovata", "learn": "Impara a verificare", "drill": "Allenati: trova l’errore in 20 minuti",
         "lessons": "Parti da zero", "lessons_lead": "Cinque lezioni, in ordine. Ognuna prepara la successiva.", "min": "min",
         "skills": "Che cosa vuoi saper fare?",
         "goals": ["Controllare un documento", "Trasformare un prompt in una skill", "Smontare un grafico", "Portare avanti un progetto", "Rivedere il codice scritto dall’IA", "Governare l’IA in azienda"],
@@ -63,7 +64,7 @@ T = {
         "menu": "Menú", "main_nav": "Navegación principal", "langs": "Idioma", "skip": "Ir al contenido",
         "quiz": "Una parte de esta respuesta es inventada. ¿Cuál?",
         "before": "El taller tendrá lugar", "parts": ["el sábado", "a las 10,", "en la sala A"],
-        "again": "Esto aparece en el aviso. Sigue buscando", "found": "La encontraste", "learn": "Aprende a verificar",
+        "again": "Esto aparece en el aviso. Sigue buscando", "found": "La encontraste", "learn": "Aprende a verificar", "drill": "Entrena: encuentra el error en 20 minutos",
         "lessons": "Empieza desde cero", "lessons_lead": "Cinco lecciones, en orden. Cada una prepara la siguiente.", "min": "min",
         "skills": "¿Qué quieres saber hacer?",
         "goals": ["Comprobar un documento", "Convertir un prompt en una skill", "Desmontar un gráfico", "Dar continuidad a un proyecto", "Revisar el código escrito por la IA", "Gobernar la IA en la empresa"],
@@ -83,7 +84,7 @@ T = {
         "menu": "Menu", "main_nav": "Main navigation", "langs": "Language", "skip": "Skip to content",
         "quiz": "One part of this answer is made up. Which one?",
         "before": "The workshop will take place", "parts": ["on Saturday", "at 10,", "in room A"],
-        "again": "The notice does say this. Keep looking", "found": "You found it", "learn": "Learn to verify",
+        "again": "The notice does say this. Keep looking", "found": "You found it", "learn": "Learn to verify", "drill": "Practise: spot the error in 20 minutes",
         "lessons": "Start from zero", "lessons_lead": "Five lessons, in order. Each one prepares the next.", "min": "min",
         "skills": "What do you want to be able to do?",
         "goals": ["Check a document", "Turn a prompt into a skill", "Take a chart apart", "Carry a project forward", "Review code written by AI", "Govern AI in a company"],
@@ -186,7 +187,7 @@ def home(site: Path, loc: str, doc: str, pages: dict, entry: dict) -> str:
 <div class="trial-source"><h3>{e(quiz["sourceLabel"])}</h3><p>{e(quiz["source"])}</p></div>
 <div class="trial-answer"><h3>{e(quiz["responseLabel"])}</h3><p class="claim">{e(t["before"])} {parts}</p></div>
 <div class="trial-result" role="status" data-again="{e(t["again"])}"></div>
-<div class="trial-solution" data-solution><p><strong>{e(t["found"])}</strong> {e(quiz["feedback"])}</p><a href="{course("checking")}">{e(t["learn"])} {ARROW}</a></div>
+<div class="trial-solution" data-solution><p><strong>{e(t["found"])}</strong> {e(quiz["feedback"])}</p><a class="drill" href="{route(site, f"{BASE}{SPOT[loc]}/")}">{e(t["drill"])} {ARROW}</a> <a href="{course("checking")}">{e(t["learn"])} {ARROW}</a></div>
 </section>
 <section class="lessons" aria-labelledby="lessons-title"><div class="lead"><h2 id="lessons-title">{e(t["lessons"])}</h2><p>{e(t["lessons_lead"])}</p></div><ol>{lessons}</ol></section>
 <section class="skills" aria-labelledby="skills-title"><h2 id="skills-title">{e(t["skills"])}</h2><ul>{skills}</ul>

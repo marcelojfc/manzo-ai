@@ -31,6 +31,8 @@ jobs:
         run: python3 theme/run-pages-build.py
       - name: Try the entrance and the Homes in a real browser
         run: python3 theme/home-2027-browser-smoke.py
+      - name: Walk every path of the spot-the-error practice in a real browser
+        run: python3 theme/spot-the-error-browser-smoke.py
       - name: Keep screenshots
         if: always()
         uses: actions/upload-artifact@v4
