@@ -189,3 +189,4 @@ h3{font-size:1rem;font-weight:600;letter-spacing:0}
 .is-assembling .door{pointer-events:auto}
 @media(max-width:760px){.is-mech .door{transform-origin:50% 0}.mech-replay{width:44px;height:44px;font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){.mech-replay,.mech-spark,.mech-blueprint{display:none}.mech{transform:none;transition:none}.mech-core{transition:none}}
+.trial-solution .drill{display:block;width:fit-content;min-height:0;padding:10px 0;margin:6px 0 0;font-size:1.08em}

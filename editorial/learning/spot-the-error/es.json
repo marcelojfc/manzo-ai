@@ -1,0 +1,225 @@
+{
+  "route": "es/aprende/encuentra-el-error",
+  "meta": {
+    "title": "Encuentra el error en 20 minutos: entrena para revisar las respuestas de la IA | MANZO AI",
+    "description": "Una prueba inicial, una práctica guiada con corrección inmediata y una prueba final con casos nuevos. Comprueba tú mismo si encuentras más errores en las respuestas de la IA. Gratis, sin cuenta."
+  },
+  "ui": {
+    "eyebrow": "Taller práctico · unos 20 minutos",
+    "h1": "Encuentra el error en las respuestas de la IA",
+    "lead": "Una IA resume un documento. Tu tarea es encontrar las partes que el documento no dice. Primero te mides, luego entrenas y después te vuelves a medir con casos nuevos.",
+    "steps": ["Prueba inicial: 3 casos, unos 5 minutos", "Práctica guiada: 5 tipos de error con corrección inmediata, unos 10 minutos", "Prueba final: 3 casos nuevos, unos 5 minutos"],
+    "privacy": "El resultado solo lo ves tú. Se queda en esta pestaña del navegador y se borra al cerrarla. Sin cuenta y sin enviar ningún dato.",
+    "honest": "Todos los casos son inventados con fines didácticos: lugares, personas y cifras no son reales. Las respuestas de la IA son simuladas.",
+    "start": "Empieza la prueba inicial",
+    "resume": "Sigue donde lo dejaste",
+    "restart": "Empezar de nuevo",
+    "noscript": "Este taller necesita JavaScript para funcionar. Los contenidos de la lección también están en la página «¿Cómo verificar las respuestas de la IA?».",
+    "pre": "Prueba inicial",
+    "post": "Prueba final",
+    "practice": "Práctica guiada",
+    "caseOf": "Caso {n} de {t}",
+    "stepOf": "Paso {n} de {t}",
+    "source": "Documento original",
+    "answer": "Respuesta de la IA (simulada)",
+    "testHow": "Toca todas las partes de la respuesta que el documento no respalda. Pueden ser una o varias. Luego confirma. En esta fase no ves la corrección.",
+    "selected": "Marcada como error",
+    "confirm": "Confirmar y seguir",
+    "noneSelected": "No has marcado ninguna parte. ¿Confirmas igualmente?",
+    "confirmEmpty": "Sí, ningún error",
+    "toLesson": "Has terminado la prueba inicial. Ahora entrenas con los 5 tipos de error más comunes, con la corrección al momento.",
+    "startLesson": "Empieza la práctica",
+    "rule": "La regla",
+    "example": "Ejemplo resuelto",
+    "yourTurn": "Ahora te toca: encuentra la parte equivocada",
+    "right": "Encontrada.",
+    "wrong": "No es esta.",
+    "again": "Sigue buscando.",
+    "next": "Siguiente",
+    "toPost": "Práctica terminada. Ahora la prueba final: 3 casos nuevos, sin corrección, como al principio.",
+    "startPost": "Empieza la prueba final",
+    "resultTitle": "Tu resultado",
+    "found": "Errores encontrados",
+    "falseAlarms": "Partes correctas marcadas por error",
+    "of": "de",
+    "before": "Antes",
+    "after": "Después",
+    "diffUp": "En la prueba final encontraste más errores: de {a} a {b} de {t}.",
+    "diffSame": "Encontraste el mismo número de errores en las dos pruebas: {a} de {t}.",
+    "diffDown": "En la prueba final encontraste menos errores: de {a} a {b} de {t}.",
+    "faUp": "Atención: en la prueba final marcaste más partes correctas. Marcarlo todo no ayuda: también cuenta la precisión.",
+    "missedTitle": "Errores que se te escaparon en la prueba final",
+    "missedNone": "En la prueba final no se te escapó ninguno.",
+    "review": "Revisa las correcciones de las dos pruebas",
+    "yourMark": "la marcaste",
+    "notMarked": "no la marcaste",
+    "errorLabel": "Error",
+    "okLabel": "Correcta",
+    "limits": "Qué significa este resultado: mide solo estos 6 casos, inventados y breves. Las dos series están pensadas para tener la misma dificultad y se asignan al azar, pero esa equivalencia todavía no se ha medido con personas reales. No es una certificación.",
+    "bonusTitle": "Prueba extra: un texto sin divisiones",
+    "bonusLead": "En la vida real las respuestas no llegan ya troceadas. Aquí el texto está entero: toca las palabras que el documento no respalda. Esta prueba no entra en la comparación antes/después.",
+    "bonusStart": "Haz la prueba extra",
+    "bonusHow": "Toca una o más palabras dentro de cada error que encuentres y luego confirma. Con el teclado: flechas para moverte, Intro para marcar.",
+    "bonusResult": "Prueba extra · errores encontrados: {f} de {t} · partes correctas marcadas por error: {a}.",
+    "quote": ["«", "»"],
+    "method": "El método en tres pasos",
+    "methodSteps": ["Divide la respuesta en frases cortas.", "Para cada frase, busca en el documento la línea que la dice.", "Si esa línea no existe, o dice algo distinto, marca la frase."],
+    "lessonLink": "Profundiza en la lección «¿Cómo verificar las respuestas de la IA?»",
+    "types": {
+      "added": "Detalle añadido",
+      "number": "Cifra o fecha cambiadas",
+      "general": "Generalización",
+      "cause": "Causa inventada",
+      "who": "Autor o tipo de fuente cambiados"
+    }
+  },
+  "sets": {
+    "A": [
+      {
+        "title": "Aviso de la biblioteca",
+        "source": "Biblioteca municipal de Valfiorita. Desde el lunes 3 de marzo la biblioteca abre de lunes a viernes, de 9 a 18 h. El sábado solo abre la sala de estudio, de 9 a 13 h. El préstamo se puede renovar en línea hasta dos veces.",
+        "parts": [
+          {"t": "Desde el 3 de marzo la biblioteca abre de lunes a viernes,", "why": "El documento lo dice: «de lunes a viernes»."},
+          {"t": "de 9 a 19 h.", "type": "number", "why": "El documento dice de 9 a 18 h, no hasta las 19."},
+          {"t": "El sábado solo abre la sala de estudio, por la mañana.", "why": "El documento dice el sábado de 9 a 13 h: es por la mañana."},
+          {"t": "El préstamo se puede renovar en línea dos veces", "why": "El documento dice «hasta dos veces»."},
+          {"t": "y la entrada es gratuita para los residentes.", "type": "added", "why": "El documento no habla del precio de la entrada: es un detalle añadido."}
+        ]
+      },
+      {
+        "title": "Encuesta de la cooperativa",
+        "source": "Encuesta 2026 de la cooperativa Ortoverde: respondieron 120 socios de 150. El 62% de quienes respondieron prefiere la entrega el martes y el 25%, el jueves. Los demás no indicaron ninguna preferencia.",
+        "parts": [
+          {"t": "Respondió el 80% de los socios (120 de 150).", "why": "120 de 150 es exactamente el 80%."},
+          {"t": "Entre quienes respondieron, el 62% prefiere el martes", "why": "El documento lo dice."},
+          {"t": "y el 25%, el jueves.", "why": "El documento lo dice."},
+          {"t": "Todos los socios tienen un día preferido.", "type": "general", "why": "El documento dice que algunos no indicaron preferencia, y 30 socios ni siquiera respondieron."},
+          {"t": "El 13% no indicó ninguna preferencia.", "why": "100 − 62 − 25 = 13: es un cálculo correcto con los datos del documento."}
+        ]
+      },
+      {
+        "title": "Comunicado sobre zonas verdes",
+        "source": "Comunicado del Ayuntamiento de Valfiorita, 10 de abril de 2026. En 2025 se plantaron 300 árboles en la calle Roma. Ese mismo año, las quejas por ruido en la calle Roma pasaron de 40 a 28. La oficina de medio ambiente aclara que estos datos no permiten establecer una causa. El alcalde anunció otros 200 árboles para 2026.",
+        "parts": [
+          {"t": "En 2025 se plantaron 300 árboles en la calle Roma.", "why": "El documento lo dice."},
+          {"t": "Las quejas por ruido bajaron de 40 a 28", "why": "El documento lo dice."},
+          {"t": "gracias a los nuevos árboles.", "type": "cause", "why": "El documento dice lo contrario: los datos no permiten establecer una causa."},
+          {"t": "Según la oficina de medio ambiente, en 2026 llegarán otros 200 árboles.", "type": "who", "why": "El anuncio es del alcalde, no de la oficina de medio ambiente."},
+          {"t": "El comunicado es del 10 de abril de 2026.", "why": "El documento lo dice."}
+        ]
+      }
+    ],
+    "B": [
+      {
+        "title": "Aviso de la piscina",
+        "source": "Piscina municipal de Valfiorita. Desde el 2 de junio el vaso grande abre todos los días, de 7 a 21 h. El vaso pequeño solo abre el fin de semana, de 10 a 16 h. El bono de 10 entradas es válido durante 12 meses.",
+        "parts": [
+          {"t": "El bono de 10 entradas es válido durante 6 meses.", "type": "number", "why": "El documento dice 12 meses, no 6."},
+          {"t": "Desde el 2 de junio el vaso grande abre todos los días,", "why": "El documento lo dice."},
+          {"t": "de 7 a 21 h.", "why": "El documento lo dice."},
+          {"t": "El vaso pequeño abre el sábado y el domingo, de 10 a 16 h.", "why": "El documento dice «el fin de semana», es decir, sábado y domingo."},
+          {"t": "Los menores de 6 años entran gratis.", "type": "added", "why": "El documento no habla de tarifas para niños: es un detalle añadido."}
+        ]
+      },
+      {
+        "title": "Cuestionario del colegio",
+        "source": "Cuestionario del Instituto Valfiorita, mayo de 2026: respondieron 80 familias de 200. El 55% de quienes respondieron pide más actividades deportivas y el 30%, más talleres de música. Las demás familias no indicaron preferencias.",
+        "parts": [
+          {"t": "Respondió el 40% de las familias (80 de 200).", "why": "80 de 200 es exactamente el 40%."},
+          {"t": "Entre quienes respondieron, el 55% pide más deporte.", "why": "El documento lo dice."},
+          {"t": "Todas las familias del colegio quieren más deporte o más música.", "type": "general", "why": "El documento solo habla de quienes respondieron, y algunas familias no indicaron preferencias."},
+          {"t": "El 30% de quienes respondieron pide más música.", "why": "El documento lo dice."},
+          {"t": "El 15% no indicó preferencias.", "why": "100 − 55 − 30 = 15: es un cálculo correcto con los datos del documento."}
+        ]
+      },
+      {
+        "title": "Nota de la empresa de transporte",
+        "source": "Nota de la Empresa de transportes de Valfiorita, 5 de mayo de 2026. Desde septiembre de 2025 la línea 4 pasa cada 10 minutos en lugar de cada 15. Entre septiembre y diciembre de 2025, los pasajeros de la línea 4 pasaron de 9.000 a 11.000 al mes. La empresa aclara que en ese mismo periodo reabrieron los colegios y que los datos no bastan para explicar el aumento. El director anunció nuevas paradas para 2026.",
+        "parts": [
+          {"t": "Según el concejal de transportes, en 2026 la línea 4 tendrá nuevas paradas.", "type": "who", "why": "El anuncio es del director de la empresa; el documento no cita a ningún concejal."},
+          {"t": "Desde septiembre de 2025 la línea 4 pasa cada 10 minutos.", "why": "El documento lo dice."},
+          {"t": "Los pasajeros subieron de 9.000 a 11.000 al mes", "why": "El documento lo dice."},
+          {"t": "porque el servicio es más frecuente.", "type": "cause", "why": "El documento dice que los datos no bastan para explicar el aumento: en ese periodo reabrieron los colegios."},
+          {"t": "La nota es del 5 de mayo de 2026.", "why": "El documento lo dice."}
+        ]
+      }
+    ]
+  },
+  "lesson": [
+    {
+      "type": "added",
+      "rule": "Para parecer completa, la IA rellena los huecos con detalles verosímiles: un lugar, un precio, un horario. Si no está en el documento, no está verificado.",
+      "example": {"source": "La reunión es el jueves a las 18 h.", "answer": "La reunión es el jueves a las 18 h en el salón de plenos.", "wrong": "en el salón de plenos", "why": "El documento no dice dónde es la reunión."},
+      "practice": {
+        "source": "El mercado de productores vuelve el domingo 12 de octubre a la plaza Garibaldi, de 8 a 13 h.",
+        "parts": [
+          {"t": "El mercado de productores vuelve el domingo 12 de octubre", "why": "El documento lo dice."},
+          {"t": "a la plaza Garibaldi, de 8 a 13 h,", "why": "El documento lo dice."},
+          {"t": "con aparcamiento gratuito.", "type": "added", "why": "El documento no habla de aparcamiento."}
+        ]
+      }
+    },
+    {
+      "type": "number",
+      "rule": "Revisa cada cifra, fecha y unidad de medida, una por una. La IA puede cambiar un número sin avisar, y el resto de la frase sigue pareciendo correcto.",
+      "example": {"source": "Inscripciones hasta el 15 de septiembre, precio 40 euros.", "answer": "Inscripciones hasta el 15 de septiembre, precio 45 euros.", "wrong": "45 euros", "why": "El documento dice 40 euros."},
+      "practice": {
+        "source": "El curso dura 6 semanas, con 2 sesiones por semana de 90 minutos cada una.",
+        "parts": [
+          {"t": "El curso dura 6 semanas", "why": "El documento lo dice."},
+          {"t": "con 2 sesiones por semana", "why": "El documento lo dice."},
+          {"t": "de 60 minutos cada una.", "type": "number", "why": "El documento dice 90 minutos."}
+        ]
+      }
+    },
+    {
+      "type": "general",
+      "rule": "Palabras como «todos», «siempre», «cada», «ninguno» extienden a todos lo que el documento dice solo de una parte. Comprueba quiénes y cuántos.",
+      "example": {"source": "Al 70% de los participantes el curso le pareció útil.", "answer": "A todos los participantes el curso les pareció útil.", "wrong": "A todos los participantes", "why": "El documento habla del 70%, no de todos."},
+      "practice": {
+        "source": "En la prueba, 8 coches de 10 superaron el test de frenado.",
+        "parts": [
+          {"t": "La prueba incluyó 10 coches", "why": "El documento lo dice: 8 de 10."},
+          {"t": "y 8 superaron el test de frenado.", "why": "El documento lo dice."},
+          {"t": "Estos coches siempre frenan bien.", "type": "general", "why": "Dos coches de diez no superaron el test: «siempre» no está respaldado."}
+        ]
+      }
+    },
+    {
+      "type": "cause",
+      "rule": "Dos hechos en el mismo periodo no prueban que uno cause el otro. Atención a «porque», «gracias a», «por eso», «a causa de».",
+      "example": {"source": "En julio subieron las ventas de helados. En julio también subieron las quemaduras solares.", "answer": "En julio las quemaduras solares subieron a causa de los helados.", "wrong": "a causa de los helados", "why": "El documento recoge dos hechos del mismo mes, no un vínculo entre ellos."},
+      "practice": {
+        "source": "Desde enero el comedor ofrece fruta todos los días. Entre enero y marzo las ausencias por enfermedad bajaron un 10%. El colegio no ha estudiado las causas.",
+        "parts": [
+          {"t": "Desde enero el comedor ofrece fruta todos los días.", "why": "El documento lo dice."},
+          {"t": "Entre enero y marzo las ausencias por enfermedad bajaron un 10%", "why": "El documento lo dice."},
+          {"t": "gracias a la fruta.", "type": "cause", "why": "El colegio no ha estudiado las causas: el vínculo es inventado."}
+        ]
+      }
+    },
+    {
+      "type": "who",
+      "rule": "Comprueba quién dice qué, y qué tipo de frase es. Un deseo, una estimación o un anuncio no se convierten en un hecho, ni cambian de autor.",
+      "example": {"source": "El presidente del club prevé 500 socios.", "answer": "Según el reglamento del club, los socios son 500.", "wrong": "Según el reglamento del club, los socios son 500", "why": "Es una previsión del presidente, no un dato del reglamento."},
+      "practice": {
+        "source": "Entrevista a la directora: «Espero abrir la nueva biblioteca antes de junio». El consejo escolar todavía no ha aprobado las obras.",
+        "parts": [
+          {"t": "La directora espera abrir la nueva biblioteca antes de junio.", "why": "El documento lo dice."},
+          {"t": "El consejo escolar todavía no ha aprobado las obras.", "why": "El documento lo dice."},
+          {"t": "Según el consejo, la biblioteca abrirá en junio.", "type": "who", "why": "Es un deseo de la directora, no una decisión del consejo."}
+        ]
+      }
+    }
+  ],
+  "bonus": {
+    "title": "Acta de la comunidad de vecinos",
+    "source": "Acta de la junta de la comunidad de la calle Verdi 8, 20 de noviembre de 2026. Presentes 14 vecinos de 20. Aprobada con 11 votos a favor la sustitución de la caldera, gasto previsto 18.000 euros. Las obras empezarán después del invierno. La administradora pedirá tres presupuestos antes de enero.",
+    "parts": [
+      {"t": "En la junta del 20 de noviembre estaban presentes 14 vecinos de 20. La sustitución de la caldera se aprobó", "why": "El documento lo dice."},
+      {"t": "por unanimidad,", "type": "general", "why": "Votaron a favor 11 de los 14 presentes: no es unanimidad."},
+      {"t": "con un gasto previsto de 18.000 euros. Las obras empezarán después del invierno y la administradora pedirá tres presupuestos antes de enero,", "why": "El documento lo dice."},
+      {"t": "eligiendo el más barato.", "type": "added", "why": "El documento no dice cómo se elegirá el presupuesto."}
+    ]
+  }
+}
